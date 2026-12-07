@@ -4,6 +4,7 @@ import os, json, re, shutil, hashlib, datetime, html
 from urllib.parse import quote_plus
 from data import T, CONFIG as CFG, DESTS, P as PLACES, CATS, CAT_ICON, STATUS, CHIP, PESACH, SUPERMARKETS, KOSHER_LIST
 from data_extra import PHOTOS, HOTELS, EXTRA, TIER, GREEK_NAMES
+import legal
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
@@ -167,8 +168,8 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <div><img src="{BASE}/assets/img/logo.webp" alt="GreeKosher" width="190" height="61" loading="lazy"><p>{te(UI['disclaimer'])}</p><p class="small">{te(UI['updated'])}{fmt_date(UPD)}</p></div>
 <div><h2>{te(UI['dests'])}</h2>{dests_foot}</div>
 <div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a></div>
-<div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('privacy/')}">{te(T('פרטיות', 'Privacy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('נגישות', 'Accessibility', 'Accessibilité'))}</a></div>
-</div><div class="wrap small sponsor">{te(UI['sponsored'])} © 2026 GreeKosher</div></footer>
+<div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a></div>
+</div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><span>© 2026 GreeKosher</span></nav></div></footer>
 <nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
 <script src="{BASE}/assets/app.js?v={AV}" defer></script>
 </body>
@@ -252,7 +253,7 @@ def kit(d):
          T("כרטיסים מראש בלי תור.", "Skip-the-line tickets in advance.", "Billets coupe-file à l'avance."), klook(d["name"]["en"] + " Greece"), "Klook"),
     ]
     return '<div class="kit">' + "".join(
-        f'<a class="kitcard" href="{e(u)}" {SP}>{icon(ic)}<span><strong>{te(a)}</strong><small>{te(b)}</small><em>{e(brand)} ←</em></span></a>'.replace(" ←", " ←" if L == "he" else " →")
+        f'<a class="kitcard" href="{e(u)}" {SP}>{icon(ic)}<span><strong>{te(a)}</strong><small>{te(b)}</small><em>{e(brand)} ← <span class="aff">{te(T("שותפים", "affiliate", "affilié"))}</span></em></span></a>'.replace(" ← <", " ← <" if L == "he" else " → <")
         for ic, a, b, u, brand in items) + "</div>"
 
 # ---------------------------------------------------------------- עמודים
@@ -328,14 +329,21 @@ def shabbat_band():
     det = "".join('<details%s><summary>%s</summary><p>%s</p></details>' % (" open" if i == 0 else "", te(q), te(a)) for i, (q, a) in enumerate(items))
     return f"""<section class="wrap guideBand" aria-labelledby="gh"><div><div class="eyebrow">{te(T('לקראת הנסיעה', 'Before you go', 'Avant de partir'))}</div><h2 id="gh">{te(T('מקום לשבת', 'A place for Shabbat', 'Un lieu pour Chabbat'))}</h2><p>{te(T('אחרי שבוחרים יעד, שלוש בדיקות קטנות יעזרו להחליט איפה לישון.', 'Once you pick a destination, three small checks help you decide where to stay.', 'Une fois la destination choisie, trois vérifications aident à choisir où dormir.'))}</p><a class="more light" href="{href('shabbat/')}">{te(T('שבת וחגים ביוון', 'Shabbat & holidays in Greece', 'Chabbat et fêtes en Grèce'))}</a></div><div>{det}</div></section>"""
 
+LIC_URL = {"CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+           "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+           "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+           "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/", "CC BY-SA 3.0 gr": "https://creativecommons.org/licenses/by-sa/3.0/gr/"}
+def lic_link(lic):
+    u = LIC_URL.get(lic)
+    return ('<a href="%s" %s>%s</a>' % (u, EXT, e(lic))) if u else e(lic)
 def booking_hotel(slug):
     lang = {"he": "he", "en": "en-gb", "fr": "fr"}[L]
     return "https://www.booking.com/hotel/gr/%s.%s.html" % (slug, lang) + ("?aid=" + CFG["booking_aid"] if CFG["booking_aid"] else "")
 def gallery(slug):
     ph = PHOTOS.get(slug) or []
     if not ph: return ""
-    figs = "".join('<figure><img src="%s" srcset="%s 640w, %s 1280w" sizes="(max-width:650px) 92vw, 30vw" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s · %s</a></figcaption></figure>'
-                   % (e(p["u"]), e(p["u"].replace("/1280px-", "/640px-")), e(p["u"]), te(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"]), e(p["lic"])) for p in ph)
+    figs = "".join('<figure><img src="%s" srcset="%s 640w, %s 1280w" sizes="(max-width:650px) 92vw, 30vw" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
+                   % (e(p["u"]), e(p["u"].replace("/1280px-", "/640px-")), e(p["u"]), te(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"]), lic_link(p["lic"])) for p in ph)
     return '<div class="gallery">%s</div>' % figs
 def dist_label(m):
     if m == 0: return t(T("בתוך המלון", "Inside the hotel", "Dans l'hôtel"))
@@ -350,7 +358,7 @@ def hotel_cards(slug):
         note = '<p class="hnote">%s</p>' % te(h["note"]) if h["note"] else ""
         cards += (f'<article class="hotel"><div class="hhead"><span class="tier t-{h["tier"]}">{icon({"budget": "budget", "mid": "mid", "lux": "luxury"}[h["tier"]])}{te(TIER[h["tier"]])}</span>{stars}</div>'
                   f'<h3>{e(h["name"])}</h3><p class="hmeta"><span>{icon("o-distance")}{e(dist_label(h["dist"]))}</span><span>Booking {e(h["score"])} ({e(h["reviews"])})</span></p>{note}'
-                  f'<a class="solid sm" href="{e(booking_hotel(h["slug"]))}" {SP}>{te(T("למחירים וזמינות", "Prices & availability", "Prix et disponibilités"))}</a></article>')
+                  f'<div class="hbtn"><a class="solid sm" href="{e(booking_hotel(h["slug"]))}" {SP}>{te(T("למחירים וזמינות", "Prices & availability", "Prix et disponibilités"))}</a><span class="aff">{te(T("קישור שותפים", "Affiliate link", "Lien affilié"))}</span></div></article>')
     return (f'<section class="psec" id="hotels" aria-labelledby="s-ho"><h2 id="s-ho" class="ich">{icon("o-hotel")}{te(T("מלונות ליד בית חב״ד", "Hotels near the Chabad House", "Hôtels près du Beth Habad"))}</h2>'
             f'<p>{te(T("מלונות במרחק הליכה מבית חב״ד, לפי רמת מחיר. המרחק בקו אווירי לפי Booking - בדקו את מסלול ההליכה לפני שמזמינים. הציונים נבדקו ב-", "Hotels within walking distance of the Chabad House, by price level. Distances are straight-line per Booking - check the walking route before booking. Scores checked on ", "Hôtels à distance de marche du Beth Habad, par niveau de prix. Distances à vol d’oiseau selon Booking - vérifiez le trajet à pied avant de réserver. Notes relevées le "))}{fmt_date(UPD)}.</p>'
             f'<div class="hotels">{cards}</div></section>')
@@ -473,15 +481,30 @@ def join_page():
 <p class="small">{te(T('הוספה לאתר חינם. כל מקום מתפרסם רק אחרי אימות מול הגוף המשגיח.', 'Listing is free. Every place is published only after it is confirmed with the supervising body.', 'L’inscription est gratuite. Chaque lieu n’est publié qu’après confirmation par l’organisme de surveillance.'))}</p>"""
     article("join/", t(UI["join"]), t(T("הוספת מקום כשר ביוון או דיווח על שינוי.", "Add a kosher place in Greece or report a change.", "Ajouter un lieu casher en Grèce ou signaler un changement.")), inner)
 
+def legal_doc(sections, intro=""):
+    fill = lambda x: te(x).replace("{op}", e(t(CFG["operator"]))).replace("{mail}", '<a href="mailto:%s">%s</a>' % (CFG["contact_email"], CFG["contact_email"]))
+    out = ('<p class="lead">%s</p>' % intro) if intro else ""
+    for h, ps in sections:
+        out += "<h2>%s</h2>" % te(h) + "".join("<p>%s</p>" % fill(p) for p in ps)
+    return out + '<p class="small">%s %s</p>' % (te(T("עודכן לאחרונה:", "Last updated:", "Dernière mise à jour :")), fmt_date(legal.UPDATED))
+def credits_page():
+    rows = ""
+    for d in DESTS:
+        for p in PHOTOS.get(d["slug"], []):
+            rows += '<li><strong>%s</strong> - %s: <a href="%s" %s>%s</a> · %s</li>' % (te(d["name"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"]), lic_link(p["lic"]))
+    inner = ('<h2>%s</h2><p>%s</p><ul class="bylist">%s</ul>' % (te(T("צילומים", "Photos", "Photos")), te(T("הצילומים בעמודי היעדים נלקחו מוויקימדיה קומונס ומוצגים בלי שינוי, לפי הרישיון של כל אחד מהם.", "Photos on destination pages come from Wikimedia Commons and are shown unmodified under each one's licence.", "Les photos des pages destinations proviennent de Wikimedia Commons et sont présentées sans modification, selon leur licence.")), rows)
+             + '<h2>%s</h2><p>%s</p>' % (te(T("איורים ואייקונים", "Illustrations and icons", "Illustrations et icônes")), te(T("האיורים, האייקונים והלוגו נוצרו במיוחד עבור GreeKosher.", "Illustrations, icons and the logo were created for GreeKosher.", "Les illustrations, icônes et le logo ont été créés pour GreeKosher.")))
+             + '<h2>%s</h2><p>%s <a href="%s/assets/fonts/OFL.txt">SIL Open Font License 1.1</a>.</p>' % (te(T("גופנים", "Fonts", "Polices")), te(T("Heebo ו-Frank Ruhl Libre, ברישיון", "Heebo and Frank Ruhl Libre, under the", "Heebo et Frank Ruhl Libre, sous")), BASE)
+             + '<h2>%s</h2><p>%s</p>' % (te(T("מקורות מידע", "Data sources", "Sources")), te(T("פרטי המקומות נלקחו מאתרי בתי חב״ד ביוון, מהגופים המשגיחים ומאתרי העסקים עצמם. לכל מקום יש קישור למקור שלו.", "Place details come from the Chabad Houses of Greece, supervising bodies and the businesses' own sites. Each place links to its source.", "Les informations proviennent des Beth Habad de Grèce, des organismes de surveillance et des sites des établissements. Chaque lieu renvoie à sa source.")))
+             + '<p class="small">%s %s</p>' % (te(T("עודכן לאחרונה:", "Last updated:", "Dernière mise à jour :")), fmt_date(legal.UPDATED)))
+    article("credits/", t(T("קרדיטים ורישיונות", "Credits and licences", "Crédits et licences")), t(T("קרדיטים לצילומים, לאיורים ולגופנים באתר GreeKosher והרישיונות שלהם.", "Credits and licences for photos, illustrations and fonts on GreeKosher.", "Crédits et licences des photos, illustrations et polices de GreeKosher.")), inner)
+
 def legal_pages():
-    article("privacy/", t(T("מדיניות פרטיות", "Privacy policy", "Politique de confidentialité")), "GreeKosher privacy", "<p>%s</p>" % te(T(
-        "האתר לא אוסף פרטים אישיים ולא משתמש בעוגיות מעקב. קישורים לאתרים חיצוניים כפופים למדיניות של אותם אתרים.",
-        "The site does not collect personal data or use tracking cookies. Links to outside sites are subject to those sites' policies.",
-        "Le site ne collecte aucune donnée personnelle et n'utilise pas de cookies de suivi. Les liens externes relèvent de la politique de ces sites.")))
-    article("accessibility/", t(T("הצהרת נגישות", "Accessibility statement", "Déclaration d'accessibilité")), "GreeKosher accessibility", "<p>%s</p><p><a href=\"mailto:%s\">%s</a></p>" % (te(T(
-        "האתר נבנה לפי הנחיות WCAG 2.1 ברמה AA: ניווט במקלדת, ניגודיות, טקסט חלופי ותמיכה בקוראי מסך. נתקלתם בבעיה? כתבו לנו.",
-        "The site follows WCAG 2.1 AA: keyboard navigation, contrast, alt text and screen reader support. Found a problem? Write to us.",
-        "Le site suit les WCAG 2.1 AA : navigation clavier, contrastes, textes alternatifs et lecteurs d'écran. Un problème ? Écrivez-nous.")), CFG["contact_email"], CFG["contact_email"]))
+    article("privacy/", t(T("מדיניות פרטיות", "Privacy policy", "Politique de confidentialité")), t(T("איך GreeKosher מתייחס לפרטיות שלכם: בלי עוגיות, בלי אנליטיקה ובלי איסוף מידע אישי.", "How GreeKosher treats your privacy: no cookies, no analytics and no personal data collection.", "Comment GreeKosher traite votre vie privée : ni cookies, ni outils d'analyse, ni collecte de données personnelles.")), legal_doc(legal.PRIVACY))
+    article("terms/", t(T("תנאי שימוש", "Terms of use", "Conditions d'utilisation")), t(T("תנאי השימוש באתר GreeKosher, כולל הבהרה לגבי כשרות ודיוק המידע.", "GreeKosher terms of use, including notes on kashrut and accuracy.", "Conditions d'utilisation de GreeKosher, dont cacherout et exactitude des informations.")), legal_doc(legal.TERMS))
+    article("disclosure/", t(T("גילוי נאות - קישורי שותפים", "Affiliate disclosure", "Transparence - liens affiliés")), t(T("איך GreeKosher מתממן ומה קישורי השותפים לא משפיעים עליו.", "How GreeKosher is funded and what affiliate links do not affect.", "Comment GreeKosher est financé et ce que les liens affiliés n'influencent pas.")), legal_doc(legal.DISCLOSURE))
+    article("accessibility/", t(T("הצהרת נגישות", "Accessibility statement", "Déclaration d'accessibilité")), t(T("הצהרת הנגישות של GreeKosher לפי תקן ישראלי 5568 (WCAG 2.0 AA).", "GreeKosher accessibility statement - Israeli Standard 5568 (WCAG 2.0 AA).", "Déclaration d'accessibilité de GreeKosher - norme israélienne 5568 (WCAG 2.0 AA).")), legal_doc(legal.ACCESS))
+    credits_page()
 
 def not_found():
     global L

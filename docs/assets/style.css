@@ -237,6 +237,12 @@ h1 span{display:block;color:var(--sea)}
 .foot a:hover{text-decoration:underline}
 .foot img{width:170px;height:auto;margin-bottom:8px}
 .sponsor{border-top:1px solid #cfd6c8;margin-top:22px;padding-top:14px}
+.sponsor p{margin:0 0 6px}
+.legal{display:flex;flex-wrap:wrap;gap:4px 16px}
+.legal a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}
+.aff{font-size:12px;font-weight:500;color:var(--ink-2);font-style:normal}
+.hbtn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.hbtn .solid.sm{margin-top:0}
 
 /* bottom nav */
 .bnav{display:none}

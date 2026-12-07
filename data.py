@@ -15,6 +15,7 @@ CONFIG = {
     "base_path": "",
     "updated": CHECKED,
     "contact_email": "contact@greekosher.com",
+    "operator": T("צוות GreeKosher", "the GreeKosher team", "l'équipe GreeKosher"),
     "tagline": T("כל מה שכשר ביוון", "Everything kosher in Greece", "Tout le casher en Grèce"),
     "wa_hello": T("היי, הגעתי אליכם דרך אתר GreeKosher.com", "Hi, I found you through GreeKosher.com", "Bonjour, je vous ai trouvés grâce à GreeKosher.com"),
     "travelpayouts": {
