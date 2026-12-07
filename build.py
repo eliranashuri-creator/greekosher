@@ -171,6 +171,18 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a></div>
 </div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><span>© 2026 GreeKosher</span></nav></div></footer>
 <nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
+<button type="button" id="a11yBtn" class="a11y-btn" aria-expanded="false" aria-controls="a11yPanel" aria-label="{te(T('תפריט נגישות', 'Accessibility menu', "Menu d'accessibilité"))}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 7.5c2.6.8 5.3 1.2 8 1.2s5.4-.4 8-1.2M12 8.7v5.1m0 0-3 7m3-7 3 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="a11yPanel" class="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11yTitle" hidden>
+<h2 id="a11yTitle">{te(T('נגישות', 'Accessibility', 'Accessibilité'))}</h2>
+<div class="a11y-row"><button type="button" dir="ltr" data-a11y="smaller" aria-label="{te(T('הקטנת טקסט', 'Smaller text', 'Texte plus petit'))}">A-</button><span id="a11yScale" aria-live="polite">100%</span><button type="button" dir="ltr" data-a11y="bigger" aria-label="{te(T('הגדלת טקסט', 'Larger text', 'Texte plus grand'))}">A+</button></div>
+<button type="button" data-a11y="contrast" aria-pressed="false">{te(T('ניגודיות גבוהה', 'High contrast', 'Contraste élevé'))}</button>
+<button type="button" data-a11y="links" aria-pressed="false">{te(T('הדגשת קישורים', 'Highlight links', 'Souligner les liens'))}</button>
+<button type="button" data-a11y="font" aria-pressed="false">{te(T('גופן קריא', 'Readable font', 'Police lisible'))}</button>
+<button type="button" data-a11y="still" aria-pressed="false">{te(T('עצירת אנימציות', 'Stop animations', 'Arrêter les animations'))}</button>
+<button type="button" data-a11y="reset">{te(T('איפוס', 'Reset', 'Réinitialiser'))}</button>
+<a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', "Déclaration d'accessibilité"))}</a>
+</div>
+
 <script src="{BASE}/assets/app.js?v={AV}" defer></script>
 </body>
 </html>"""

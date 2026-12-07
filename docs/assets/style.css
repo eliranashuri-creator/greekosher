@@ -294,3 +294,26 @@ h1 span{display:block;color:var(--sea)}
 @media(max-width:360px){.findGrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.top,.bnav,.menu,.foot,.dside,.more-dests,.quick{display:none!important}body{background:#fff}}
+
+/* accessibility menu */
+.a11y-btn{position:fixed;inset-inline-start:16px;bottom:16px;z-index:55;width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:var(--sea);color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px #17374033}
+.a11y-btn:hover{background:var(--ink)}
+.a11y-panel{position:fixed;inset-inline-start:16px;bottom:76px;z-index:56;width:min(260px,calc(100% - 32px));background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #1737402e;padding:14px;display:grid;gap:6px}
+.a11y-panel h2{font:700 18px var(--body);margin:0 0 4px}
+.a11y-panel button,.a11y-panel a{min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--stone);font-weight:500;font-size:15px;text-align:start;padding:6px 12px}
+.a11y-panel a{display:flex;align-items:center;text-decoration:underline}
+.a11y-panel button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.a11y-row{display:flex;align-items:center;gap:6px}
+.a11y-row button{flex:1;text-align:center;font-weight:700}
+.a11y-row span{min-width:52px;text-align:center;font-weight:700}
+@media(max-width:960px){.a11y-btn{bottom:84px;width:46px;height:46px}.a11y-panel{bottom:140px}}
+/* modes */
+html.a11y-contrast{--ink:#000;--ink-2:#000;--sea:#00406b;--sea-2:#00406b;--clay:#7a1d00;--stone:#fff;--foam:#fff;--foam-2:#eee;--line:#000;--band:#000}
+html.a11y-contrast body{background:#fff}
+html.a11y-contrast .chips li,html.a11y-contrast .quick a,html.a11y-contrast .findGrid li,html.a11y-contrast .kitcard,html.a11y-contrast .act{border:1px solid #000}
+html.a11y-contrast .quick::before{border:2px solid #000}
+html.a11y-links a{text-decoration:underline!important;text-underline-offset:3px}
+html.a11y-links a:not(.solid):not(.a11y-btn){outline:1px dashed currentColor;outline-offset:2px}
+html.a11y-font body,html.a11y-font h1,html.a11y-font h2,html.a11y-font h3,html.a11y-font .place h3{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.02em;word-spacing:.08em}
+html.a11y-still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media print{.a11y-btn,.a11y-panel{display:none!important}}
