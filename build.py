@@ -482,7 +482,7 @@ def join_page():
     article("join/", t(UI["join"]), t(T("הוספת מקום כשר ביוון או דיווח על שינוי.", "Add a kosher place in Greece or report a change.", "Ajouter un lieu casher en Grèce ou signaler un changement.")), inner)
 
 def legal_doc(sections, intro=""):
-    fill = lambda x: te(x).replace("{op}", e(t(CFG["operator"]))).replace("{mail}", '<a href="mailto:%s">%s</a>' % (CFG["contact_email"], CFG["contact_email"]))
+    fill = lambda x: te(x).replace("{op}", '<a href="%s">%s</a>' % (href("site-info/"), e(t(CFG["operator"])))).replace("{mail}", '<a href="mailto:%s">%s</a>' % (CFG["contact_email"], CFG["contact_email"]))
     out = ('<p class="lead">%s</p>' % intro) if intro else ""
     for h, ps in sections:
         out += "<h2>%s</h2>" % te(h) + "".join("<p>%s</p>" % fill(p) for p in ps)
@@ -505,6 +505,16 @@ def legal_pages():
     article("disclosure/", t(T("גילוי נאות - קישורי שותפים", "Affiliate disclosure", "Transparence - liens affiliés")), t(T("איך GreeKosher מתממן ומה קישורי השותפים לא משפיעים עליו.", "How GreeKosher is funded and what affiliate links do not affect.", "Comment GreeKosher est financé et ce que les liens affiliés n'influencent pas.")), legal_doc(legal.DISCLOSURE))
     article("accessibility/", t(T("הצהרת נגישות", "Accessibility statement", "Déclaration d'accessibilité")), t(T("הצהרת הנגישות של GreeKosher לפי תקן ישראלי 5568 (WCAG 2.0 AA).", "GreeKosher accessibility statement - Israeli Standard 5568 (WCAG 2.0 AA).", "Déclaration d'accessibilité de GreeKosher - norme israélienne 5568 (WCAG 2.0 AA).")), legal_doc(legal.ACCESS))
     credits_page()
+    op = T("פרטי מפעיל האתר", "Site operator", "Éditeur du site")
+    inner = "<p>%s</p><p>%s <a href=\"mailto:%s\">%s</a></p>" % (te(T(
+        "GreeKosher הוא פרויקט פרטי שמופעל בישראל על ידי אלירן אשורי, שהוא גם האחראי על המידע באתר, על הטיפול בפרטיות ועל הנגישות.",
+        "GreeKosher is a private project operated in Israel by Eliran Ashuri, who is also responsible for the site's content, privacy and accessibility.",
+        "GreeKosher est un projet privé exploité en Israël par Eliran Ashuri, également responsable du contenu, de la confidentialité et de l'accessibilité.")),
+        te(T("לכל פנייה:", "For any enquiry:", "Pour toute demande :")), CFG["contact_email"], CFG["contact_email"])
+    body = f'<article class="wrap prose"><h1>{te(op)}</h1>{inner}</article>'
+    html_ = page("site-info/", t(op), t(op), body).replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">', '<meta name="robots" content="noindex,nofollow">')
+    write("site-info/", html_)
+    PAGES.pop()  # לא ב-sitemap
 
 def not_found():
     global L

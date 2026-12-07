@@ -20,7 +20,7 @@ CONFIG = {
     "wa_hello": T("היי, הגעתי אליכם דרך אתר GreeKosher.com", "Hi, I found you through GreeKosher.com", "Bonjour, je vous ai trouvés grâce à GreeKosher.com"),
     "travelpayouts": {
         "marker": "815182",
-        "trs": "",  # פרויקט Greekosher ב-Travelpayouts - כשאלירן ישלח את המזהה, כל הקישורים עוברים אוטומטית
+        "trs": "613134",  # פרויקט Greekosher ב-Travelpayouts (נפרד מ-KohSher 612810)
         "aviasales": {"campaign_id": 100, "p": 4114},
         "yesim": {"campaign_id": 224, "p": 5998},
         "klook": {"campaign_id": 137, "p": 4110},
