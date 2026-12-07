@@ -561,6 +561,55 @@ def kashrut_page():
 def post_card(p):
     return (f'<a class="post" href="{href("blog/%s/" % p["slug"])}"><div class="pimg"><img src="{BASE}/assets/img/dest-{p["img"]}.webp" alt="" width="960" height="589" loading="lazy"></div>'
             f'<div class="pbody"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><h3>{te(p["title"])}</h3><p>{te(p["desc"])}</p></div></a>')
+def render_blocks(blocks):
+    h, toc, faqs, words, n = "", "", [], 0, 0
+    def W(x):
+        nonlocal words
+        words += len(t(x).split())
+    for kind, v in blocks:
+        if kind == "h2":
+            n += 1; W(v)
+            h += '<h2 id="s%d">%s</h2>' % (n, te(v)); toc += '<li><a href="#s%d">%s</a></li>' % (n, te(v))
+        elif kind == "h3": W(v); h += "<h3>%s</h3>" % te(v)
+        elif kind == "p": W(v); h += "<p>%s</p>" % te(v)
+        elif kind in ("ul", "ol"):
+            for x in v: W(x)
+            h += '<%s class="%s">%s</%s>' % (kind, "todo" if kind == "ul" else "steps", "".join("<li>%s</li>" % te(x) for x in v), kind)
+        elif kind == "tip": W(v); h += '<aside class="tipbox">%s<p>%s</p></aside>' % (icon("o-attraction"), te(v))
+        elif kind == "warn": W(v); h += '<aside class="tipbox warnbox"><span class="ic" aria-hidden="true">!</span><p>%s</p></aside>' % te(v)
+        elif kind == "box":
+            title, facts = v
+            for x in facts: W(x)
+            h += '<aside class="glance"><strong>%s</strong><ul>%s</ul></aside>' % (te(title), "".join("<li>%s</li>" % te(x) for x in facts))
+        elif kind == "table":
+            head, rows = v
+            for r in rows:
+                for c in r: W(c)
+            h += '<div class="tscroll" tabindex="0" role="region" aria-label="' + te(T("טבלה", "Table", "Tableau")) + '"><table class="ptable"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
+                "".join("<th scope=\"col\">%s</th>" % te(c) for c in head),
+                "".join("<tr>%s</tr>" % "".join(("<th scope=\"row\">%s</th>" if i == 0 else "<td>%s</td>") % te(c) for i, c in enumerate(r)) for r in rows))
+        elif kind == "photo":
+            dest, i = v
+            ph = PHOTOS[dest][i]
+            h += ('<figure class="pphoto"><img src="%s" srcset="%s 640w, %s 1280w" sizes="(max-width:900px) 92vw, 860px" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
+                  % (e(ph["u"]), e(ph["u"].replace("/1280px-", "/640px-")), e(ph["u"]), te(ph["alt"]), te(ph["alt"]), e(ph["src"]), EXT,
+                     e(ph["by"] if ph["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(ph["lic"])))
+        elif kind == "faq":
+            n += 1
+            qs = [(t(q), t(a)) for q, a in v]
+            for q, a in v: W(q); W(a)
+            faqs += qs
+            lbl = T("שאלות נפוצות", "FAQ", "Questions fréquentes")
+            h += '<h2 id="s%d">%s</h2>%s' % (n, te(lbl), faq_html(qs)); toc += '<li><a href="#s%d">%s</a></li>' % (n, te(lbl))
+        elif kind == "links": h += '<nav class="pills related" aria-label="%s">%s</nav>' % (te(T("קישורים", "Links", "Liens")), "".join('<a class="pill" href="%s">%s</a>' % (href(u), te(n_)) for n_, u in v))
+    return h, toc, faqs, words
+
+def toc_after_box(h, toc):
+    if h.startswith('<aside class="glance">'):
+        i = h.index("</aside>") + len("</aside>")
+        return h[:i] + toc + h[i:]
+    return toc + h
+
 def blog_pages():
     cards = "".join(post_card(p) for p in POSTS)
     body = crumb_html([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/")]) + f'<section class="wrap blogidx"><h1>{te(T("הבלוג של GreeKosher", "The GreeKosher blog", "Le blog GreeKosher"))}</h1><p class="lead">{te(T("מסלולים, מורשת יהודית וטיפים למטייל הכשר ביוון ובאיים.", "Itineraries, Jewish heritage and tips for kosher travellers in Greece and the islands.", "Itinéraires, patrimoine juif et conseils pour le voyageur casher en Grèce et dans les îles."))}</p><div class="posts">{cards}</div></section>'
@@ -569,22 +618,20 @@ def blog_pages():
     write("blog/", page("blog/", t(T("בלוג - טיול כשר ביוון", "Blog - kosher travel in Greece", "Blog - voyager casher en Grèce")), t(T("כתבות על טיול כשר ביוון: מסלולים, שבת באיים, מורשת יהודית, פסח 2027 וקניות בסופר.", "Articles on kosher travel in Greece: itineraries, Shabbat on the islands, Jewish heritage, Pesach 2027 and supermarket shopping.", "Articles sur le voyage casher en Grèce : itinéraires, Chabbat dans les îles, patrimoine juif, Pessah 2027 et courses.")), body, ld, active="blog/"))
     for i, p in enumerate(POSTS):
         path = "blog/%s/" % p["slug"]
-        html_ = ""
-        for kind, v in p["blocks"]:
-            if kind == "h2": html_ += "<h2>%s</h2>" % te(v)
-            elif kind == "p": html_ += "<p>%s</p>" % te(v)
-            elif kind == "ul": html_ += '<ul class="todo">%s</ul>' % "".join("<li>%s</li>" % te(x) for x in v)
-            elif kind == "tip": html_ += '<aside class="tipbox">%s<p>%s</p></aside>' % (icon("o-attraction"), te(v))
-            elif kind == "links": html_ += '<nav class="pills related" aria-label="%s">%s</nav>' % (te(T("קישורים", "Links", "Liens")), "".join('<a class="pill" href="%s">%s</a>' % (href(u), te(n)) for n, u in v))
+        html_, toc, faqs, words = render_blocks(p["blocks"])
         others = [x for x in POSTS if x["slug"] != p["slug"]][:3]
         body = (crumb_html([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/"), (t(p["title"]), path)])
                 + f'<article class="wrap prose post-art"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><h1>{te(p["title"])}</h1><p class="lead">{te(p["desc"])}</p>'
-                + f'<figure class="pfig"><img src="{BASE}/assets/img/dest-{p["img"]}.webp" alt="" width="960" height="589" fetchpriority="high"></figure>{html_}</article>'
+                + f'<p class="pmeta">{te(T("זמן קריאה: %d דקות", "%d min read", "Lecture : %d min")) % max(3, round(words / (150 if L == "he" else 220)))} · {te(T("נבדק מול מקורות רשמיים", "Checked against official sources", "Vérifié auprès de sources officielles"))}</p>'
+                + f'<figure class="pfig"><img src="{BASE}/assets/img/dest-{p["img"]}.webp" alt="" width="960" height="589" fetchpriority="high"></figure>'
+                + toc_after_box(html_, (f'<nav class="toc" aria-label="{te(T("בכתבה", "In this article", "Dans cet article"))}"><strong>{te(T("בכתבה", "In this article", "Dans cet article"))}</strong><ol>{toc}</ol></nav>' if toc.count("<li>") >= 4 else ""))
+                + '</article>'
                 + f'<section class="wrap more-dests"><h2>{te(T("כתבות נוספות", "More articles", "Autres articles"))}</h2><div class="posts">{"".join(post_card(x) for x in others)}</div></section>')
         ld = [crumbs([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/"), (t(p["title"]), path)]),
               {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t(p["title"]), "description": t(p["desc"]), "inLanguage": L, "datePublished": p["date"], "dateModified": UPD,
                "image": URL + "/assets/img/dest-%s.webp" % p["img"], "mainEntityOfPage": abs_url(path), "author": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/"},
-               "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/logo.png"}}}]
+               "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/logo.png"}}, "wordCount": words}]
+        if faqs: ld.append(faq_ld(faqs))
         write(path, page(path, t(p["title"]), t(p["desc"]), body, ld, og=URL + "/assets/img/dest-%s.webp" % p["img"], active="blog/"))
 
 def shabbat_page():

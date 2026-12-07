@@ -209,4 +209,8 @@ GREEK_NAMES = {
     "אכיליון": "Achilleion", "איגומניצה": "Igoumenitsa", "פארוס": "Paros", "נקסוס": "Naxos", "זקינתוס": "Zakynthos", "קפלוניה": "Kefalonia",
     "סקיאתוס": "Skiathos", "אגיוס ניקולאוס": "Agios Nikolaos", "קולימברי": "Kolymbari", "לוטראקי": "Loutraki", "נאפפליו": "Nafplio",
     "אניסארס": "Anissaras", "מרוסי": "Marousi", "אימרוביגלי": "Imerovigli", "קוס": "Kos", "לפקדה": "Lefkada", "חלקידיקי": "Chalkidiki",
+    "סינטגמה": "Syntagma", "פילופאפוס": "Philopappos", "פייסטוס": "Phaistos", "מירבלו": "Mirabello", "מסרה": "Messara", "לסיתי": "Lasithi",
+    "אריסטוטלוס": "Aristotelous", "סלמינוס": "Salaminos", "איסופו": "Aisopou", "מטאלה": "Matala", "קונדילאקי": "Kondylaki", "אניפאס": "Enipeas",
+    "ליטוכורו": "Litochoro", "ורגינה": "Vergina", "לדאדיקה": "Ladadika", "מנדראקי": "Mandraki", "פריסה": "Perissa", "קמרי": "Kamari", "אנו מרה": "Ano Mera",
+    "קריצה": "Kritsa", "איאליסוס": "Ialysos",
 }
