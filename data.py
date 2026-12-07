@@ -11,8 +11,8 @@ CHECKED = "2026-12-07"
 
 CONFIG = {
     "site_name": "GreeKosher",
-    "base_url": "https://eliranashuri-creator.github.io/greekosher",  # יוחלף ל-https://greekosher.com אחרי קניית הדומיין
-    "base_path": "/greekosher",                                       # יוחלף ל-"" בדומיין משלו
+    "base_url": "https://greekosher.com",
+    "base_path": "",
     "updated": CHECKED,
     "contact_email": "contact@greekosher.com",
     "tagline": T("כל מה שכשר ביוון", "Everything kosher in Greece", "Tout le casher en Grèce"),

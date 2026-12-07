@@ -1,6 +1,6 @@
 # GreeKosher - Everything kosher in Greece
 
-> Independent guide for kosher-keeping travellers in Greece and the Greek islands: Chabad Houses, kosher restaurants, groceries, Shabbat meals and Pesach programmes. Every place lists an official source and the date it was last checked. Available in Hebrew (https://eliranashuri-creator.github.io/greekosher/), English (https://eliranashuri-creator.github.io/greekosher/en/) and French (https://eliranashuri-creator.github.io/greekosher/fr/).
+> Independent guide for kosher-keeping travellers in Greece and the Greek islands: Chabad Houses, kosher restaurants, groceries, Shabbat meals and Pesach programmes. Every place lists an official source and the date it was last checked. Available in Hebrew (https://greekosher.com/), English (https://greekosher.com/en/) and French (https://greekosher.com/fr/).
 
 Last updated: 2026-12-07
 
@@ -14,14 +14,14 @@ Last updated: 2026-12-07
 
 ## Destinations
 
-- [Athens](https://eliranashuri-creator.github.io/greekosher/en/d/athens/): The biggest kosher base in Greece
-- [Thessaloniki](https://eliranashuri-creator.github.io/greekosher/en/d/thessaloniki/): The Jerusalem of the Balkans
-- [Rhodes](https://eliranashuri-creator.github.io/greekosher/en/d/rhodes/): The island with the old Jewish quarter
-- [Crete](https://eliranashuri-creator.github.io/greekosher/en/d/crete/): Kosher service centred on Hersonissos
-- [Mykonos](https://eliranashuri-creator.github.io/greekosher/en/d/mykonos/): A seasonal Chabad House
-- [Santorini](https://eliranashuri-creator.github.io/greekosher/en/d/santorini/): Plan ahead
-- [Corfu](https://eliranashuri-creator.github.io/greekosher/en/d/corfu/): A historic community, no regular kosher service
-- [More islands](https://eliranashuri-creator.github.io/greekosher/en/d/islands/): Keeping kosher on an island with no local service
+- [Athens](https://greekosher.com/en/d/athens/): The biggest kosher base in Greece
+- [Thessaloniki](https://greekosher.com/en/d/thessaloniki/): The Jerusalem of the Balkans
+- [Rhodes](https://greekosher.com/en/d/rhodes/): The island with the old Jewish quarter
+- [Crete](https://greekosher.com/en/d/crete/): Kosher service centred on Hersonissos
+- [Mykonos](https://greekosher.com/en/d/mykonos/): A seasonal Chabad House
+- [Santorini](https://greekosher.com/en/d/santorini/): Plan ahead
+- [Corfu](https://greekosher.com/en/d/corfu/): A historic community, no regular kosher service
+- [More islands](https://greekosher.com/en/d/islands/): Keeping kosher on an island with no local service
 
 ## Places
 
@@ -82,6 +82,6 @@ Last updated: 2026-12-07
 
 ## Pages
 
-- [Shabbat & holidays](https://eliranashuri-creator.github.io/greekosher/en/shabbat/)
-- [Kosher supermarket products](https://eliranashuri-creator.github.io/greekosher/en/products/)
-- [How we verify](https://eliranashuri-creator.github.io/greekosher/en/how-we-check/)
+- [Shabbat & holidays](https://greekosher.com/en/shabbat/)
+- [Kosher supermarket products](https://greekosher.com/en/products/)
+- [How we verify](https://greekosher.com/en/how-we-check/)

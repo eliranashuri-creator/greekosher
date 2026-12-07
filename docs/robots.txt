@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eliranashuri-creator.github.io/greekosher/sitemap.xml
+Sitemap: https://greekosher.com/sitemap.xml
