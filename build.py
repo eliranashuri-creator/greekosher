@@ -89,7 +89,7 @@ def icon(n, cls="ic"):
 DEST_IMG = {d["slug"]: os.path.exists(os.path.join(ROOT, "src/img/dest-%s.webp" % d["slug"])) for d in DESTS}
 def dest_photo(d, cls="photo", eager=False):
     if DEST_IMG[d["slug"]]:
-        return '<div class="%s"><img src="%s/assets/img/dest-%s.webp" alt="%s" width="1200" height="736"%s></div>' % (cls, BASE, d["slug"], te(d["name"]), "" if eager else ' loading="lazy"')
+        return '<div class="%s"><img src="%s/assets/img/dest-%s.webp" alt="%s" width="960" height="589"%s></div>' % (cls, BASE, d["slug"], te(d["name"]), "" if eager else ' loading="lazy"')
     return '<div class="%s noimg">%s</div>' % (cls, icon("o-map", "ic big"))
 def asset_hash():
     h = hashlib.md5()
