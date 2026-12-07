@@ -165,7 +165,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <meta property="og:type" content="{'article' if path.startswith('blog/') and path != 'blog/' else 'website'}"><meta property="og:site_name" content="GreeKosher"><meta property="og:locale" content="{OG_LOCALE[L]}">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}">
 <meta property="og:image" content="{e(og or URL + '/assets/img/og.jpg')}"><meta property="og:image:width" content="{960 if og and 'dest-' in og else 1200}"><meta property="og:image:height" content="{589 if og and 'dest-' in og else 630}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="msvalidate.01" content="AEF3B3418CF99A9C8C7B3C2B02ECC482">
 <link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="icon" href="{BASE}/assets/img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="{BASE}/assets/img/apple-touch-icon.png">
 <link rel="preload" href="{BASE}/assets/fonts/heebo-he.woff2" as="font" type="font/woff2" crossorigin>
