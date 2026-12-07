@@ -231,7 +231,7 @@ h1 span{display:block;color:var(--sea)}
 .faqs-in .faq summary{font-size:17px}
 /* footer */
 .foot{background:#e6e9dd;border-radius:40% 5% 0 0 / 23px 8px 0 0;padding:40px 0 24px;font-size:14.5px;color:var(--ink-2);margin-top:10px}
-.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:26px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:26px}
 .foot h2{font:700 15px var(--body);color:var(--ink);margin-bottom:8px}
 .foot a{display:block;padding:3px 0}
 .foot a:hover{text-decoration:underline}

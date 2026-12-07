@@ -189,6 +189,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <div><h2>{te(UI['dests'])}</h2>{dests_foot}</div>
 <div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a><a href="{href('kashrut/')}">{te(T('מונחי כשרות', 'Kashrut terms', 'Termes de cacherout'))}</a><a href="{href('info/')}">{te(T('מידע למטייל', 'Travel info', 'Infos pratiques'))}</a><a href="{href('heritage/')}">{te(T('מורשת יהודית', 'Jewish heritage', 'Patrimoine juif'))}</a><a href="{href('blog/')}">{te(T('בלוג', 'Blog', 'Blog'))}</a></div>
 <div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a></div>
+<div><h2>{te(T('אתרים נוספים שלנו', 'More of our sites', 'Nos autres sites'))}</h2><a href="https://kohsher.com/{'' if L == 'he' else L + '/'}">{te(T('KohSher - כשר בתאילנד', 'KohSher - kosher in Thailand', 'KohSher - casher en Thaïlande'))}</a><a href="https://linotrip.com/" hreflang="he">{te(T('LinoTrip - מתכנן טיול לווייטנאם', 'LinoTrip - Vietnam trip planner (Hebrew)', 'LinoTrip - voyage au Vietnam (en hébreu)'))}</a></div>
 </div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><span>© 2026 GreeKosher</span></nav></div></footer>
 <nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
 <button type="button" id="a11yBtn" class="a11y-btn" aria-expanded="false" aria-controls="a11yPanel" aria-label="{te(T('תפריט נגישות', 'Accessibility menu', "Menu d'accessibilité"))}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M4 7.5c2.6.8 5.3 1.2 8 1.2s5.4-.4 8-1.2M12 8.7v5.1m0 0-3 7m3-7 3 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -548,6 +549,28 @@ def zmanim_html(d):
             f'<dl><div><dt>{te(T("הדלקת נרות", "Candle lighting", "Allumage"))}</dt><dd class="zin">-</dd></div><div><dt>{te(T("צאת השבת", "Shabbat ends", "Fin de Chabbat"))}</dt><dd class="zout">-</dd></div></dl>'
             f'<p class="small">{te(ZNOTE)}' + (f' <a href="{zlink(d["slug"])}" target="_blank" rel="noopener">{te(T("ללוח המלא ב-Chabad.org", "Full calendar on Chabad.org", "Calendrier complet sur Chabad.org"))}</a>' if d["slug"] in ZLOC else "") + '</p></div>')
 
+
+SEASON = {  # הודעות עונה (נובמבר-מרץ). מקור: אתרי בתי חב״ד, נבדק 7.12.2026
+    "crete": (T("חורף בכרתים: מאז 25 באוקטובר בית חב״ד עובד במתכונת חורף. ארוחות באמצע השבוע ושבת מתאמים מראש בוואטסאפ.",
+                "Winter in Crete: since 25 October the Chabad House has run in winter mode. Arrange weekday meals and Shabbat in advance on WhatsApp.",
+                "Hiver en Crète : depuis le 25 octobre, le Beth Habad fonctionne en mode hiver. Organisez repas en semaine et Chabbat à l'avance par WhatsApp."), "https://chabadcrete.com/en/"),
+    "mykonos": (T("חורף במיקונוס: בית חב״ד פועל בעונה בלבד ונפתח לקראת פסח. עד אז אין באי שירות כשר, ומזמינים משלוח מאתונה.",
+                  "Winter on Mykonos: the Chabad House runs in season only and opens before Pesach. Until then there's no kosher service on the island - order a delivery from Athens.",
+                  "Hiver à Mykonos : le Beth Habad n'ouvre qu'en saison, avant Pessah. D'ici là, pas de service casher sur l'île - faites-vous livrer depuis Athènes."), "https://chabad-mykonos.com/en/about/"),
+    "santorini": (T("חורף בסנטוריני: רוב המלונות והמסעדות סגורים עד אביב, והמעבורות פחות תכופות. בודקים פתיחה לפני שמזמינים.",
+                    "Winter on Santorini: most hotels and restaurants close until spring and ferries run less often. Check what's open before booking.",
+                    "Hiver à Santorin : la plupart des hôtels et restaurants ferment jusqu'au printemps et les ferries sont moins fréquents. Vérifiez avant de réserver."), None),
+    "islands": (T("חורף באיים: רוב המלונות והמסעדות סגורים עד אביב, והמעבורות פחות תכופות. בודקים פתיחה לפני שמזמינים.",
+                  "Winter on the islands: most hotels and restaurants close until spring and ferries run less often. Check what's open before booking.",
+                  "Hiver dans les îles : la plupart des hôtels et restaurants ferment jusqu'au printemps et les ferries sont moins fréquents. Vérifiez avant de réserver."), None),
+}
+def in_winter():
+    return int(UPD[5:7]) in (11, 12, 1, 2, 3)
+def season_note(slug):
+    if not in_winter() or slug not in SEASON: return ""
+    txt, src = SEASON[slug]
+    return '<aside class="tipbox warnbox seasonbox"><span class="ic" aria-hidden="true">!</span><p>%s%s</p></aside>' % (te(txt), (' <a href="%s" %s>%s</a>' % (e(src), EXT, te(UI["source"]))) if src else "")
+
 def dest_page(d):
     slug = d["slug"]; mine = [p for p in PLACES if p["dest"] == slug]
     secs = ""
@@ -583,7 +606,7 @@ def dest_page(d):
 <p class="lead">{te(d['intro'])}</p>
 {trip_facts(slug)}
 {gallery(slug)}
-{secs}{hotel_cards(slug)}{stay_html}{pes_html}
+{season_note(slug)}{secs}{hotel_cards(slug)}{stay_html}{pes_html}
 <section class="psec" aria-labelledby="s-sh"><h2 id="s-sh" class="ich">{icon('o-shabbat')}{te(T('שבת', 'Shabbat', 'Chabbat'))}</h2><p>{te(d['shabbat'])}</p><div class="pills">{links}</div></section>
 <section class="psec" aria-labelledby="s-go"><h2 id="s-go" class="ich">{icon('o-flight')}{te(T('איך מגיעים', 'Getting there', 'Comment y aller'))}</h2><p>{te(d['getting'])}</p></section>
 {attractions_html(d)}{heritage_html(slug)}
