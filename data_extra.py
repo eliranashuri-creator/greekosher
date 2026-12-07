@@ -9,44 +9,44 @@ def wm(path, alt, by, lic):
 
 PHOTOS = {
     "athens": [
-        wm("c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg", T("גבעת האקרופוליס מגבעת פילופאפוס", "The Acropolis seen from Philopappos Hill", "L'Acropole vue de la colline de Philopappos"), "A.Savin", "CC BY-SA 3.0"),
-        wm("a/ae/Restaurants_on_Mnisikleous_Street_in_Athens%2C_20240601_0917_0009.jpg", T("רחוב מניסיקלאוס (Mnisikleous) בפלאקה", "Mnisikleous Street in Plaka", "La rue Mnisikleous à Plaka"), "Jakub Hałun", "CC BY 4.0"),
-        wm("9/9c/Attica_06-13_Athens_57_View_from_Philopappos_-_Parthenon.jpg", T("הפרתנון", "The Parthenon", "Le Parthénon"), "A.Savin", "CC BY-SA 3.0"),
+        wm("c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg", T("האקרופוליס והפרתנון במבט מגבעת פילופאפוס, אתונה, יוון", "The Acropolis and Parthenon seen from Philopappos Hill, Athens, Greece", "L'Acropole et le Parthénon vus de la colline de Philopappos, Athènes, Grèce"), "A.Savin", "CC BY-SA 3.0"),
+        wm("a/ae/Restaurants_on_Mnisikleous_Street_in_Athens%2C_20240601_0917_0009.jpg", T("מדרגות ומסעדות ברחוב מניסיקלאוס בשכונת פלאקה, אתונה", "Steps and restaurants on Mnisikleous Street in Plaka, Athens", "Escaliers et restaurants de la rue Mnisikleous à Plaka, Athènes"), "Jakub Hałun", "CC BY 4.0"),
+        wm("9/9c/Attica_06-13_Athens_57_View_from_Philopappos_-_Parthenon.jpg", T("חזית הפרתנון על גבעת האקרופוליס באתונה", "The Parthenon on the Acropolis in Athens", "Le Parthénon sur l'Acropole d'Athènes"), "A.Savin", "CC BY-SA 3.0"),
     ],
     "thessaloniki": [
-        wm("0/01/The_White_Tower_of_Thessaloniki_-_4.jpg", T("המגדל הלבן", "The White Tower", "La Tour Blanche"), "Annatsach", "CC BY-SA 4.0"),
-        wm("a/aa/Thessaloniki_Aristotelous_Square_with_Electra_Palace_hotel.jpg", T("כיכר אריסטוטלוס (Aristotelous)", "Aristotelous Square", "La place Aristote"), "Ymblanter", "CC BY-SA 4.0"),
-        wm("d/d9/Arch_of_Galerius_in_September_%283%29.jpg", T("שער גלריוס (Kamara)", "The Arch of Galerius (Kamara)", "L'arc de Galère (Kamara)"), "Armineaghayan", "CC BY-SA 4.0"),
+        wm("0/01/The_White_Tower_of_Thessaloniki_-_4.jpg", T("המגדל הלבן על טיילת הים של סלוניקי, יוון", "The White Tower on the Thessaloniki waterfront, Greece", "La Tour Blanche sur le front de mer de Thessalonique, Grèce"), "Annatsach", "CC BY-SA 4.0"),
+        wm("a/aa/Thessaloniki_Aristotelous_Square_with_Electra_Palace_hotel.jpg", T("כיכר אריסטוטלוס במרכז סלוניקי, מול המפרץ", "Aristotelous Square in central Thessaloniki, facing the bay", "La place Aristote au centre de Thessalonique, face à la baie"), "Ymblanter", "CC BY-SA 4.0"),
+        wm("d/d9/Arch_of_Galerius_in_September_%283%29.jpg", T("שער גלריוס הרומי (קמארה) בסלוניקי", "The Roman Arch of Galerius (Kamara) in Thessaloniki", "L'arc romain de Galère (Kamara) à Thessalonique"), "Armineaghayan", "CC BY-SA 4.0"),
     ],
     "rhodes": [
-        wm("7/75/Rhodes_Old_Town_Street_of_Knights_6.JPG", T("רחוב האבירים בעיר העתיקה", "Street of the Knights, Old Town", "La rue des Chevaliers, vieille ville"), "", "Public domain"),
-        wm("d/d7/Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes%2C_Greece.jpg", T("לינדוס והאקרופוליס", "Lindos and its acropolis", "Lindos et son acropole"), "Ввласенко", "CC BY-SA 3.0"),
-        wm("6/6a/PANO_Kahal_Shalom_Synagogue.jpg", T("בית הכנסת קהל שלום (Kahal Shalom)", "Kahal Shalom Synagogue", "La synagogue Kahal Shalom"), "Yywilk", "CC BY-SA 4.0"),
+        wm("7/75/Rhodes_Old_Town_Street_of_Knights_6.JPG", T("רחוב האבירים בעיר העתיקה של רודוס, יוון", "The Street of the Knights in Rhodes Old Town, Greece", "La rue des Chevaliers dans la vieille ville de Rhodes, Grèce"), "", "Public domain"),
+        wm("d/d7/Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes%2C_Greece.jpg", T("הכפר הלבן לינדוס והאקרופוליס שמעליו, רודוס", "The white village of Lindos and its acropolis, Rhodes", "Le village blanc de Lindos et son acropole, Rhodes"), "Ввласенко", "CC BY-SA 3.0"),
+        wm("6/6a/PANO_Kahal_Shalom_Synagogue.jpg", T("בית הכנסת קהל שלום ברובע היהודי של רודוס, בית הכנסת הפעיל העתיק ביוון", "Kahal Shalom synagogue in the Jewish quarter of Rhodes, the oldest synagogue still in use in Greece", "La synagogue Kahal Shalom dans le quartier juif de Rhodes, la plus ancienne synagogue en activité de Grèce"), "Yywilk", "CC BY-SA 4.0"),
     ],
     "crete": [
-        wm("4/41/Chania_-_Venetian_harbor_2.jpg", T("הנמל הוונציאני של חאניה", "Chania's Venetian harbour", "Le port vénitien de La Canée"), "Lapplaender", "CC BY-SA 3.0 de"),
-        wm("1/1c/Knossos_R03.jpg", T("ארמון קנוסוס", "The palace of Knossos", "Le palais de Cnossos"), "Marc Ryckaert (MJJR)", "CC BY 3.0"),
-        wm("8/8a/Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete%2C_Greece.jpg", T("לגונת באלוס", "Balos lagoon", "Le lagon de Balos"), "dronepicr", "CC BY 2.0"),
+        wm("4/41/Chania_-_Venetian_harbor_2.jpg", T("הנמל הוונציאני והמגדלור של חאניה, כרתים", "The Venetian harbour and lighthouse of Chania, Crete", "Le port vénitien et le phare de La Canée, Crète"), "Lapplaender", "CC BY-SA 3.0 de"),
+        wm("1/1c/Knossos_R03.jpg", T("הארמון המינואי בקנוסוס ליד הרקליון, כרתים", "The Minoan palace of Knossos near Heraklion, Crete", "Le palais minoen de Cnossos près d'Héraklion, Crète"), "Marc Ryckaert (MJJR)", "CC BY 3.0"),
+        wm("8/8a/Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete%2C_Greece.jpg", T("לגונת באלוס הטורקיזית במערב כרתים, מבט מהאוויר", "Aerial view of the turquoise Balos lagoon in western Crete", "Vue aérienne du lagon turquoise de Balos, ouest de la Crète"), "dronepicr", "CC BY 2.0"),
     ],
     "mykonos": [
-        wm("d/db/Mykonos_06_2017_3621.jpg", T("טחנות הרוח", "The windmills", "Les moulins"), "Mariordo (Mario Roberto Durán Ortiz)", "CC BY-SA 4.0"),
-        wm("3/38/Sunset_of_Mykonos.jpg", T("ונציה הקטנה בשקיעה", "Little Venice at sunset", "La Petite Venise au coucher du soleil"), "Roberto Faccenda", "CC BY-SA 2.0"),
-        wm("9/96/Delos_3017.jpg", T("האתר הארכאולוגי בדלוס", "The archaeological site of Delos", "Le site archéologique de Délos"), "Geraki", "CC BY-SA 3.0 gr"),
+        wm("d/db/Mykonos_06_2017_3621.jpg", T("טחנות הרוח של קאטו מילי מעל העיירה של מיקונוס, יוון", "The Kato Mili windmills above Mykonos town, Greece", "Les moulins de Kato Mili au-dessus de la ville de Mykonos, Grèce"), "Mariordo (Mario Roberto Durán Ortiz)", "CC BY-SA 4.0"),
+        wm("3/38/Sunset_of_Mykonos.jpg", T("ונציה הקטנה במיקונוס בשקיעה", "Little Venice on Mykonos at sunset", "La Petite Venise de Mykonos au coucher du soleil"), "Roberto Faccenda", "CC BY-SA 2.0"),
+        wm("9/96/Delos_3017.jpg", T("האתר הארכאולוגי באי דלוס, שייט יום ממיקונוס", "The archaeological site on Delos, a day trip from Mykonos", "Le site archéologique de Délos, excursion depuis Mykonos"), "Geraki", "CC BY-SA 3.0 gr"),
     ],
     "santorini": [
-        wm("7/79/Oia_-_Santorini_-_Greece_-_16.jpg", T("אויה", "Oia", "Oia"), "Norbert Nagel", "CC BY-SA 3.0"),
-        wm("d/d5/Fira_and_crater_rim_seen_from_the_caldera_-_Santorini_-_Greece_-_02.jpg", T("פירה ושפת הקלדרה", "Fira and the caldera rim", "Fira et le bord de la caldeira"), "Norbert Nagel", "CC BY-SA 3.0"),
-        wm("3/38/Santorin_%28GR%29%2C_Fira%2C_Caldera_--_2017_--_2608.jpg", T("הקלדרה", "The caldera", "La caldeira"), "Dietmar Rabich", "CC BY-SA 4.0"),
+        wm("7/79/Oia_-_Santorini_-_Greece_-_16.jpg", T("בתים לבנים וכנסיות עם כיפות כחולות באויה, סנטוריני", "White houses and blue-domed churches in Oia, Santorini", "Maisons blanches et églises à coupole bleue à Oia, Santorin"), "Norbert Nagel", "CC BY-SA 3.0"),
+        wm("d/d5/Fira_and_crater_rim_seen_from_the_caldera_-_Santorini_-_Greece_-_02.jpg", T("העיירה פירה על שפת הקלדרה בסנטוריני, מבט מהים", "Fira on the caldera rim of Santorini, seen from the sea", "Fira au bord de la caldeira de Santorin, vue de la mer"), "Norbert Nagel", "CC BY-SA 3.0"),
+        wm("3/38/Santorin_%28GR%29%2C_Fira%2C_Caldera_--_2017_--_2608.jpg", T("הקלדרה של סנטוריני במבט מפירה", "The Santorini caldera seen from Fira", "La caldeira de Santorin vue de Fira"), "Dietmar Rabich", "CC BY-SA 4.0"),
     ],
     "corfu": [
-        wm("3/30/Liston_Korfu.jpg", T("הליסטון (Liston) בעיר העתיקה", "The Liston, Old Town", "Le Liston, vieille ville"), "Hajotthu", "CC BY-SA 3.0"),
-        wm("d/de/Corfu_Old_Fortress_R02.jpg", T("המבצר הישן", "The Old Fortress", "La vieille forteresse"), "Marc Ryckaert (MJJR)", "CC BY 3.0"),
-        wm("1/1f/Paleokastritsa%2C_Corfu_-_Greece.jpg", T("פלאוקסטריצה", "Paleokastritsa", "Paléokastritsa"), "Jocelyn777", "CC BY-SA 4.0"),
+        wm("3/30/Liston_Korfu.jpg", T("טיילת הליסטון בעיר העתיקה של קורפו, יוון", "The Liston arcade in Corfu Old Town, Greece", "Les arcades du Liston dans la vieille ville de Corfou, Grèce"), "Hajotthu", "CC BY-SA 3.0"),
+        wm("d/de/Corfu_Old_Fortress_R02.jpg", T("המבצר הישן של קורפו מעל הים", "The Old Fortress of Corfu above the sea", "La vieille forteresse de Corfou au-dessus de la mer"), "Marc Ryckaert (MJJR)", "CC BY 3.0"),
+        wm("1/1f/Paleokastritsa%2C_Corfu_-_Greece.jpg", T("מפרצי פלאוקסטריצה בחוף המערבי של קורפו", "The bays of Paleokastritsa on Corfu's west coast", "Les baies de Paléokastritsa sur la côte ouest de Corfou"), "Jocelyn777", "CC BY-SA 4.0"),
     ],
     "islands": [
-        wm("1/1e/Naxos_%CE%9D%CE%AC%CE%BE%CE%BF%CF%82_Chora_2020-08-20_34_Portara_%CE%A0%CE%BF%CF%81%CF%84%CE%AC%CF%81%CE%B1_Blues_Star_Ferry_Delos.jpg", T("הפורטרה (Portara) בנקסוס", "The Portara on Naxos", "La Portara à Naxos"), "Manfred Werner (Tsui)", "CC BY-SA 4.0"),
-        wm("9/9d/Naoussa_Harbour_-_panoramio.jpg", T("נמל נאוסה (Naoussa) בפארוס", "Naoussa harbour, Paros", "Le port de Naoussa, Paros"), "ian freeman", "CC BY-SA 3.0"),
-        wm("5/5d/Navagio_beach_Zakynthos_3.jpg", T("חוף נבאג'יו (Navagio) בזקינתוס", "Navagio beach, Zakynthos", "La plage de Navagio, Zante"), "kallerna", "CC BY-SA 4.0"),
+        wm("1/1e/Naxos_%CE%9D%CE%AC%CE%BE%CE%BF%CF%82_Chora_2020-08-20_34_Portara_%CE%A0%CE%BF%CF%81%CF%84%CE%AC%CF%81%CE%B1_Blues_Star_Ferry_Delos.jpg", T("שער הפורטרה ליד העיר נקסוס, האיים הקיקלאדיים", "The Portara gateway by Naxos town, Cyclades", "La Portara près de la ville de Naxos, Cyclades"), "Manfred Werner (Tsui)", "CC BY-SA 4.0"),
+        wm("9/9d/Naoussa_Harbour_-_panoramio.jpg", T("נמל הדייגים של נאוסה באי פארוס, יוון", "The fishing harbour of Naoussa on Paros, Greece", "Le port de pêche de Naoussa à Paros, Grèce"), "ian freeman", "CC BY-SA 3.0"),
+        wm("5/5d/Navagio_beach_Zakynthos_3.jpg", T("חוף נבאג'יו וספינה הטרופה בזקינתוס, יוון", "Navagio beach and its shipwreck on Zakynthos, Greece", "La plage de Navagio et son épave à Zante, Grèce"), "kallerna", "CC BY-SA 4.0"),
     ],
 }
 

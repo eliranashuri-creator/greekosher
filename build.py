@@ -40,6 +40,7 @@ def t(x):
     return greek(v) if L == "he" and isinstance(x, dict) else v
 def e(s): return html.escape(str(s), quote=True)
 def te(x): return e(t(x))
+def ta(x): return e(x[L] if isinstance(x, dict) else x)  # לטקסט alt: בלי תוספת ההגייה
 def fmt_date(iso):
     y, m, d = iso.split("-")
     return "%d.%d.%s" % (int(d), int(m), y)
@@ -120,10 +121,22 @@ def wa(p): return "https://wa.me/%s?text=%s" % (re.sub(r"\D", "", p), quote_plus
 ICONS = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, "src/icons")) if f.endswith(".webp")}
 def icon(n, cls="ic"):
     return '<img class="%s" src="%s/assets/icons/%s.webp" alt="" width="64" height="64" loading="lazy" aria-hidden="true">' % (cls, BASE, n)
-DEST_IMG = {d["slug"]: os.path.exists(os.path.join(ROOT, "src/img/dest-%s.webp" % d["slug"])) for d in DESTS}
+ILLU = {
+    "athens": T("איור של האקרופוליס מעל בתי פלאקה באתונה, יוון", "Illustration of the Acropolis above the houses of Plaka, Athens, Greece", "Illustration de l'Acropole au-dessus des maisons de Plaka, Athènes, Grèce"),
+    "thessaloniki": T("איור של המגדל הלבן וטיילת הים של סלוניקי, יוון", "Illustration of the White Tower and the waterfront of Thessaloniki, Greece", "Illustration de la Tour Blanche et du front de mer de Thessalonique, Grèce"),
+    "rhodes": T("איור של חומות העיר העתיקה ושער מבוצר ברודוס, יוון", "Illustration of the Old Town walls and a fortified gate in Rhodes, Greece", "Illustration des remparts et d'une porte fortifiée de la vieille ville de Rhodes, Grèce"),
+    "crete": T("איור של הנמל הוונציאני והמגדלור של חאניה, כרתים", "Illustration of the Venetian harbour and lighthouse of Chania, Crete", "Illustration du port vénitien et du phare de La Canée, Crète"),
+    "mykonos": T("איור של טחנות הרוח של מיקונוס מעל הים, יוון", "Illustration of the Mykonos windmills above the sea, Greece", "Illustration des moulins de Mykonos au-dessus de la mer, Grèce"),
+    "santorini": T("איור של כנסיות עם כיפות כחולות ושקיעה מעל הקלדרה בסנטוריני", "Illustration of blue-domed churches and a sunset over the Santorini caldera", "Illustration d'églises à coupole bleue et d'un coucher de soleil sur la caldeira de Santorin"),
+    "corfu": T("איור של בתי העיר העתיקה של קורפו לאורך המפרץ, יוון", "Illustration of Corfu Old Town houses along the bay, Greece", "Illustration des maisons de la vieille ville de Corfou le long de la baie, Grèce"),
+    "islands": T("איור של מעבורת שנכנסת לנמל באי יווני", "Illustration of a ferry arriving at a Greek island harbour", "Illustration d'un ferry arrivant dans le port d'une île grecque"),
+}
+def ill_alt(slug):
+    return ta(ILLU[slug]) if slug in ILLU else ""
+DEST_IMG = {d["slug"]: os.path.exists(os.path.join(ROOT, "src/img/kosher-travel-%s-greece.webp" % d["slug"])) for d in DESTS}
 def dest_photo(d, cls="photo", eager=False):
     if DEST_IMG[d["slug"]]:
-        return '<div class="%s"><img src="%s/assets/img/dest-%s.webp" alt="%s" width="960" height="589"%s></div>' % (cls, BASE, d["slug"], te(d["name"]), "" if eager else ' loading="lazy"')
+        return '<div class="%s"><img src="%s/assets/img/kosher-travel-%s-greece.webp" alt="%s" width="960" height="589"%s></div>' % (cls, BASE, d["slug"], ill_alt(d["slug"]), "" if eager else ' loading="lazy"')
     return '<div class="%s noimg">%s</div>' % (cls, icon("o-map", "ic big"))
 def asset_hash():
     h = hashlib.md5()
@@ -164,7 +177,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="{'article' if path.startswith('blog/') and path != 'blog/' else 'website'}"><meta property="og:site_name" content="GreeKosher"><meta property="og:locale" content="{OG_LOCALE[L]}">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}">
-<meta property="og:image" content="{e(og or URL + '/assets/img/og.jpg')}"><meta property="og:image:width" content="{960 if og and 'dest-' in og else 1200}"><meta property="og:image:height" content="{589 if og and 'dest-' in og else 630}">
+<meta property="og:image" content="{e(og or URL + '/assets/img/greekosher-kosher-travel-greece.jpg')}"><meta property="og:image:width" content="{960 if og and 'kosher-travel-' in og else 1200}"><meta property="og:image:height" content="{589 if og and 'kosher-travel-' in og else 630}">
 <meta name="twitter:card" content="summary_large_image"><meta name="msvalidate.01" content="AEF3B3418CF99A9C8C7B3C2B02ECC482">
 <link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="icon" href="{BASE}/assets/img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="{BASE}/assets/img/apple-touch-icon.png">
@@ -176,7 +189,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <body>
 <a class="skip" href="#main">{te(UI['skip'])}</a>
 <header class="wrap top">
-<a class="brand" href="{href('')}" aria-label="GreeKosher - {te(CFG['tagline'])}"><img src="{BASE}/assets/img/logo.webp" alt="GreeKosher" width="520" height="167"><span>{te(CFG['tagline'])}</span></a>
+<a class="brand" href="{href('')}" aria-label="GreeKosher - {te(CFG['tagline'])}"><img src="{BASE}/assets/img/greekosher-logo.webp" alt="GreeKosher" width="520" height="167"><span>{te(CFG['tagline'])}</span></a>
 <nav class="mainnav" aria-label="{te(UI['menu'])}">{nav}</nav>
 <div class="lang" role="group" aria-label="Language">{lsw}</div>
 </header>
@@ -185,7 +198,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 {body}
 </main>
 <footer class="foot"><div class="wrap fgrid">
-<div><img src="{BASE}/assets/img/logo.webp" alt="GreeKosher" width="190" height="61" loading="lazy"><p>{te(UI['disclaimer'])}</p><p class="small">{te(UI['updated'])}{fmt_date(UPD)}</p></div>
+<div><img src="{BASE}/assets/img/greekosher-logo.webp" alt="{ta(T('GreeKosher - מדריך כשר ליוון', 'GreeKosher - kosher guide to Greece', 'GreeKosher - guide casher de la Grèce'))}" width="190" height="61" loading="lazy"><p>{te(UI['disclaimer'])}</p><p class="small">{te(UI['updated'])}{fmt_date(UPD)}</p></div>
 <div><h2>{te(UI['dests'])}</h2>{dests_foot}</div>
 <div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a><a href="{href('kashrut/')}">{te(T('מונחי כשרות', 'Kashrut terms', 'Termes de cacherout'))}</a><a href="{href('info/')}">{te(T('מידע למטייל', 'Travel info', 'Infos pratiques'))}</a><a href="{href('heritage/')}">{te(T('מורשת יהודית', 'Jewish heritage', 'Patrimoine juif'))}</a><a href="{href('blog/')}">{te(T('בלוג', 'Blog', 'Blog'))}</a></div>
 <div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a></div>
@@ -428,7 +441,7 @@ def home():
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
 <div class="trustline"><span>{te(T('{n} מקומות מאומתים', '{n} verified places', '{n} lieux vérifiés')).replace('{n}', str(n_ok))}</span><span>{te(T('מקור וגוף משגיח לכל מקום', 'Source and supervisor for each place', 'Source et surveillance pour chaque lieu'))}</span><span>{te(UI['updated'])}{fmt_date(UPD)}</span></div>
 </div>
-<figure><img src="{BASE}/assets/img/hero.webp" alt="{te(T('איור של נמל דייגים באי יווני', 'Illustration of a fishing harbour on a Greek island', "Illustration d'un port de pêche sur une île grecque"))}" width="1000" height="667" fetchpriority="high"></figure>
+<figure><img src="{BASE}/assets/img/greek-island-harbour-kosher-travel.webp" alt="{ta(T('איור של נמל דייגים באי יווני - טיול כשר ביוון', 'Illustration of a fishing harbour on a Greek island - kosher travel in Greece', "Illustration d'un port de pêche sur une île grecque - voyage casher en Grèce"))}" width="1000" height="667" fetchpriority="high"></figure>
 </section>
 <nav class="wrap quick" aria-label="{te(T('גישה מהירה', 'Quick access', 'Accès rapide'))}">{qhtml}</nav>
 <section class="wrap dest" id="destinations" aria-labelledby="dh">
@@ -448,7 +461,7 @@ def home():
 <section class="wrap faqs" aria-labelledby="qh"><h2 id="qh">{te(T('שאלות נפוצות', 'FAQ', 'Questions fréquentes'))}</h2>{faq_html(qs)}</section>
 """
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "GreeKosher", "url": abs_url(""), "inLanguage": L, "description": t(CFG["tagline"]),
-           "publisher": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/", "logo": URL + "/assets/img/logo.png", "email": CFG["contact_email"]}}
+           "publisher": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/", "logo": URL + "/assets/img/greekosher-logo.png", "email": CFG["contact_email"]}}
     write("", page("", "", t(T("המדריך למטייל הכשר ביוון: בתי חב״ד, מסעדות כשרות, מכולות, שבת ופסח 2027 באתונה, סלוניקי, רודוס, כרתים, מיקונוס והאיים - עם מקור ותאריך בדיקה לכל מקום.",
                                 "The kosher traveller's guide to Greece: Chabad Houses, kosher restaurants, groceries, Shabbat and Pesach 2027 in Athens, Thessaloniki, Rhodes, Crete, Mykonos and the islands - with a source and check date for every place.",
                                 "Le guide du voyageur casher en Grèce : Beth Habad, restaurants casher, épiceries, Chabbat et Pessah 2027 à Athènes, Thessalonique, Rhodes, en Crète, à Mykonos et dans les îles - avec source et date de vérification.")),
@@ -464,7 +477,7 @@ def map_section():
     return (f'<section class="wrap mapsec" aria-labelledby="mh"><div class="mapcopy"><div class="eyebrow">{te(T("יוון על המפה", "Greece at a glance", "La Grèce en un coup d’œil"))}</div><h2 id="mh">{te(T("איפה יש כשר ביוון", "Where to find kosher in Greece", "Où manger casher en Grèce"))}</h2>'
             f'<p>{te(T("נקודה כחולה: שירות כשר קבוע. נקודה כתומה: עונתי או בהזמנה מראש. לחצו על יעד לפרטים.", "Blue dot: regular kosher service. Orange dot: seasonal or by advance order. Tap a destination for details.", "Point bleu : service casher régulier. Point orange : saisonnier ou sur commande. Touchez une destination."))}</p>'
             f'<ul class="mlegend"><li><span class="dot"></span>{te(T("שירות קבוע", "Regular service", "Service régulier"))}</li><li><span class="dot warn"></span>{te(T("עונתי או בהזמנה", "Seasonal or to order", "Saisonnier ou sur commande"))}</li></ul></div>'
-            f'<div class="map" role="group" aria-label="{te(T("מפת היעדים", "Destinations map", "Carte des destinations"))}"><img src="{BASE}/assets/img/greece-map.svg" alt="" width="1000" height="{MAP["H"]}" loading="lazy">{pins}</div></section>')
+            f'<div class="map" role="group" aria-label="{te(T("מפת היעדים", "Destinations map", "Carte des destinations"))}"><img src="{BASE}/assets/img/greece-kosher-destinations-map.svg" alt="{ta(T("מפת יוון עם היעדים הכשרים ובתי חב״ד", "Map of Greece with kosher destinations and Chabad Houses", "Carte de la Grèce avec les destinations casher et les Beth Habad"))}" width="1000" height="{MAP["H"]}" loading="lazy">{pins}</div></section>')
 
 def legend():
     txt = {"ok": T("פורסם במקור רשמי - אתר חב״ד, הגוף המשגיח או העסק - ונבדק בתאריך המצוין.", "Published by an official source - Chabad, the supervising body or the business - and checked on the date shown.", "Publié par une source officielle - Beth Habad, organisme de surveillance ou établissement - et vérifié à la date indiquée."),
@@ -496,7 +509,7 @@ def gallery(slug):
     ph = PHOTOS.get(slug) or []
     if not ph: return ""
     figs = "".join('<figure><img src="%s" srcset="%s 640w, %s 1280w" sizes="(max-width:650px) 92vw, 30vw" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
-                   % (e(p["u"]), e(p["u"].replace("/1280px-", "/640px-")), e(p["u"]), te(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(p["lic"])) for p in ph)
+                   % (e(p["u"]), e(p["u"].replace("/1280px-", "/640px-")), e(p["u"]), ta(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(p["lic"])) for p in ph)
     return '<div class="gallery">%s</div>' % figs
 def dist_label(m):
     if m == 0: return t(T("בתוך המלון", "Inside the hotel", "Dans l'hôtel"))
@@ -631,7 +644,7 @@ def pesach_card(x):
 def article(path, title, desc, inner, active="", extra_ld=None):
     body = crumb_html([(t(UI["home"]), ""), (title, path)]) + f'<article class="wrap prose"><h1>{e(title)}</h1>{inner}</article>'
     ld = [crumbs([(t(UI["home"]), ""), (title, path)]), {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": L,
-          "dateModified": UPD, "author": {"@type": "Organization", "name": "GreeKosher"}, "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/logo.png"}}}] + (extra_ld or [])
+          "dateModified": UPD, "author": {"@type": "Organization", "name": "GreeKosher"}, "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/greekosher-logo.png"}}}] + (extra_ld or [])
     write(path, page(path, title, desc, body, ld, active=path))
 
 def heritage_page():
@@ -671,7 +684,7 @@ def kashrut_page():
     article("kashrut/", t(T("מונחי כשרות - מדריך", "Kashrut terms explained", "Les termes de cacherout")), t(T("מהדרין, גלאט, חלק בית יוסף, בישול ישראל, חלב ישראל ופת ישראל, קטניות ושרויה - ומי משגיח על המקומות הכשרים ביוון.", "Mehadrin, glatt, Chalak Beit Yosef, bishul Yisrael, chalav and pat Yisrael, kitniyot and gebrokts - and who supervises kosher places in Greece.", "Mehadrin, glatt, 'Halak Beth Yossef, bichoul Israël, 'halav et pat Israël, kitniyot et chrouya - et qui surveille les lieux casher en Grèce.")), inner)
 
 def post_card(p):
-    return (f'<a class="post" href="{href("blog/%s/" % p["slug"])}"><div class="pimg"><img src="{BASE}/assets/img/dest-{p["img"]}.webp" alt="" width="960" height="589" loading="lazy"></div>'
+    return (f'<a class="post" href="{href("blog/%s/" % p["slug"])}"><div class="pimg"><img src="{BASE}/assets/img/kosher-travel-{p["img"]}-greece.webp" alt="{ill_alt(p["img"])}" width="960" height="589" loading="lazy"></div>'
             f'<div class="pbody"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><h3>{te(p["title"])}</h3><p>{te(p["desc"])}</p></div></a>')
 def render_blocks(blocks):
     h, toc, faqs, words, n = "", "", [], 0, 0
@@ -704,7 +717,7 @@ def render_blocks(blocks):
             dest, i = v
             ph = PHOTOS[dest][i]
             h += ('<figure class="pphoto"><img src="%s" srcset="%s 640w, %s 1280w" sizes="(max-width:900px) 92vw, 860px" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
-                  % (e(ph["u"]), e(ph["u"].replace("/1280px-", "/640px-")), e(ph["u"]), te(ph["alt"]), te(ph["alt"]), e(ph["src"]), EXT,
+                  % (e(ph["u"]), e(ph["u"].replace("/1280px-", "/640px-")), e(ph["u"]), ta(ph["alt"]), te(ph["alt"]), e(ph["src"]), EXT,
                      e(ph["by"] if ph["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(ph["lic"])))
         elif kind == "faq":
             n += 1
@@ -743,16 +756,16 @@ def blog_pages():
         body = (crumb_html([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/"), (t(p["title"]), path)])
                 + f'<article class="wrap prose post-art"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><h1>{te(p["title"])}</h1><p class="lead">{te(p["desc"])}</p>'
                 + f'<p class="pmeta">{te(T("זמן קריאה: %d דקות", "%d min read", "Lecture : %d min")) % max(3, round(words / (150 if L == "he" else 220)))} · {te(T("נבדק מול מקורות רשמיים", "Checked against official sources", "Vérifié auprès de sources officielles"))}</p>'
-                + f'<figure class="pfig"><img src="{BASE}/assets/img/dest-{p["img"]}.webp" alt="" width="960" height="589" fetchpriority="high"></figure>'
+                + f'<figure class="pfig"><img src="{BASE}/assets/img/kosher-travel-{p["img"]}-greece.webp" alt="{ill_alt(p["img"])}" width="960" height="589" fetchpriority="high"></figure>'
                 + toc_after_box(html_, (f'<nav class="toc" aria-label="{te(T("בכתבה", "In this article", "Dans cet article"))}"><strong>{te(T("בכתבה", "In this article", "Dans cet article"))}</strong><ol>{toc}</ol></nav>' if toc.count("<li>") >= 4 else ""))
                 + postkit(p) + '</article>'
                 + f'<section class="wrap more-dests"><h2>{te(T("כתבות נוספות", "More articles", "Autres articles"))}</h2><div class="posts">{"".join(post_card(x) for x in others)}</div></section>')
         ld = [crumbs([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/"), (t(p["title"]), path)]),
               {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t(p["title"]), "description": t(p["desc"]), "inLanguage": L, "datePublished": p["date"], "dateModified": UPD,
-               "image": URL + "/assets/img/dest-%s.webp" % p["img"], "mainEntityOfPage": abs_url(path), "author": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/"},
-               "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/logo.png"}}, "wordCount": words}]
+               "image": URL + "/assets/img/kosher-travel-%s-greece.webp" % p["img"], "mainEntityOfPage": abs_url(path), "author": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/"},
+               "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/greekosher-logo.png"}}, "wordCount": words}]
         if faqs: ld.append(faq_ld(faqs))
-        write(path, page(path, t(p["title"]), t(p["desc"]), body, ld, og=URL + "/assets/img/dest-%s.webp" % p["img"], active="blog/"))
+        write(path, page(path, t(p["title"]), t(p["desc"]), body, ld, og=URL + "/assets/img/kosher-travel-%s-greece.webp" % p["img"], active="blog/"))
 
 def shabbat_page():
     rows = "".join(f'<li><a href="{href("d/%s/" % d["slug"])}"><strong>{te(d["name"])}</strong></a> - {te(d["shabbat"])}' + (" " + aff_btn(*book_url("near", d["slug"])[:1], T("מלונות במרחק הליכה מבית חב״ד", "Hotels within walking distance of Chabad", "Hôtels à pied du Beth Habad"), book_url("near", d["slug"])[1]) if chabad_of(d["slug"]) else "") + '</li>' for d in DESTS)
@@ -947,13 +960,23 @@ def llms_full():
     out += ["", "## Affiliate disclosure", "Some links on GreeKosher are affiliate links (Travelpayouts network: Aviasales, Yesim, Klook, Kiwitaxi, Localrent). Listings and their order do not depend on commissions. Contact: " + CFG["contact_email"]]
     open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(out))
 
+def page_images(p, l):
+    """תמונות תוכן מהעמוד שנבנה (בלי אייקונים ולוגו) לסייטמאפ התמונות של גוגל."""
+    fp = os.path.join(OUT, ("" if l == "he" else l + "/") + p, "index.html")
+    if not os.path.exists(fp): return ""
+    srcs = []
+    for src in re.findall(r'<img src="([^"]+)"', open(fp, encoding="utf-8").read()):
+        if "/icons/" in src or "logo" in src or src in srcs: continue
+        srcs.append(src)
+    return "".join("<image:image><image:loc>%s</image:loc></image:image>" % e(x if x.startswith("http") else URL + x) for x in srcs[:20])
+
 def sitemap():
     groups = {}
     for l, p in PAGES: groups.setdefault(p, set()).add(l)
-    xs = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    xs = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p, ls in sorted(groups.items()):
         for l in sorted(ls):
-            xs.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>" % (e(abs_url(p, l)), UPD, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, e(abs_url(p, x))) for x in sorted(ls))))
+            xs.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s%s</url>" % (e(abs_url(p, l)), UPD, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, e(abs_url(p, x))) for x in sorted(ls)), page_images(p, l)))
     xs.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xs))
     ai = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "PerplexityBot", "Perplexity-User",
