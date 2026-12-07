@@ -7,6 +7,7 @@ POST = {
  "desc": T("איך שומרים שבת בסנטוריני, בפארוס, בנקסוס, בקורפו או בזקינתוס: הזמנת אוכל מאתונה, בחירת חדר, מפתחות וחיישנים, נרות במלון, מעבורות ורשימת ציוד.",
            "How to keep Shabbat on Santorini, Paros, Naxos, Corfu or Zakynthos: ordering food from Athens, choosing a room, keys and sensors, candles in a hotel, ferries and a packing list.",
            "Comment garder Chabbat à Santorin, Paros, Naxos, Corfou ou Zante : commander depuis Athènes, choisir sa chambre, clés et détecteurs, bougies à l'hôtel, ferries et liste d'affaires."),
+ "dest": 'islands',
  "blocks": [
   ("box", (T("בקצרה", "At a glance", "En bref"), [
     T("בתי חב״ד פועלים כל השנה באתונה, בסלוניקי, ברודוס ובכרתים, ובמיקונוס בעונה. בשאר האיים מתארגנים לבד.", "Chabad Houses run year-round in Athens, Thessaloniki, Rhodes and Crete, and in season on Mykonos. On other islands you organise yourself.", "Des Beth Habad fonctionnent toute l'année à Athènes, Thessalonique, Rhodes et en Crète, et en saison à Mykonos. Ailleurs, on s'organise seul."),
@@ -40,6 +41,7 @@ POST = {
   ("p", T("בכל סופר גדול ביוון יש פירות, ירקות וביצים. מוצרים מעובדים קונים רק לפי רשימת המוצרים הכשרים של חב״ד יוון. כדאי לשמור אותה בטלפון לפני הנסיעה, כי בחלק מהאיים הקליטה חלשה. לחם, גבינות ויין מקומיים אינם בהשגחה, ולכן מביאים אותם במשלוח או מהבית.",
              "Every large Greek supermarket has fruit, vegetables and eggs. Buy processed products only by the Chabad of Greece kosher list - save it on your phone before you go, since reception is weak on some islands. Local bread, cheese and wine aren't supervised, so bring them by delivery or from home.",
              "Chaque grand supermarché grec a fruits, légumes et œufs. Les produits transformés, uniquement selon la liste casher de Chabad Grèce - enregistrez-la avant de partir, le réseau est faible sur certaines îles. Pain, fromage et vin locaux ne sont pas sous surveillance : faites-les livrer ou apportez-les.")),
+  ("book", [(T('eSIM ליוון', 'eSIM for Greece', 'eSIM pour la Grèce'), 'yesim', None)]),
   ("h2", T("שלב 2: החדר", "Step 2: the room", "Étape 2 : la chambre")),
   ("p", T("החדר הוא המקום שבו תעבור רוב השבת, ולכן הוא חשוב יותר מהנוף. ככה בוחרים:",
              "You'll spend most of Shabbat in the room, so it matters more than the view. What to look for:",

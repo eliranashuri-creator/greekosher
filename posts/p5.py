@@ -7,6 +7,7 @@ POST = {
  "desc": T("שני האיים המפורסמים של הקיקלאדים, זה מול זה: אוכל כשר, שבת, אווירה, חופים, מחירים ומתי לבוא. וגם איך לשלב את שניהם בטיול אחד.",
            "The Cyclades' two famous islands side by side: kosher food, Shabbat, atmosphere, beaches, cost and when to go - and how to combine both in one trip.",
            "Les deux îles phares des Cyclades face à face : casher, Chabbat, ambiance, plages, budget et saison - et comment combiner les deux en un seul voyage."),
+ "dest": 'mykonos',
  "blocks": [
   ("box", (T("השורה התחתונה", "The bottom line", "En résumé"), [
     T("למי ששומר שבת ונוסע בעונה, מיקונוס נוחה יותר: יש בה בית חב״ד עם סעודות ואוכל כשר.", "For Shabbat observers travelling in season, Mykonos is easier: it has a Chabad House with meals and kosher food.", "Pour qui garde Chabbat et voyage en saison, Mykonos est plus simple : Beth Habad avec repas et nourriture casher."),
@@ -37,6 +38,7 @@ POST = {
     T("חופים: פסרו ופלטיס יאלוס בדרום מתאימים למשפחות. החופים הצפוניים פראיים יותר, אבל ביום של מלטמי הם סוערים.", "Beaches: Psarou and Platis Gialos in the south suit families; the northern beaches are wilder but rough on meltemi days.", "Plages : Psarou et Platis Gialos au sud conviennent aux familles ; celles du nord sont plus sauvages mais agitées les jours de meltem."),
     T("אנו מרה (Ano Mera): הכפר הפנימי של האי, עם מנזר וכיכר שקטה, הפוך לגמרי מההמולה של העיירה.", "Ano Mera: the island's inland village, with a monastery and a quiet square - the opposite of the town's bustle.", "Ano Mera : le village de l'intérieur, avec son monastère et sa place tranquille - l'opposé de l'agitation du bourg."),
   ]),
+  ("book", [(T('שייט לדלוס', 'Delos boat trips', 'Bateaux pour Délos'), 'klook', 'Delos Mykonos')]),
   ("h2", T("סנטוריני", "Santorini", "Santorin")),
   ("photo", ("santorini", 0)),
   ("h3", T("כשרות ושבת", "Kashrut and Shabbat", "Cacherout et Chabbat")),
@@ -50,6 +52,7 @@ POST = {
     T("שייט בקלדרה: מגיעים לאי הגעש ולמעיינות החמים, וחוזרים לשקיעה מהמים, הרחק מההמונים של אויה.", "A caldera cruise: the volcano island and hot springs, and a sunset from the water - away from the Oia crowds.", "Une croisière dans la caldeira : l'île du volcan, les sources chaudes, et le coucher de soleil depuis l'eau - loin de la foule d'Oia."),
     T("חופים שחורים: פריסה (Perissa) וקמרי (Kamari). החול מתחמם מאוד, אז נועלים נעלי ים.", "Black-sand beaches: Perissa and Kamari. The sand gets very hot - wear water shoes.", "Plages de sable noir : Perissa et Kamari. Le sable chauffe beaucoup : prévoyez des chaussures d'eau."),
   ]),
+  ("book", [(T('שייט בקלדרה', 'Caldera cruises', 'Croisières dans la caldeira'), 'klook', 'Santorini caldera cruise'), (T('כרטיסים לאקרוטירי', 'Akrotiri tickets', 'Billets pour Akrotiri'), 'klook', 'Akrotiri Santorini')]),
   ("warn", T("בסנטוריני, באמצע היום, מגיעים לפירה אלפי נוסעים מספינות קרוז. את פירה ואויה מבקרים מוקדם בבוקר או אחרי שהספינות עוזבות.", "Thousands of cruise-ship passengers pour into Fira around midday. Visit Fira and Oia early in the morning or after the ships leave.", "Des milliers de croisiéristes envahissent Fira vers midi. Visitez Fira et Oia tôt le matin ou après le départ des navires.")),
   ("h2", T("לשלב את שניהם: מסלול של שבוע", "Combine both: a one-week plan", "Combiner les deux : un plan d'une semaine")),
   ("p", T("מעבורות מהירות מחברות בין מיקונוס לסנטוריני בעונה, בהפלגה של שעתיים עד שלוש שעות, תלוי בחברה ובעצירות. כך נראה שבוע שבו כל יום מנוצל והשבת מסודרת:",
@@ -61,6 +64,7 @@ POST = {
     [T("ה-ו", "Thu-Fri", "Jeu-ven"), T("מיקונוס", "Mykonos", "Mykonos"), T("דלוס, ונציה הקטנה וחופים", "Delos, Little Venice and beaches", "Délos, Petite Venise et plages")],
     [T("שבת", "Shabbat", "Chabbat"), T("מיקונוס", "Mykonos", "Mykonos"), T("סעודות בבית חב״ד בהרשמה מראש", "Chabad meals by advance registration", "Repas au Beth Habad sur inscription")],
   ])),
+  ("book", [(T('טיסות למיקונוס', 'Flights to Mykonos', 'Vols pour Mykonos'), 'flights', 'JMK'), (T('טיסות לסנטוריני', 'Flights to Santorini', 'Vols pour Santorin'), 'flights', 'JTR')]),
   ("tip", T("יש טיסות ישירות מתל אביב לשני האיים בעונה. אפשר לנחות באחד ולחזור מהשני, וכך לחסוך את ההפלגה חזרה.", "In season there are direct flights from Tel Aviv to both islands - land on one and fly home from the other to save the return crossing.", "En saison, il existe des vols directs de Tel-Aviv vers les deux îles : atterrissez sur l'une et repartez de l'autre pour éviter la traversée retour.")),
   ("h2", T("מתי לבוא", "When to go", "Quand partir")),
   ("p", T("מאי, יוני וספטמבר הם החודשים הטובים ביותר לשני האיים: הים חם מספיק, יש פחות צפיפות, והרוח מתונה יותר. ביולי ובאוגוסט המחירים מגיעים לשיא ורוחות המלטמי חזקות. מנובמבר עד מרץ רוב המלונות והמסעדות בשני האיים סגורים, ובמיקונוס גם אין שירות כשר.",

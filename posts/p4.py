@@ -7,6 +7,7 @@ POST = {
  "desc": T("העיר שבה היהודים היו הקבוצה הגדולה ביותר במשך מאות שנים: המוזיאון היהודי, בית הכנסת ששרד, כיכר החירות והשוק של מודיאנו, לצד הטיילת, החומות ושבת בבית חב״ד.",
            "The city where Jews were the largest group for centuries: the Jewish Museum, the synagogue that survived, Liberty Square and the Modiano market, alongside the waterfront, the walls and Shabbat at Chabad.",
            "La ville où les Juifs formèrent le groupe le plus nombreux pendant des siècles : le Musée juif, la synagogue rescapée, la place de la Liberté et le marché Modiano, avec le front de mer, les remparts et Chabbat au Beth Habad."),
+ "dest": 'thessaloniki',
  "blocks": [
   ("box", (T("בקצרה", "At a glance", "En bref"), [
     T("2-3 ימים מספיקים לעיר עצמה. יש טיסות ישירות מתל אביב.", "Two to three days are enough for the city itself. There are direct flights from Tel Aviv.", "Deux à trois jours suffisent pour la ville. Vols directs depuis Tel-Aviv."),
@@ -44,6 +45,7 @@ POST = {
   ("p", T("בית הקברות היהודי העתיק, שבו נקברו לפי ההערכות מאות אלפי אנשים במשך מאות שנים, השתרע באזור שבו נמצא היום הקמפוס של אוניברסיטת אריסטו. בתוך הקמפוס הוצבה אנדרטה לזכרו. מצבות שנשדדו ממנו שימשו לבנייה ברחבי העיר, ובכמה מקומות אפשר לראות אותן עד היום.",
              "The ancient Jewish cemetery, where by estimates hundreds of thousands were buried over centuries, covered the area of today's Aristotle University campus. A memorial to it now stands on campus. Tombstones looted from it were used in construction across the city, and in some places they can still be seen.",
              "L'ancien cimetière juif, où des centaines de milliers de personnes auraient été inhumées au fil des siècles, s'étendait sur l'actuel campus de l'université Aristote. Un mémorial y a été érigé. Des stèles pillées servirent à la construction dans toute la ville, et on en voit encore à certains endroits.")),
+  ("book", [(T('סיורי מורשת יהודית בסלוניקי', 'Jewish heritage tours in Thessaloniki', 'Visites du patrimoine juif à Thessalonique'), 'klook', 'Thessaloniki Jewish')]),
   ("h2", T("סלוניקי של היום", "Thessaloniki today", "Thessalonique aujourd'hui")),
   ("photo", ("thessaloniki", 0)),
   ("p", T("סלוניקי היא עיר של סטודנטים, בתי קפה וטיילת ארוכה לאורך המפרץ. אחרי יום המורשת כדאי להקדיש יום לעיר עצמה:",
@@ -67,6 +69,7 @@ POST = {
     [T("הר האולימפוס", "Mount Olympus", "Le mont Olympe"), T("כשעה וחצי", "About 90 minutes", "Environ 1h30"), T("מסלולי הליכה בערוץ אניפאס מהכפר ליטוכורו (Litochoro)", "Hiking trails in the Enipeas gorge from the village of Litochoro", "Randonnées dans les gorges de l'Énipée depuis le village de Litochoro")],
     [T("חלקידיקי", "Chalkidiki", "Chalcidique"), T("שעה-שעה וחצי", "One to 1.5 hours", "1h à 1h30"), T("חופים צלולים ויערות אורנים, יום רחצה מושלם", "Clear beaches and pine forests - a perfect beach day", "Plages limpides et pinèdes - une journée baignade idéale")],
   ])),
+  ("book", [(T('טיולי יום מסלוניקי', 'Day trips from Thessaloniki', 'Excursions depuis Thessalonique'), 'klook', 'Thessaloniki day trip'), (T('לינה ליד בית חב״ד סלוניקי', 'Stay near Chabad Thessaloniki', 'Dormir près du Beth Habad de Thessalonique'), 'near', 'thessaloniki')]),
   ("faq", [
     (T("איפה אוכלים כשר בסלוניקי?", "Where can I eat kosher in Thessaloniki?", "Où manger casher à Thessalonique ?"),
      T("במסעדת Hashalom במלון אסטוריה, בימים א-ה. כדאי לבקש לראות את תעודת הכשרות. יש גם מכולת, פיצה חלבית במשלוח וקייטרינג בהזמנה.", "At Hashalom in the Astoria Hotel, Sunday-Thursday - ask to see the certificate. There's also a grocery, dairy pizza delivery and catering to order.", "Au Hashalom, dans l'hôtel Astoria, du dimanche au jeudi - demandez le certificat. Aussi une épicerie, une pizza lactée en livraison et un traiteur sur commande.")),

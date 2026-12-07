@@ -7,6 +7,7 @@ POST = {
  "desc": T("איך משתמשים ברשימת המוצרים של חב״ד יוון, באילו רשתות קונים, מה קונים בלי חשש ומה רק עם הכשר, מילים ביוונית שיעזרו במדפים, ומכולות כשרות בכל יעד.",
            "How to use the Chabad of Greece products list, which chains to shop at, what's straightforward and what needs a hechsher, Greek words that help at the shelf, and kosher groceries at each destination.",
            "Comment utiliser la liste de produits de Chabad Grèce, dans quelles chaînes acheter, ce qui est simple et ce qui exige un hechsher, des mots grecs utiles en rayon, et les épiceries casher par destination."),
+ "dest": 'athens',
  "blocks": [
   ("box", (T("בקצרה", "At a glance", "En bref"), [
     T("אין ביוון סופרמרקט כשר, אבל ברשתות הגדולות יש מוצרים כשרים רבים.", "Greece has no kosher supermarket, but the big chains carry plenty of kosher products.", "Pas de supermarché casher en Grèce, mais beaucoup de produits casher dans les grandes chaînes."),

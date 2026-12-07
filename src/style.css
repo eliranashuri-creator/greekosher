@@ -415,3 +415,10 @@ html.a11y-still *{animation:none!important;transition:none!important;scroll-beha
 .pphoto figcaption{font-size:13px;color:var(--ink-2);margin-top:6px}
 ol.steps{padding-inline-start:24px}
 ol.steps li{margin-bottom:8px}
+a.il{color:inherit;text-decoration:underline;text-decoration-color:var(--sea);text-decoration-thickness:2px;text-underline-offset:3px}
+a.il:hover{color:var(--sea)}
+.bookrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 20px;padding:12px 14px;border:1px dashed var(--line);border-radius:var(--soft);background:#fff}
+.bookrow .bk{font-weight:700;font-size:15px;color:var(--ink-2)}
+.affb .aff{margin-inline-start:6px}
+.postkit{margin-top:36px;padding-top:8px;border-top:1px solid var(--line)}
+.postkit h2{margin-top:18px}
