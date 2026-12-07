@@ -376,12 +376,12 @@ def dest_page(d):
     others = "".join(dcard(x) for x in DESTS if x["slug"] != slug)[:0]
     near = [x for x in DESTS if x["slug"] != slug][:3]
     X = EXTRA.get(slug, {})
-    title = t(X["seo"]) if X.get("seo") else t(T("%s כשר - בית חב״ד, מסעדות ושבת", "Kosher %s - Chabad, restaurants & Shabbat", "%s casher - Beth Habad, restaurants et Chabbat")) % t(d["name"])
+    title = X["seo"][L] if X.get("seo") else t(T("%s כשר - בית חב״ד, מסעדות ושבת", "Kosher %s - Chabad, restaurants & Shabbat", "%s casher - Beth Habad, restaurants et Chabbat")) % t(d["name"])
     stay_html = (f'<section class="psec" id="stay" aria-labelledby="s-st"><h2 id="s-st" class="ich">{icon("shabbat-key")}{te(T("איפה לישון", "Where to stay", "Où loger"))}</h2><p>{te(X["stay"])}</p></section>') if X.get("stay") else ""
     tips_html = (f'<section class="psec" aria-labelledby="s-tp"><h2 id="s-tp" class="ich">{icon("list")}{te(T("טיפים למטייל הכשר", "Tips for kosher travellers", "Conseils pour le voyageur casher"))}</h2><ul class="todo">' + "".join("<li>%s</li>" % te(x) for x in X["tips"]) + "</ul></section>") if X.get("tips") else ""
     fq = [(t(q), t(a)) for q, a in X.get("faq", [])]
     faq_sec = (f'<section class="psec faqs-in" aria-labelledby="s-fq"><h2 id="s-fq">{te(T("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(fq)}</section>') if fq else ""
-    desc = t(d["tagline"]) + ". " + t(d["intro"])[:150].rsplit(" ", 1)[0] + "..."
+    desc = d["tagline"][L] + ". " + d["intro"][L][:150].rsplit(" ", 1)[0] + "..."
     body = f"""{crumb_html([(t(UI['home']), ''), (t(d['name']), 'd/%s/' % slug)])}
 <section class="wrap dhero"><div class="intro"><div class="eyebrow">{te(d['area'])}</div><h1>{te(d['name'])}</h1><p class="tagline">{te(d['tagline'])}</p>{chips(d)}<nav class="jump" aria-label="{te(T('בעמוד', 'On this page', 'Sur cette page'))}">{jump}</nav></div>{dest_photo(d, 'photo dphoto', True)}</section>
 <div class="wrap dgrid">
