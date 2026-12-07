@@ -1,0 +1,212 @@
+# -*- coding: utf-8 -*-
+"""תוכן מורחב ליעדים: תמונות (ויקימדיה, רישיון חופשי), מלונות ליד המקומות הכשרים, אזורי לינה, טיפים ושאלות נפוצות."""
+from data import T
+
+WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/"
+def wm(path, alt, by, lic):
+    fn = path.split("/")[-1]
+    return {"u": WM + path + "/1280px-" + fn, "src": "https://commons.wikimedia.org/wiki/File:" + fn, "alt": alt, "by": by or "Public domain", "lic": lic}
+
+PHOTOS = {
+    "athens": [
+        wm("c/c6/Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg", T("גבעת האקרופוליס מגבעת פילופאפוס", "The Acropolis seen from Philopappos Hill", "L'Acropole vue de la colline de Philopappos"), "A.Savin", "CC BY-SA 3.0"),
+        wm("a/ae/Restaurants_on_Mnisikleous_Street_in_Athens%2C_20240601_0917_0009.jpg", T("רחוב מניסיקלאוס (Mnisikleous) בפלאקה", "Mnisikleous Street in Plaka", "La rue Mnisikleous à Plaka"), "Jakub Hałun", "CC BY 4.0"),
+        wm("9/9c/Attica_06-13_Athens_57_View_from_Philopappos_-_Parthenon.jpg", T("הפרתנון", "The Parthenon", "Le Parthénon"), "A.Savin", "CC BY-SA 3.0"),
+    ],
+    "thessaloniki": [
+        wm("0/01/The_White_Tower_of_Thessaloniki_-_4.jpg", T("המגדל הלבן", "The White Tower", "La Tour Blanche"), "Annatsach", "CC BY-SA 4.0"),
+        wm("a/aa/Thessaloniki_Aristotelous_Square_with_Electra_Palace_hotel.jpg", T("כיכר אריסטוטלוס (Aristotelous)", "Aristotelous Square", "La place Aristote"), "Ymblanter", "CC BY-SA 4.0"),
+        wm("d/d9/Arch_of_Galerius_in_September_%283%29.jpg", T("שער גלריוס (Kamara)", "The Arch of Galerius (Kamara)", "L'arc de Galère (Kamara)"), "Armineaghayan", "CC BY-SA 4.0"),
+    ],
+    "rhodes": [
+        wm("7/75/Rhodes_Old_Town_Street_of_Knights_6.JPG", T("רחוב האבירים בעיר העתיקה", "Street of the Knights, Old Town", "La rue des Chevaliers, vieille ville"), "", "Public domain"),
+        wm("d/d7/Lindos_View_of_the_Acropolis_and_town_from_the_north-east._Rhodes%2C_Greece.jpg", T("לינדוס והאקרופוליס", "Lindos and its acropolis", "Lindos et son acropole"), "Ввласенко", "CC BY-SA 3.0"),
+        wm("6/6a/PANO_Kahal_Shalom_Synagogue.jpg", T("בית הכנסת קהל שלום (Kahal Shalom)", "Kahal Shalom Synagogue", "La synagogue Kahal Shalom"), "Yywilk", "CC BY-SA 4.0"),
+    ],
+    "crete": [
+        wm("4/41/Chania_-_Venetian_harbor_2.jpg", T("הנמל הוונציאני של חאניה", "Chania's Venetian harbour", "Le port vénitien de La Canée"), "Lapplaender", "CC BY-SA 3.0 de"),
+        wm("1/1c/Knossos_R03.jpg", T("ארמון קנוסוס", "The palace of Knossos", "Le palais de Cnossos"), "Marc Ryckaert (MJJR)", "CC BY 3.0"),
+        wm("8/8a/Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete%2C_Greece.jpg", T("לגונת באלוס", "Balos lagoon", "Le lagon de Balos"), "dronepicr", "CC BY 2.0"),
+    ],
+    "mykonos": [
+        wm("d/db/Mykonos_06_2017_3621.jpg", T("טחנות הרוח", "The windmills", "Les moulins"), "Mariordo (Mario Roberto Durán Ortiz)", "CC BY-SA 4.0"),
+        wm("3/38/Sunset_of_Mykonos.jpg", T("ונציה הקטנה בשקיעה", "Little Venice at sunset", "La Petite Venise au coucher du soleil"), "Roberto Faccenda", "CC BY-SA 2.0"),
+        wm("9/96/Delos_3017.jpg", T("האתר הארכאולוגי בדלוס", "The archaeological site of Delos", "Le site archéologique de Délos"), "Geraki", "CC BY-SA 3.0 gr"),
+    ],
+    "santorini": [
+        wm("7/79/Oia_-_Santorini_-_Greece_-_16.jpg", T("אויה", "Oia", "Oia"), "Norbert Nagel", "CC BY-SA 3.0"),
+        wm("d/d5/Fira_and_crater_rim_seen_from_the_caldera_-_Santorini_-_Greece_-_02.jpg", T("פירה ושפת הקלדרה", "Fira and the caldera rim", "Fira et le bord de la caldeira"), "Norbert Nagel", "CC BY-SA 3.0"),
+        wm("3/38/Santorin_%28GR%29%2C_Fira%2C_Caldera_--_2017_--_2608.jpg", T("הקלדרה", "The caldera", "La caldeira"), "Dietmar Rabich", "CC BY-SA 4.0"),
+    ],
+    "corfu": [
+        wm("3/30/Liston_Korfu.jpg", T("הליסטון (Liston) בעיר העתיקה", "The Liston, Old Town", "Le Liston, vieille ville"), "Hajotthu", "CC BY-SA 3.0"),
+        wm("d/de/Corfu_Old_Fortress_R02.jpg", T("המבצר הישן", "The Old Fortress", "La vieille forteresse"), "Marc Ryckaert (MJJR)", "CC BY 3.0"),
+        wm("1/1f/Paleokastritsa%2C_Corfu_-_Greece.jpg", T("פלאוקסטריצה", "Paleokastritsa", "Paléokastritsa"), "Jocelyn777", "CC BY-SA 4.0"),
+    ],
+    "islands": [
+        wm("1/1e/Naxos_%CE%9D%CE%AC%CE%BE%CE%BF%CF%82_Chora_2020-08-20_34_Portara_%CE%A0%CE%BF%CF%81%CF%84%CE%AC%CF%81%CE%B1_Blues_Star_Ferry_Delos.jpg", T("הפורטרה (Portara) בנקסוס", "The Portara on Naxos", "La Portara à Naxos"), "Manfred Werner (Tsui)", "CC BY-SA 4.0"),
+        wm("9/9d/Naoussa_Harbour_-_panoramio.jpg", T("נמל נאוסה (Naoussa) בפארוס", "Naoussa harbour, Paros", "Le port de Naoussa, Paros"), "ian freeman", "CC BY-SA 3.0"),
+        wm("5/5d/Navagio_beach_Zakynthos_3.jpg", T("חוף נבאג'יו (Navagio) בזקינתוס", "Navagio beach, Zakynthos", "La plage de Navagio, Zante"), "kallerna", "CC BY-SA 4.0"),
+    ],
+}
+
+# מלונות: נאספו ב-Booking לפי מרחק מבית חב״ד (7.12.2026). המרחק בקו אווירי לפי Booking.
+TIER = {"budget": T("משתלם", "Budget", "Économique"), "mid": T("ביניים", "Mid-range", "Intermédiaire"), "lux": T("יוקרה", "Luxury", "Luxe")}
+H = lambda name, slug, tier, stars, dist, score, reviews, note=None: {"name": name, "slug": slug, "tier": tier, "stars": stars, "dist": dist, "score": score, "reviews": reviews, "note": note}
+HOTELS = {
+    "athens": [
+        H("Bonnie Athens by Stay Unique", "bonnie-by-nin-amp-bau", "budget", 0, 30, "8.5", "1,009"),
+        H("Ernest Suites Psiri", "ernest-suites-psiri", "budget", 0, 50, "9.1", "245"),
+        H("18 Micon Str.", "18-micon-str", "mid", 0, 20, "9.3", "724", T("ברחוב מיקונוס (Mykonou) - אותו רחוב של בית הקפה Parakalo", "On Mykonou Street - the same street as Parakalo café", "Rue Mykonou - la même rue que le café Parakalo")),
+        H("Living Stone Boutique Hotel", "living-stone-christokopidou", "mid", 4, 40, "9.4", "662"),
+        H("Bellén Athens Hotel", "bellen-athens-eotel", "mid", 4, 50, "9.5", "546"),
+        H("Amaris Hotel & Spa", "noble-amp-spa-by-athens-prime", "lux", 5, 50, "8.3", "46"),
+    ],
+    "thessaloniki": [
+        H("Astoria Hotel Thessaloniki", "astoria", "mid", 3, 0, "8.0", "3,972", T("בית חב״ד והמסעדה הכשרה בתוך המלון. ארוחת בוקר כשרה בהזמנה מראש דרך חב״ד", "Chabad and the kosher restaurant are inside. Kosher breakfast by advance booking via Chabad", "Beth Habad et restaurant casher dans l'hôtel. Petit-déjeuner casher sur réservation via le Beth Habad")),
+        H("Plaza Hotel, Philian Hotels", "plaza-art", "budget", 3, 50, "8.5", "3,415"),
+        H("Le Palace Hotel", "lepalacethessaloniki", "budget", 3, 350, "8.0", "2,973"),
+        H("Noa Hotel", "noa-hotel", "mid", 4, 100, "9.1", "3,135"),
+        H("Bahar Boutique Hotel", "bahar-boutique", "mid", 4, 200, "9.2", "1,123"),
+        H("Mediterranean Palace", "mediterraneanpalace_thessaloniki", "lux", 5, 50, "9.2", "1,750"),
+    ],
+    "rhodes": [
+        H("Caravel Hotel Apartments", "caravel", "budget", 3, 100, "8.8", "372"),
+        H("Blue Eyes Apartments", "blue-eyes-apartments", "budget", 3, 100, "8.7", "571"),
+        H("Atlantica Princess Hotel", "atlantica-princess", "mid", 4, 100, "8.7", "65"),
+        H("Villa Di Mare Seaside Suites", "villa-di-mare-luxury-suites", "lux", 5, 30, "9.2", "627"),
+        H("Olympic Palace Hotel", "olympic-palace", "lux", 5, 300, "8.1", "520"),
+    ],
+    "crete": [
+        H("Charm Hotel Hersonissos", "solano", "budget", 2, 200, "8.9", "233"),
+        H("Dorian Boutique Hotel-Apartments", "dorian-hersonissos", "budget", 3, 100, "8.7", "132"),
+        H("ELEANA Beach Suites", "eleana-beach-suites-limenas-khersonesou", "mid", 3, 100, "9.2", "240"),
+        H("Lotus Rise Hotel", "memory-hersonissos1", "mid", 4, 150, "9.1", "131", T("מבוגרים בלבד", "Adults only", "Adultes uniquement")),
+        H("Vasia Boulevard Hotel", "maragakis-beach", "lux", 5, 350, "9.0", "327", T("מבוגרים בלבד", "Adults only", "Adultes uniquement")),
+        H("Creta Maris Resort", "creta-maris-beach-resort", "lux", 5, 900, "9.1", "1,737", T("מארח גם תוכנית פסח כשרה", "Also hosts a kosher Pesach programme", "Accueille aussi un programme de Pessah casher")),
+    ],
+}
+
+# אזורי לינה, טיפים ושאלות נפוצות
+EXTRA = {
+    "athens": {
+        "seo": T("אוכל כשר באתונה - בית חב״ד, מסעדות כשרות ומלונות קרובים", "Kosher Athens - Chabad, kosher restaurants & nearby hotels", "Casher à Athènes - Beth Habad, restaurants casher et hôtels proches"),
+        "stay": T("הכי נוח לישון בפסירי, ממש סביב בית חב״ד, או במונסטירקי ובטיסיו שבמרחק הליכה קצר. מפלאקה ההליכה לבית חב״ד לוקחת כרבע שעה. בפסירי יש הרבה ברים ומסעדות, ולכן בסופי שבוע יכול להיות רועש בלילה - כדאי לבקש חדר פנימי.",
+                  "The easiest place to stay is Psiri, right around the Chabad House, or Monastiraki and Thissio a short walk away. From Plaka the walk takes about 15 minutes. Psiri is full of bars and restaurants, so weekend nights can be noisy - ask for a room at the back.",
+                  "Le plus pratique est de loger à Psiri, autour du Beth Habad, ou à Monastiraki et Thissio, à quelques minutes à pied. Depuis Plaka, comptez environ un quart d'heure. Psiri est plein de bars et de restaurants : le week-end peut être bruyant la nuit, demandez une chambre sur cour."),
+        "tips": [T("Gostijo סגורה בשישי ובשבת. לשבת נרשמים לסעודות בבית חב״ד מראש.", "Gostijo is closed Friday and Shabbat. For Shabbat, register in advance for the Chabad meals.", "Gostijo est fermé vendredi et Chabbat. Pour Chabbat, inscrivez-vous à l'avance aux repas du Beth Habad."),
+                 T("לטיולי יום ולאיים אפשר לקחת אוכל ארוז מ-E-Kosher, שנמצאת באותו בניין של בית חב״ד.", "For day trips and the islands, pick up packed food from E-Kosher in the Chabad House building.", "Pour les excursions et les îles, prenez des plats emballés chez E-Kosher, dans l'immeuble du Beth Habad."),
+                 T("באקרופוליס אין צל. מגיעים מוקדם, עם מים וכובע.", "There is no shade on the Acropolis. Go early, with water and a hat.", "Il n'y a pas d'ombre sur l'Acropole. Venez tôt, avec de l'eau et un chapeau.")],
+        "faq": [(T("איפה יש מסעדה כשרה באתונה?", "Where is there a kosher restaurant in Athens?", "Où trouver un restaurant casher à Athènes ?"),
+                 T("באתונה יש שלוש מסעדות כשרות: Gostijo הבשרית בבניין של בית חב״ד בפסירי, בית הקפה החלבי Parakalo ברחוב מיקונוס הסמוך, והביסטרו החלבי ASPENGR ליד מונסטירקי.", "Athens has three kosher restaurants: Gostijo (meat) in the Chabad House building in Psiri, Parakalo (dairy café) on nearby Mykonou Street, and the ASPENGR dairy bistro near Monastiraki.", "Athènes compte trois restaurants casher : Gostijo (viande) dans l'immeuble du Beth Habad à Psiri, le café lacté Parakalo rue Mykonou, et le bistrot lacté ASPENGR près de Monastiraki.")),
+                (T("איפה בית חב״ד באתונה?", "Where is the Chabad House in Athens?", "Où est le Beth Habad d'Athènes ?"),
+                 T("ברחוב איסופו (Aisopou) 10 בשכונת פסירי, כמה דקות הליכה מכיכר מונסטירקי. טלפון: +30 210 323 3825.", "At Aisopou 10 in Psiri, a few minutes' walk from Monastiraki Square. Phone: +30 210 323 3825.", "Au 10 rue Aisopou à Psiri, à quelques minutes de la place Monastiraki. Téléphone : +30 210 323 3825.")),
+                (T("איפה לישון באתונה כדי ללכת ברגל לשבת?", "Where to stay in Athens to walk to Shabbat?", "Où loger à Athènes pour aller à pied à Chabbat ?"),
+                 T("בפסירי, במונסטירקי או בטיסיו. בעמוד יש מלונות שנמצאים עד 50 מטר מבית חב״ד.", "In Psiri, Monastiraki or Thissio. This page lists hotels within about 50 metres of the Chabad House.", "À Psiri, Monastiraki ou Thissio. Cette page présente des hôtels à environ 50 mètres du Beth Habad.")),
+                (T("אפשר לקנות מוצרים כשרים באתונה?", "Can I buy kosher products in Athens?", "Peut-on acheter des produits casher à Athènes ?"),
+                 T("כן. במכולת E-Kosher שבבניין של בית חב״ד, ובסופרמרקטים לפי רשימת המוצרים של חב״ד יוון.", "Yes - at the E-Kosher grocery in the Chabad House building, and in supermarkets using the Chabad of Greece products list.", "Oui - à l'épicerie E-Kosher dans l'immeuble du Beth Habad, et au supermarché avec la liste de Chabad Grèce."))],
+    },
+    "thessaloniki": {
+        "seo": T("אוכל כשר בסלוניקי - בית חב״ד, מסעדה כשרה ומורשת יהודית", "Kosher Thessaloniki - Chabad, kosher restaurant & Jewish heritage", "Casher à Thessalonique - Beth Habad, restaurant casher et patrimoine juif"),
+        "stay": T("כדאי לישון ליד מלון אסטוריה, בלדדיקה (Ladadika) שליד הנמל או סביב כיכר אריסטוטלוס. אסטוריה עצמו הוא הבחירה הכי נוחה לשבת, כי בית חב״ד והמסעדה בתוכו. בתי הכנסת יד לזיכרון ומונסטיריוטס נמצאים במרכז, במרחק הליכה.",
+                  "Stay near the Astoria Hotel, in Ladadika by the port or around Aristotelous Square. The Astoria itself is the easiest choice for Shabbat, since Chabad and the restaurant are inside. The Yad Lezikaron and Monastiriotes synagogues are in the centre, within walking distance.",
+                  "Logez près de l'hôtel Astoria, à Ladadika près du port ou autour de la place Aristote. L'Astoria est le plus pratique pour Chabbat, puisque le Beth Habad et le restaurant s'y trouvent. Les synagogues Yad Lezikaron et Monastiriotes sont dans le centre, à pied."),
+        "tips": [T("אפשר להזמין משלוח של פיצה, פסטה וסלטים חלביים דרך חב״ד.", "Dairy pizza, pasta and salads can be delivered through Chabad.", "Pizzas, pâtes et salades lactées peuvent être livrées via le Beth Habad."),
+                 T("המוזיאון היהודי ואנדרטת השואה הם חלק חשוב מהביקור בעיר.", "The Jewish Museum and the Holocaust memorial are an important part of a visit.", "Le Musée juif et le mémorial de la Shoah sont une étape importante."),
+                 T("יש מקווה לגברים במעיין חם מחוץ לעיר. הפרטים באתר חב״ד סלוניקי.", "There is a men's mikveh in a hot spring outside the city - details on the Chabad of Thessaloniki site.", "Il existe un mikvé pour hommes dans une source chaude hors de la ville - détails sur le site du Beth Habad.")],
+        "faq": [(T("יש מסעדה כשרה בסלוניקי?", "Is there a kosher restaurant in Thessaloniki?", "Y a-t-il un restaurant casher à Thessalonique ?"),
+                 T("כן. מסעדת Hashalom הבשרית פועלת במלון אסטוריה, באותו מבנה של בית חב״ד. רמת הכשרות לא פורטה באתר, לכן כדאי לבקש לראות תעודה.", "Yes - the Hashalom meat restaurant at the Astoria Hotel, in the same building as the Chabad House. The kashrut level isn't stated online, so ask to see the certificate.", "Oui - le restaurant viande Hashalom à l'hôtel Astoria, dans le même bâtiment que le Beth Habad. Le niveau de cacherout n'est pas indiqué : demandez le certificat.")),
+                (T("איפה בית חב״ד בסלוניקי?", "Where is the Chabad House in Thessaloniki?", "Où est le Beth Habad de Thessalonique ?"),
+                 T("ברחוב סלמינוס (Salaminos) 9, בתוך מלון אסטוריה ליד הנמל. ניהול: הרב יואל קפלן.", "At Salaminos 9, inside the Astoria Hotel near the port, run by Rabbi Yoel Kaplan.", "Au 9 rue Salaminos, dans l'hôtel Astoria près du port, dirigé par le Rav Yoël Kaplan.")),
+                (T("יש בסלוניקי בתי כנסת פעילים?", "Are there active synagogues in Thessaloniki?", "Y a-t-il des synagogues actives à Thessalonique ?"),
+                 T("כן: יד לזיכרון ומונסטיריוטס, ובית הכנסת של חב״ד במלון אסטוריה.", "Yes: Yad Lezikaron, Monastiriotes, and the Chabad synagogue at the Astoria Hotel.", "Oui : Yad Lezikaron, Monastiriotes et la synagogue Habad à l'hôtel Astoria."))],
+    },
+    "rhodes": {
+        "seo": T("אוכל כשר ברודוס - בית חב״ד, מסעדת ירושלים ומלונות קרובים", "Kosher Rhodes - Chabad, Jerusalem restaurant & nearby hotels", "Casher à Rhodes - Beth Habad, restaurant Jérusalem et hôtels proches"),
+        "stay": T("בית חב״ד נמצא באזור איקסיה, על הכביש לאורך החוף המערבי, כחמישה קילומטרים מהעיר העתיקה. מי שרוצה ללכת ברגל לסעודת שבת ישן באיקסיה עצמה, שיש בה מלונות חוף רבים. מי שמעדיף את העיר העתיקה צריך להתארגן מראש עם אוכל לשבת לקחת.",
+                  "The Chabad House is in the Ixia area, on the west-coast road about 5 km from the Old Town. To walk to the Shabbat meal, stay in Ixia itself, which has plenty of beach hotels. If you prefer the Old Town, arrange Shabbat food to go in advance.",
+                  "Le Beth Habad se trouve dans le secteur d'Ixia, sur la route de la côte ouest, à environ 5 km de la vieille ville. Pour aller à pied au repas de Chabbat, logez à Ixia, qui compte de nombreux hôtels de plage. Si vous préférez la vieille ville, prévoyez des plats de Chabbat à emporter."),
+        "tips": [T("במסעדת ירושלים עמוס בערב, ולכן עדיף להגיע לפני 20:00.", "The Jerusalem restaurant gets busy in the evening - come before 20:00.", "Le restaurant Jérusalem est très fréquenté le soir - venez avant 20h."),
+                 T("בית הכנסת קהל שלום ברובע היהודי של העיר העתיקה הוא בית הכנסת העתיק ביוון, ולידו מוזיאון יהודי רודוס.", "Kahal Shalom in the Old Town's Jewish quarter is the oldest synagogue in Greece, with the Jewish Museum of Rhodes next door.", "Kahal Shalom, dans le quartier juif de la vieille ville, est la plus ancienne synagogue de Grèce, avec le Musée juif de Rhodes à côté."),
+                 T("ללינדוס נוסעים כשעה. כדאי לקחת אוכל מחב״ד ליום טיול.", "Lindos is about an hour's drive - take food from Chabad for the day.", "Lindos est à environ une heure de route - emportez de quoi manger du Beth Habad.")],
+        "faq": [(T("איפה בית חב״ד ברודוס?", "Where is the Chabad House in Rhodes?", "Où est le Beth Habad de Rhodes ?"),
+                 T("בשדרות איראקלידון (Iraklidon) 84, באזור איקסיה שבאיאליסוס, כחמישה קילומטרים מהעיר העתיקה. ניהול: הרב אורי מדינה.", "At Leoforos Iraklidon 84 in the Ixia area of Ialysos, about 5 km from the Old Town, run by Rabbi Uri Medina.", "Au 84 avenue Iraklidon, secteur d'Ixia à Ialyssos, à environ 5 km de la vieille ville, dirigé par le Rav Ouri Medina.")),
+                (T("יש מסעדה כשרה ברודוס?", "Is there a kosher restaurant in Rhodes?", "Y a-t-il un restaurant casher à Rhodes ?"),
+                 T("כן. מסעדת ירושלים הבשרית פועלת בבית חב״ד. הבשר והעוף גלאט, בשחיטת ליובאוויטש.", "Yes - the Jerusalem meat restaurant at the Chabad House, with glatt meat and poultry (Lubavitch shechita).", "Oui - le restaurant viande Jérusalem au Beth Habad, viande et volaille glatt (che'hita Loubavitch).")),
+                (T("איפה לישון ברודוס לשבת?", "Where to stay in Rhodes for Shabbat?", "Où loger à Rhodes pour Chabbat ?"),
+                 T("באיקסיה, ליד בית חב״ד. בעמוד יש מלונות במרחק של עד 300 מטר ממנו.", "In Ixia, near the Chabad House. This page lists hotels within about 300 metres.", "À Ixia, près du Beth Habad. Cette page présente des hôtels à environ 300 mètres.")),
+                (T("יש תוכניות פסח כשרות ברודוס?", "Are there kosher Pesach programmes on Rhodes?", "Y a-t-il des programmes de Pessah casher à Rhodes ?"),
+                 T("כן, לפסח 2027 פורסמו כמה תוכניות במלונות באי. הרשימה המלאה מופיעה בעמוד.", "Yes, several hotel programmes have been announced for Pesach 2027 - see the list on this page.", "Oui, plusieurs programmes ont été annoncés pour Pessah 2027 - voir la liste sur cette page."))],
+    },
+    "crete": {
+        "seo": T("אוכל כשר בכרתים - בית חב״ד בחרסוניסוס, מסעדות כשרות ומלונות", "Kosher Crete - Chabad Hersonissos, kosher restaurants & hotels", "Casher en Crète - Beth Habad d'Hersonissos, restaurants casher et hôtels"),
+        "stay": T("מי ששומר כשרות ישן בדרך כלל בחרסוניסוס, ליד בית חב״ד והטברנה. העיר נמצאת על החוף הצפוני, כחצי שעה מנמל התעופה של הרקליון. משם אפשר לצאת לטיולי יום לקנוסוס, לספינלונגה ולאלונדה. מי שמתכנן כמה ימים בחאניה או ברתימנו במערב האי צריך להזמין אוכל מראש.",
+                  "Kosher-keeping travellers usually stay in Hersonissos, near the Chabad House and taverna, on the north coast about half an hour from Heraklion airport. It's a good base for day trips to Knossos, Spinalonga and Elounda. If you plan a few days in Chania or Rethymno in the west, order food in advance.",
+                  "Les voyageurs casher logent généralement à Hersonissos, près du Beth Habad et de la taverne, sur la côte nord à environ une demi-heure de l'aéroport d'Héraklion. C'est une bonne base pour Cnossos, Spinalonga et Elounda. Pour quelques jours à La Canée ou Réthymnon, commandez à l'avance."),
+        "tips": [T("בחורף בית חב״ד עובר למתכונת חורף. בודקים בוואטסאפ לפני ההגעה.", "In winter the Chabad House runs a reduced schedule - check on WhatsApp before you arrive.", "En hiver, le Beth Habad fonctionne en mode réduit - vérifiez par WhatsApp avant d'arriver."),
+                 T("ביום שישי יש שוק אוכל לשבת, וערכות שבת נשלחות לפי אזור.", "There's a Friday food market for Shabbat, and Shabbat kits are delivered by area.", "Un marché alimentaire a lieu le vendredi, et des kits de Chabbat sont livrés selon la zone."),
+                 T("כרתים גדולה. מחאניה לחרסוניסוס יש כשעתיים וחצי נסיעה.", "Crete is big - Chania to Hersonissos is about two and a half hours' drive.", "La Crète est grande - comptez environ deux heures et demie de La Canée à Hersonissos.")],
+        "faq": [(T("איפה בית חב״ד בכרתים?", "Where is the Chabad House in Crete?", "Où est le Beth Habad de Crète ?"),
+                 T("ברחוב אלפתריו ונזלו (Eleftheriou Venizelou) 44 בלימנס חרסוניסו (Limenas Chersonisou). יש בו טברנה כשרה ומכולת.", "At Eleftheriou Venizelou 44 in Limenas Chersonisou, with a kosher taverna and a grocery.", "Au 44 rue Eleftheriou Venizelou à Limenas Chersonisou, avec une taverne casher et une épicerie.")),
+                (T("יש מסעדה כשרה למהדרין בכרתים?", "Is there a mehadrin kosher restaurant in Crete?", "Y a-t-il un restaurant casher mehadrin en Crète ?"),
+                 T("כן. לחיים (Le Chaim) באנליפסי, בהשגחת EK למהדרין של הרב שניאור טורנהיים.", "Yes - Le Chaim in Analipsi, certified mehadrin by EK under Rabbi Shneor Turnheim.", "Oui - Le Chaim à Analipsi, certifié mehadrin par EK sous le Rav Chnéour Turnheim.")),
+                (T("יש אוכל כשר בחאניה?", "Is there kosher food in Chania?", "Y a-t-il de la nourriture casher à La Canée ?"),
+                 T("לא אותר עסק כשר קבוע בחאניה. מזמינים משלוח מראש. בחאניה יש בית הכנסת ההיסטורי עץ חיים.", "No regular kosher business was found in Chania - order a delivery in advance. Chania has the historic Etz Hayyim Synagogue.", "Aucun commerce casher permanent n'a été trouvé à La Canée - commandez une livraison. La ville abrite la synagogue historique Etz Hayyim.")),
+                (T("יש פסח כשר בכרתים?", "Is there a kosher Pesach in Crete?", "Y a-t-il un Pessah casher en Crète ?"),
+                 T("כן. לפסח 2027 פורסמו בכרתים כמה תוכניות כשרות במלונות. הרשימה המלאה מופיעה בעמוד.", "Yes, several kosher hotel programmes have been announced in Crete for Pesach 2027 - see the list on this page.", "Oui, plusieurs programmes casher ont été annoncés en Crète pour Pessah 2027 - voir la liste sur cette page."))],
+    },
+    "mykonos": {
+        "seo": T("אוכל כשר במיקונוס - בית חב״ד עונתי ושבת", "Kosher Mykonos - seasonal Chabad & Shabbat", "Casher à Mykonos - Beth Habad saisonnier et Chabbat"),
+        "stay": T("מיקום בית חב״ד נמסר בתיאום, ולכן כדאי לשאול אותם לפני שמזמינים לינה לשבת. רוב המבקרים ישנים בעיר מיקונוס (Chora) או בחופי הדרום.",
+                  "The Chabad House location is shared on request, so ask them before booking a place for Shabbat. Most visitors stay in Mykonos Town (Chora) or on the south beaches.",
+                  "L'emplacement du Beth Habad est communiqué sur demande : renseignez-vous avant de réserver pour Chabbat. La plupart des visiteurs logent à Mykonos-ville (Chora) ou sur les plages du sud."),
+        "tips": [T("מחוץ לעונה אין שירות קבוע. מאפריל ועד סוף הקיץ בודקים מול הבית.", "Outside the season there is no regular service. From April to late summer, check with them.", "Hors saison, pas de service régulier. D'avril à la fin de l'été, renseignez-vous."),
+                 T("בפסח מתקיימות באי תוכניות כשרות במלונות.", "Kosher hotel programmes run on the island over Pesach.", "Des programmes casher ont lieu à l'hôtel pendant Pessah.")],
+        "faq": [(T("יש בית חב״ד במיקונוס?", "Is there a Chabad House on Mykonos?", "Y a-t-il un Beth Habad à Mykonos ?"),
+                 T("כן, עונתי. הוא נפתח לקראת פסח ופעיל בקיץ, בניהול הרב עוזיאל פרידלנד.", "Yes, seasonally - it opens ahead of Pesach and runs through the summer, led by Rabbi Uziel Friedland.", "Oui, en saison - il ouvre avant Pessah et fonctionne l'été, dirigé par le Rav Ouziel Friedland.")),
+                (T("איך מזמינים סעודת שבת במיקונוס?", "How do I book a Shabbat meal on Mykonos?", "Comment réserver un repas de Chabbat à Mykonos ?"),
+                 T("בוואטסאפ או במייל של בית חב״ד, כמה ימים מראש.", "By WhatsApp or email to the Chabad House, a few days ahead.", "Par WhatsApp ou e-mail au Beth Habad, quelques jours avant."))],
+    },
+    "santorini": {
+        "seo": T("אוכל כשר בסנטוריני - איך מתארגנים לשבת ולארוחות", "Kosher Santorini - how to plan meals and Shabbat", "Casher à Santorin - organiser repas et Chabbat"),
+        "stay": T("בפירה ובאימרוביגלי (Imerovigli) יש הכי הרבה אפשרויות, ואויה יקרה וצפופה יותר. לשבת עדיף לבחור חדר עם מטבחון ומקרר ולבדוק מראש איך נכנסים לחדר.",
+                  "Fira and Imerovigli have the widest choice; Oia is pricier and busier. For Shabbat, pick a room with a kitchenette and fridge, and check how you'll get into the room.",
+                  "Fira et Imerovigli offrent le plus de choix ; Oia est plus chère et plus fréquentée. Pour Chabbat, choisissez une chambre avec kitchenette et réfrigérateur, et vérifiez l'accès."),
+        "tips": [T("מזמינים אוכל כמה ימים לפני ההגעה, ומתאמים את שעת המסירה מול המעבורת.", "Order food a few days before you arrive and time the handover with your ferry.", "Commandez quelques jours avant et coordonnez la remise avec votre ferry."),
+                 T("את רשימת המוצרים הכשרים של חב״ד יוון אפשר להשתמש גם בסופרים באי.", "The Chabad of Greece products list works in the island's supermarkets too.", "La liste de Chabad Grèce fonctionne aussi dans les supermarchés de l'île.")],
+        "faq": [(T("יש אוכל כשר בסנטוריני?", "Is there kosher food on Santorini?", "Y a-t-il de la nourriture casher à Santorin ?"),
+                 T("אין מסעדה כשרה קבועה. אפשר להזמין ארוחות מראש מספק שהבסיס שלו במיקונוס (מסומן לאימות), או משלוח מאתונה.", "There's no permanent kosher restaurant. Meals can be ordered in advance from a Mykonos-based supplier (marked to verify) or delivered from Athens.", "Pas de restaurant casher permanent. On peut commander des repas à un fournisseur basé à Mykonos (à vérifier) ou se faire livrer depuis Athènes."))],
+    },
+    "corfu": {
+        "seo": T("כשר בקורפו - קהילה יהודית, בית כנסת ואיך מתארגנים לאוכל", "Kosher Corfu - Jewish community, synagogue & food planning", "Casher à Corfou - communauté juive, synagogue et repas"),
+        "stay": T("העיר העתיקה של קורפו נוחה למי שרוצה ללכת ברגל לרובע היהודי. מי שמעדיף חופים ישן בפלאוקסטריצה או בצפון האי, ובוחר דירה עם מטבחון.",
+                  "Corfu Old Town is convenient for walking to the Jewish quarter. If you prefer beaches, stay in Paleokastritsa or the north and choose an apartment with a kitchenette.",
+                  "La vieille ville de Corfou est pratique pour aller à pied au quartier juif. Pour les plages, logez à Paléokastritsa ou au nord, dans un appartement avec kitchenette."),
+        "tips": [T("משלוח מאתונה מגיע במעבורת או בשליח. מזמינים כמה ימים מראש.", "Deliveries from Athens come by ferry or courier - order a few days ahead.", "Les livraisons depuis Athènes arrivent par ferry ou coursier - commandez quelques jours avant.")],
+        "faq": [(T("יש בית חב״ד בקורפו?", "Is there a Chabad House on Corfu?", "Y a-t-il un Beth Habad à Corfou ?"),
+                 T("לא אותר בית חב״ד פעיל בקורפו. יש באי קהילה יהודית ובית כנסת היסטורי בעיר העתיקה.", "No active Chabad House was found on Corfu. The island has a Jewish community and a historic synagogue in the Old Town.", "Aucun Beth Habad actif n'a été trouvé à Corfou. L'île a une communauté juive et une synagogue historique dans la vieille ville."))],
+    },
+    "islands": {
+        "seo": T("כשר באיי יוון - פארוס, נקסוס, קוס, זקינתוס וקפלוניה", "Kosher on the Greek islands - Paros, Naxos, Kos, Zakynthos, Kefalonia", "Casher dans les îles grecques - Paros, Naxos, Kos, Zante, Céphalonie"),
+        "stay": T("באיים בלי שירות כשר כדאי לחפש דירה או סוויטה עם מטבחון, מקרר ומפתח רגיל, קרוב לנמל - שם מקבלים את המשלוח.",
+                  "On islands without kosher service, look for an apartment or suite with a kitchenette, fridge and regular key, close to the port where deliveries arrive.",
+                  "Sur les îles sans service casher, cherchez un appartement avec kitchenette, réfrigérateur et clé classique, près du port où arrivent les livraisons."),
+        "tips": [T("E-Kosher באתונה שולחת לכל האיים. בודקים ימי שילוח לפני שקובעים תאריכים.", "E-Kosher in Athens ships to all the islands - check shipping days before fixing dates.", "E-Kosher à Athènes livre toutes les îles - vérifiez les jours d'expédition."),
+                 T("פירות, ירקות ודגים טריים קונים מקומית לפי כללי הכשרות שלכם.", "Buy fresh fruit, vegetables and fish locally according to your kashrut standards.", "Achetez fruits, légumes et poisson frais sur place selon vos règles de cacherout.")],
+        "faq": [(T("איך שומרים כשרות באי ביוון בלי בית חב״ד?", "How do I keep kosher on a Greek island without Chabad?", "Comment manger casher sur une île grecque sans Beth Habad ?"),
+                 T("מזמינים משלוח מאתונה, קונים בסופר לפי רשימת חב״ד יוון ומבשלים בדירה עם מטבחון.", "Order a delivery from Athens, shop by the Chabad of Greece list, and cook in an apartment with a kitchenette.", "Commandez une livraison depuis Athènes, achetez selon la liste de Chabad Grèce et cuisinez dans un appartement avec kitchenette."))],
+    },
+}
+
+# שמות יווניים בעברית - בפעם הראשונה בכל עמוד מוסיפים את ההגייה באנגלית
+GREEK_NAMES = {
+    "פסירי": "Psiri", "מונסטירקי": "Monastiraki", "פלאקה": "Plaka", "ליקבטוס": "Lycabettus", "טיסיו": "Thissio", "פיראוס": "Piraeus",
+    "רפינה": "Rafina", "סוניו": "Sounion", "אנו פולי": "Ano Poli", "מודיאנו": "Modiano", "קפאני": "Kapani", "מונסטיריוטס": "Monastiriotes",
+    "איאליסוס": "Ialysos", "איקסיה": "Ixia", "לינדוס": "Lindos", "קליתאה": "Kallithea", "חרסוניסוס": "Hersonissos", "אנליפסי": "Analipsi",
+    "הרקליון": "Heraklion", "חאניה": "Chania", "רתימנו": "Rethymno", "קנוסוס": "Knossos", "סמריה": "Samaria", "באלוס": "Balos",
+    "אלפונסי": "Elafonisi", "ספינלונגה": "Spinalonga", "אלונדה": "Elounda", "קאטו מילי": "Kato Mili", "דלוס": "Delos",
+    "פלטיס יאלוס": "Platis Gialos", "פסרו": "Psarou", "אויה": "Oia", "פירה": "Fira", "אקרוטירי": "Akrotiri", "פלאוקסטריצה": "Paleokastritsa",
+    "אכיליון": "Achilleion", "איגומניצה": "Igoumenitsa", "פארוס": "Paros", "נקסוס": "Naxos", "זקינתוס": "Zakynthos", "קפלוניה": "Kefalonia",
+    "סקיאתוס": "Skiathos", "אגיוס ניקולאוס": "Agios Nikolaos", "קולימברי": "Kolymbari", "לוטראקי": "Loutraki", "נאפפליו": "Nafplio",
+    "אניסארס": "Anissaras", "מרוסי": "Marousi", "אימרוביגלי": "Imerovigli", "קוס": "Kos", "לפקדה": "Lefkada", "חלקידיקי": "Chalkidiki",
+}

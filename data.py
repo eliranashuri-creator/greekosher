@@ -47,7 +47,7 @@ DESTS = [
     {
         "slug": "athens", "name": T("אתונה", "Athens", "Athènes"), "type": "mainland",
         "area": T("יוון היבשתית", "Mainland Greece", "Grèce continentale"),
-        "img": "athens", "airport": "ATH", "lat": 37.9781, "lon": 23.7225,
+        "img": "athens", "airport": "ATH", "lat": 37.97791, "lon": 23.72397,
         "card": T("פסירי, מונסטירקי והאקרופוליס", "Psiri, Monastiraki and the Acropolis", "Psiri, Monastiraki et l'Acropole"),
         "tagline": T("הבסיס הכשר הגדול ביוון", "The biggest kosher base in Greece", "La plus grande base casher de Grèce"),
         "intro": T(
@@ -79,7 +79,7 @@ DESTS = [
     {
         "slug": "thessaloniki", "name": T("סלוניקי", "Thessaloniki", "Thessalonique"), "type": "mainland",
         "area": T("צפון יוון", "Northern Greece", "Grèce du Nord"),
-        "img": "thessaloniki", "airport": "SKG", "lat": 40.6362, "lon": 22.9363,
+        "img": "thessaloniki", "airport": "SKG", "lat": 40.63636, "lon": 22.93603,
         "card": T("הטיילת, העיר העליונה והמורשת היהודית", "The promenade, the Upper Town and Jewish heritage", "La promenade, la ville haute et le patrimoine juif"),
         "tagline": T("ירושלים של הבלקן", "The Jerusalem of the Balkans", "La Jérusalem des Balkans"),
         "intro": T(
@@ -111,13 +111,13 @@ DESTS = [
     {
         "slug": "rhodes", "name": T("רודוס", "Rhodes", "Rhodes"), "type": "island",
         "area": T("האיים הדודקאנסיים", "Dodecanese", "Dodécanèse"),
-        "img": "rhodes", "airport": "RHO", "lat": 36.4196, "lon": 28.1563,
+        "img": "rhodes", "airport": "RHO", "lat": 36.41943, "lon": 28.18302,
         "card": T("העיר העתיקה, לינדוס וחופי המזרח", "The Old Town, Lindos and the east coast beaches", "La vieille ville, Lindos et les plages de l'est"),
         "tagline": T("האי עם הרובע היהודי העתיק", "The island with the old Jewish quarter", "L'île au vieux quartier juif"),
         "intro": T(
-            "רודוס משלבת חופים, עיר עתיקה מוקפת חומות והיסטוריה יהודית עשירה. בית חב״ד נמצא באיאליסוס, בחוף המערבי ליד השדה ולא בתוך העיר העתיקה. באותו מבנה פועלת מסעדת \"ירושלים\" הבשרית, ויש גם אוכל לשבת לקחת.",
-            "Rhodes combines beaches, a walled Old Town and a rich Jewish history. The Chabad House is in Ialysos, on the west coast near the airport, not inside the Old Town. The \"Jerusalem\" meat restaurant runs in the same building, and Shabbat food to go is available.",
-            "Rhodes associe plages, vieille ville fortifiée et riche histoire juive. Le Beth Habad se trouve à Ialyssos, sur la côte ouest près de l'aéroport, et non dans la vieille ville. Le restaurant viande « Jérusalem » est dans le même bâtiment, et on peut emporter des plats pour Chabbat."),
+            "רודוס משלבת חופים, עיר עתיקה מוקפת חומות והיסטוריה יהודית עשירה. בית חב״ד נמצא באזור איקסיה שבאיאליסוס, על החוף המערבי כחמישה קילומטרים מהעיר העתיקה. באותו מבנה פועלת מסעדת \"ירושלים\" הבשרית, ויש גם אוכל לשבת לקחת.",
+            "Rhodes combines beaches, a walled Old Town and a rich Jewish history. The Chabad House is in the Ixia area of Ialysos, on the west coast about 5 km from the Old Town. The \"Jerusalem\" meat restaurant runs in the same building, and Shabbat food to go is available.",
+            "Rhodes associe plages, vieille ville fortifiée et riche histoire juive. Le Beth Habad se trouve dans le secteur d'Ixia à Ialyssos, sur la côte ouest à environ 5 km de la vieille ville. Le restaurant viande « Jérusalem » est dans le même bâtiment, et on peut emporter des plats pour Chabbat."),
         "todo": [
             T("העיר העתיקה וארמון המאסטר הגדול", "The Old Town and the Palace of the Grand Master", "La vieille ville et le palais des Grands Maîtres"),
             T("בית הכנסת קהל שלום ומוזיאון יהודי רודוס ברובע היהודי", "Kahal Shalom Synagogue and the Jewish Museum of Rhodes", "La synagogue Kahal Shalom et le Musée juif de Rhodes"),
@@ -125,13 +125,13 @@ DESTS = [
             T("מפרץ אנתוני קווין וחופי המזרח", "Anthony Quinn Bay and the east coast beaches", "La baie d'Anthony Quinn et les plages de l'est"),
         ],
         "getting": T(
-            "טיסות ישירות מתל אביב בעונה, ומעבורות מפיראוס. בית חב״ד באיאליסוס קרוב לשדה התעופה, ומשם לעיר העתיקה מגיעים באוטובוס או במונית.",
-            "Direct flights from Tel Aviv in season, and ferries from Piraeus. The Chabad House in Ialysos is close to the airport. Buses and taxis run from there to the Old Town.",
-            "Vols directs depuis Tel-Aviv en saison, et ferries depuis Le Pirée. Le Beth Habad d'Ialyssos est proche de l'aéroport. Bus et taxis rejoignent la vieille ville."),
+            "טיסות ישירות מתל אביב בעונה, ומעבורות מפיראוס. מהשדה לבית חב״ד באיקסיה כרבע שעה נסיעה, ומשם לעיר העתיקה מגיעים באוטובוס או במונית.",
+            "Direct flights from Tel Aviv in season, and ferries from Piraeus. The Chabad House in Ixia is about 15 minutes from the airport; buses and taxis run on to the Old Town.",
+            "Vols directs depuis Tel-Aviv en saison, et ferries depuis Le Pirée. Le Beth Habad d'Ixia est à environ un quart d'heure de l'aéroport ; bus et taxis rejoignent la vieille ville."),
         "shabbat": T(
-            "הרשמה לסעודות שבת ולאוכל לקחת דרך אתר חב״ד רודוס. מי שרוצה ללכת ברגל לסעודה צריך לישון באיאליסוס, לא בעיר העתיקה.",
-            "Register for Shabbat meals and food to go on the Chabad of Rhodes site. To walk to the meal, stay in Ialysos rather than the Old Town.",
-            "Inscription aux repas de Chabbat et plats à emporter sur le site de Chabad Rhodes. Pour y aller à pied, logez à Ialyssos plutôt que dans la vieille ville."),
+            "הרשמה לסעודות שבת ולאוכל לקחת דרך אתר חב״ד רודוס. מי שרוצה ללכת ברגל לסעודה צריך לישון באיקסיה, לא בעיר העתיקה.",
+            "Register for Shabbat meals and food to go on the Chabad of Rhodes site. To walk to the meal, stay in Ixia rather than the Old Town.",
+            "Inscription aux repas de Chabbat et plats à emporter sur le site de Chabad Rhodes. Pour y aller à pied, logez à Ixia plutôt que dans la vieille ville."),
         "links": [
             (T("בית חב״ד רודוס", "Chabad of Rhodes", "Beth Habad de Rhodes"), "https://chabadrhodes.com/en/chabad-house/"),
         ],
@@ -140,7 +140,7 @@ DESTS = [
     {
         "slug": "crete", "name": T("כרתים", "Crete", "Crète"), "type": "island",
         "area": T("האי הגדול", "The big island", "La grande île"),
-        "img": "crete", "airport": "HER", "lat": 35.3163, "lon": 25.3887,
+        "img": "crete", "airport": "HER", "lat": 35.31679, "lon": 25.39167,
         "card": T("חרסוניסוס, הרקליון ופסח במלונות", "Hersonissos, Heraklion and Pesach hotels", "Hersonissos, Héraklion et Pessah à l'hôtel"),
         "tagline": T("השירות הכשר מרוכז בחרסוניסוס", "Kosher service centred on Hersonissos", "Le casher concentré à Hersonissos"),
         "intro": T(
@@ -307,7 +307,7 @@ place(id="chabad-athens", dest="athens", cat="chabad", status="ok",
       who=T("הרב מנדל הנדל", "Rabbi Mendel Hendel", "Rav Mendel Hendel"),
       info=T("תפילות, סעודות שבת בהרשמה, מסעדה בשרית ומכולת באותו בניין.", "Prayers, Shabbat meals by registration, a meat restaurant and a grocery in the same building.", "Offices, repas de Chabbat sur inscription, restaurant viande et épicerie dans le même immeuble."),
       addr="Aisopou 10, Psiri, Athens 105 54", phone="+30 210 323 3825", web="https://www.chabad.gr/",
-      lat=37.9781, lon=23.7225,
+      lat=37.97791, lon=23.72397,
       src="https://www.chabad.gr/templates/articlecco_cdo/aid/66635/jewish/Chabad-Map-Directions.htm")
 place(id="chabad-marousi", dest="athens", cat="chabad", status="ok",
       name=T("Chabad Youth & Suburbs - מרוסי", "Chabad Youth & Suburbs - Marousi", "Chabad Youth & Suburbs - Maroussi"),
@@ -321,7 +321,7 @@ place(id="gostijo", dest="athens", cat="food", status="ok",
       hours=T("א-ה 13:30-21:30 (הזמנה אחרונה 21:00)", "Sun-Thu 13:30-21:30 (last order 21:00)", "Dim-jeu 13h30-21h30 (dernière commande 21h)"),
       info=T("מטבח יהודי-יווני, בבניין של בית חב״ד.", "Greek-Jewish cuisine, in the Chabad House building.", "Cuisine judéo-grecque, dans l'immeuble du Beth Habad."),
       addr="Aisopou 10, Psiri, Athens 105 54", phone="+30 210 323 3825", web="https://gostijo.gr/",
-      lat=37.9781, lon=23.7225,
+      lat=37.97791, lon=23.72397,
       src="https://www.chabad.gr/templates/articlecco_cdo/aid/1521444/jewish/Kosher-Restaurant-in-Athens.htm")
 place(id="parakalo", dest="athens", cat="food", status="ok",
       name=T("Parakalo", "Parakalo", "Parakalo"), kind=T("חלבי", "Dairy", "Lacté"),
@@ -345,7 +345,7 @@ place(id="ekosher", dest="athens", cat="shop", status="ok",
       hours=T("א-ה 10:00-21:00 · ו 10:00-15:00", "Sun-Thu 10:00-21:00 · Fri 10:00-15:00", "Dim-jeu 10h-21h · ven 10h-15h"),
       info=T("חלב, בשר ועוף, מאפים, יין, ארוחות שבת וקייטרינג. משלוחים לכל יוון, כולל האיים. ההכשר נבדק לפי כל מוצר.", "Dairy, meat and poultry, bakery, wine, Shabbat meals and catering. Delivers across Greece, including the islands. Check the hechsher on each product.", "Produits laitiers, viande et volaille, boulangerie, vin, repas de Chabbat et traiteur. Livraison dans toute la Grèce, îles comprises. Vérifiez le hechsher de chaque produit."),
       addr="Aisopou 10, Psiri, Athens 105 54", phone="+30 210 323 3825", web="https://e-kosher.gr/",
-      lat=37.9781, lon=23.7225, src="https://e-kosher.gr/en/contact-me")
+      lat=37.97791, lon=23.72397, src="https://e-kosher.gr/en/contact-me")
 place(id="aspengr-hotel", dest="athens", cat="hotel", status="ok",
       name=T("Monastiraki Hotel & Apartments", "Monastiraki Hotel & Apartments", "Monastiraki Hotel & Apartments"),
       kind=T("מלון עם ביסטרו כשר", "Hotel with a kosher bistro", "Hôtel avec bistrot casher"),
@@ -359,7 +359,7 @@ place(id="chabad-thessaloniki", dest="thessaloniki", cat="chabad", status="ok",
       who=T("הרב יואל קפלן", "Rabbi Yoel Kaplan", "Rav Yoël Kaplan"),
       info=T("בתוך מלון אסטוריה. תפילות יומיות ושבת, סעודות שבת בהרשמה, מרכז מבקרים.", "Inside the Astoria Hotel. Daily and Shabbat prayers, Shabbat meals by registration, visitor centre.", "Dans l'hôtel Astoria. Offices quotidiens et de Chabbat, repas sur inscription, centre d'accueil."),
       addr="Salaminos 9, Thessaloniki 546 26", wa="+30 693 986 5991", email="ymk885@gmail.com",
-      web="https://jewishthessaloniki.com/en/", lat=40.6362, lon=22.9363,
+      web="https://jewishthessaloniki.com/en/", lat=40.63636, lon=22.93603,
       src="https://jewishthessaloniki.com/en/chabad-house/")
 place(id="syn-yad-lezikaron", dest="thessaloniki", cat="chabad", status="ok",
       name=T("בית הכנסת יד לזיכרון", "Yad Lezikaron Synagogue", "Synagogue Yad Lezikaron"),
@@ -373,7 +373,7 @@ place(id="hashalom", dest="thessaloniki", cat="food", status="ok",
       hours=T("א-ה 14:00-22:00", "Sun-Thu 14:00-22:00", "Dim-jeu 14h-22h"),
       info=T("ישיבה במקום, איסוף ומשלוחים, אוכל מוכן לשבת וחג. המסעדה שייכת למלון ולא לחב״ד, וסעודות חב״ד מתקיימות בה.", "Dine-in, pickup and delivery, ready food for Shabbat and holidays. Owned by the hotel, not by Chabad; Chabad meals are held there.", "Sur place, à emporter et livraison, plats pour Chabbat et fêtes. Appartient à l'hôtel, pas au Beth Habad ; les repas Habad s'y tiennent."),
       addr="Salaminos 9, Thessaloniki 546 26", phone="+30 2310 505500", wa="+30 698 837 0928", web="https://www.kosherastoria.com/",
-      lat=40.6362, lon=22.9363, src="https://jewishthessaloniki.com/en/food/763/")
+      lat=40.63636, lon=22.93603, src="https://jewishthessaloniki.com/en/food/763/")
 place(id="thess-pizza", dest="thessaloniki", cat="food", status="ok",
       name=T("פיצה, פסטה וסלטים - משלוחים", "Pizza, pasta & salads - delivery", "Pizza, pâtes et salades - livraison"), kind=T("חלבי", "Dairy", "Lacté"),
       info=T("משלוחים בתיאום, לפי פרסום חב״ד סלוניקי.", "Delivery by arrangement, as listed by Chabad of Thessaloniki.", "Livraison sur rendez-vous, selon Beth Habad de Thessalonique."),
@@ -386,14 +386,14 @@ place(id="thess-grocery", dest="thessaloniki", cat="shop", status="ok",
       name=T("המכולת של חב״ד סלוניקי", "Chabad of Thessaloniki grocery", "Épicerie du Beth Habad de Thessalonique"),
       kind=T("מכולת כשרה", "Kosher grocery", "Épicerie casher"),
       info=T("יין, חלות, פת ישראל ומוצרים קפואים. המלאי משתנה.", "Wine, challah, pat Yisrael and frozen products. Stock varies.", "Vin, 'hallot, pat Israël et surgelés. Le stock varie."),
-      addr="Salaminos 9, Thessaloniki 546 26", wa="+30 698 837 0928", lat=40.6362, lon=22.9363,
+      addr="Salaminos 9, Thessaloniki 546 26", wa="+30 698 837 0928", lat=40.63636, lon=22.93603,
       src="https://jewishthessaloniki.com/en/food/388/")
 place(id="astoria", dest="thessaloniki", cat="hotel", status="ok",
       name=T("Astoria Hotel", "Astoria Hotel", "Hôtel Astoria"),
       kind=T("מלון עם מסעדה כשרה ובית חב״ד", "Hotel with a kosher restaurant and Chabad House", "Hôtel avec restaurant casher et Beth Habad"),
       info=T("בית חב״ד והמסעדה הכשרה באותו מבנה. ארוחת בוקר כשרה בהזמנה מראש דרך חב״ד - כדאי לברר מה כוללת ההזמנה.", "Chabad and the kosher restaurant are in the building. Kosher breakfast by advance booking through Chabad - check what your rate includes.", "Le Beth Habad et le restaurant casher sont dans l'immeuble. Petit-déjeuner casher sur réservation via le Beth Habad - vérifiez ce qu'inclut votre tarif."),
       addr="Salaminos 9, Thessaloniki 546 26", phone="+30 2310 505500", email="astoria@papcorp.gr", web="https://www.kosherastoria.com/",
-      lat=40.6362, lon=22.9363, src="https://jewishthessaloniki.com/en/food/763/")
+      lat=40.63636, lon=22.93603, src="https://jewishthessaloniki.com/en/food/763/")
 
 # רודוס
 place(id="chabad-rhodes", dest="rhodes", cat="chabad", status="ok",
@@ -401,7 +401,7 @@ place(id="chabad-rhodes", dest="rhodes", cat="chabad", status="ok",
       who=T("הרב אורי מדינה", "Rabbi Uri Medina", "Rav Ouri Medina"),
       info=T("תפילות יומיות ושבת, סעודות שבת בהרשמה ואוכל לשבת לקחת, קייטרינג לקבוצות.", "Daily and Shabbat prayers, Shabbat meals by registration and Shabbat food to go, group catering.", "Offices quotidiens et de Chabbat, repas sur inscription et plats à emporter, traiteur pour groupes."),
       addr="Leoforos Iraklidon 84, Ialysos 851 00", wa="+30 694 848 8761", email="uri2511@gmail.com",
-      web="https://chabadrhodes.com/en/", lat=36.4196, lon=28.1563,
+      web="https://chabadrhodes.com/en/", lat=36.41943, lon=28.18302,
       src="https://chabadrhodes.com/en/chabad-house/")
 place(id="jerusalem-rhodes", dest="rhodes", cat="food", status="ok",
       name=T("מסעדת ירושלים", "Jerusalem Restaurant", "Restaurant Jérusalem"), kind=T("בשרי", "Meat", "Viande"),
@@ -409,7 +409,7 @@ place(id="jerusalem-rhodes", dest="rhodes", cat="food", status="ok",
       sup=T("רבני חב״ד רודוס; הבשר בהכשר הרב ירוסלבסקי", "Chabad rabbis of Rhodes; meat certified by Rabbi Yeroslavsky", "Rabbins du Beth Habad de Rhodes ; viande certifiée par le Rav Yeroslavsky"),
       hours=T("14:00-23:00. בבוקר קפה וכריכים", "14:00-23:00. Coffee and sandwiches in the morning", "14h-23h. Café et sandwichs le matin"),
       info=T("מטבח ישראלי-יווני. בערב עמוס - עדיף להגיע לפני 20:00.", "Israeli-Greek menu. Busy in the evening - come before 20:00.", "Cuisine israélo-grecque. Très fréquenté le soir - venez avant 20h."),
-      addr="Leoforos Iraklidon 84, Ialysos 851 00", wa="+30 694 848 8761", lat=36.4196, lon=28.1563,
+      addr="Leoforos Iraklidon 84, Ialysos 851 00", wa="+30 694 848 8761", lat=36.41943, lon=28.18302,
       src="https://chabadrhodes.com/en/food/5522/")
 
 # כרתים
@@ -418,13 +418,13 @@ place(id="chabad-crete", dest="crete", cat="chabad", status="ok",
       who=T("הרב שניאור טורנהיים", "Rabbi Shneor Turnheim", "Rav Chnéour Turnheim"),
       info=T("סעודות שבת וחג בהרשמה, טברנה כשרה, מכולת, שוק אוכל ביום שישי וערכות שבת עם משלוח. בחורף - בתיאום בוואטסאפ.", "Shabbat and holiday meals by registration, kosher taverna, grocery, a Friday food market and Shabbat kits for delivery. In winter, by WhatsApp.", "Repas de Chabbat et fêtes sur inscription, taverne casher, épicerie, marché du vendredi et kits de Chabbat livrés. En hiver, par WhatsApp."),
       addr="Eleftheriou Venizelou 44, Limenas Chersonisou 700 14", wa="+30 695 588 0500", email="info@chabadcrete.com",
-      web="https://chabadcrete.com/en/", lat=35.3163, lon=25.3887, src="https://chabadcrete.com/en/")
+      web="https://chabadcrete.com/en/", lat=35.31679, lon=25.39167, src="https://chabadcrete.com/en/")
 place(id="crete-taverna", dest="crete", cat="food", status="ok",
       name=T("הטברנה של בית חב״ד", "Chabad House taverna", "Taverne du Beth Habad"), kind=T("בשרי", "Meat", "Viande"),
       level=T("רמת הכשרות לא פורטה באתר - כדאי לבקש תעודה", "Kashrut level not stated online - ask for the certificate", "Niveau de cacherout non indiqué - demandez le certificat"),
       sup=T("חב״ד כרתים", "Chabad of Crete", "Beth Habad de Crète"),
       info=T("הזמנת שולחן בוואטסאפ.", "Book a table on WhatsApp.", "Réservation par WhatsApp."),
-      addr="Eleftheriou Venizelou 44, Limenas Chersonisou 700 14", wa="+30 695 588 0500", lat=35.3163, lon=25.3887,
+      addr="Eleftheriou Venizelou 44, Limenas Chersonisou 700 14", wa="+30 695 588 0500", lat=35.31679, lon=25.39167,
       src="https://chabadcrete.com/en/")
 place(id="lechaim", dest="crete", cat="food", status="ok",
       name=T("לחיים - Le Chaim", "Le Chaim", "Le Chaim"), kind=T("בשרי", "Meat", "Viande"),
@@ -443,7 +443,7 @@ place(id="crete-grocery", dest="crete", cat="shop", status="ok",
       name=T("מכולת בית חב״ד כרתים", "Chabad of Crete grocery", "Épicerie du Beth Habad de Crète"),
       kind=T("מכולת כשרה", "Kosher grocery", "Épicerie casher"),
       info=T("מוצרים כשרים. ההכשר לפי כל מוצר.", "Kosher products. Check the hechsher on each item.", "Produits casher. Vérifiez le hechsher de chaque article."),
-      addr="Eleftheriou Venizelou 44, Limenas Chersonisou 700 14", wa="+30 695 588 0500", lat=35.3163, lon=25.3887,
+      addr="Eleftheriou Venizelou 44, Limenas Chersonisou 700 14", wa="+30 695 588 0500", lat=35.31679, lon=25.39167,
       src="https://chabadcrete.com/en/")
 
 # מיקונוס

@@ -3,6 +3,7 @@
 import os, json, re, shutil, hashlib, datetime, html
 from urllib.parse import quote_plus
 from data import T, CONFIG as CFG, DESTS, P as PLACES, CATS, CAT_ICON, STATUS, CHIP, PESACH, SUPERMARKETS, KOSHER_LIST
+from data_extra import PHOTOS, HOTELS, EXTRA, TIER, GREEK_NAMES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
@@ -16,9 +17,21 @@ DIR = {"he": "rtl", "en": "ltr", "fr": "ltr"}
 OG_LOCALE = {"he": "he_IL", "en": "en_US", "fr": "fr_FR"}
 L = "he"  # השפה שנבנית כרגע
 
+SEEN = set()
+_GR = sorted(GREEK_NAMES, key=len, reverse=True)
+_GR_RE = re.compile(r"(?<![\u05d0-\u05ea])([\u05d1\u05d4\u05d5\u05dc\u05de\u05e9]?)(" + "|".join(map(re.escape, _GR)) + r")(?![\u05d0-\u05ea(]| \()")
+def greek(s):
+    """בעברית: בפעם הראשונה שמופיע שם יווני בעמוד, מוסיפים את ההגייה באנגלית בסוגריים."""
+    def rep(m):
+        n = m.group(2)
+        if n in SEEN: return m.group(0)
+        SEEN.add(n)
+        return m.group(0) + " (" + GREEK_NAMES[n] + ")"
+    return _GR_RE.sub(rep, s)
 def t(x):
     """מחזיר טקסט בשפה הנוכחית. x הוא dict של T() או מחרוזת."""
-    return x[L] if isinstance(x, dict) else x
+    v = x[L] if isinstance(x, dict) else x
+    return greek(v) if L == "he" and isinstance(x, dict) else v
 def e(s): return html.escape(str(s), quote=True)
 def te(x): return e(t(x))
 def fmt_date(iso):
@@ -163,6 +176,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 
 PAGES = []  # (lang, path) ל-sitemap
 def write(path, content):
+    SEEN.clear()
     fp = os.path.join(OUT, "" if L == "he" else L, path, "index.html") if not path.endswith(".html") else os.path.join(OUT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w", encoding="utf-8").write(content)
@@ -314,6 +328,33 @@ def shabbat_band():
     det = "".join('<details%s><summary>%s</summary><p>%s</p></details>' % (" open" if i == 0 else "", te(q), te(a)) for i, (q, a) in enumerate(items))
     return f"""<section class="wrap guideBand" aria-labelledby="gh"><div><div class="eyebrow">{te(T('לקראת הנסיעה', 'Before you go', 'Avant de partir'))}</div><h2 id="gh">{te(T('מקום לשבת', 'A place for Shabbat', 'Un lieu pour Chabbat'))}</h2><p>{te(T('אחרי שבוחרים יעד, שלוש בדיקות קטנות יעזרו להחליט איפה לישון.', 'Once you pick a destination, three small checks help you decide where to stay.', 'Une fois la destination choisie, trois vérifications aident à choisir où dormir.'))}</p><a class="more light" href="{href('shabbat/')}">{te(T('שבת וחגים ביוון', 'Shabbat & holidays in Greece', 'Chabbat et fêtes en Grèce'))}</a></div><div>{det}</div></section>"""
 
+def booking_hotel(slug):
+    lang = {"he": "he", "en": "en-gb", "fr": "fr"}[L]
+    return "https://www.booking.com/hotel/gr/%s.%s.html" % (slug, lang) + ("?aid=" + CFG["booking_aid"] if CFG["booking_aid"] else "")
+def gallery(slug):
+    ph = PHOTOS.get(slug) or []
+    if not ph: return ""
+    figs = "".join('<figure><img src="%s" srcset="%s 640w, %s 1280w" sizes="(max-width:650px) 92vw, 30vw" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s · %s</a></figcaption></figure>'
+                   % (e(p["u"]), e(p["u"].replace("/1280px-", "/640px-")), e(p["u"]), te(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"]), e(p["lic"])) for p in ph)
+    return '<div class="gallery">%s</div>' % figs
+def dist_label(m):
+    if m == 0: return t(T("בתוך המלון", "Inside the hotel", "Dans l'hôtel"))
+    return t(T("כ-%d מ׳ מבית חב״ד", "~%d m from Chabad", "~%d m du Beth Habad")) % m
+def hotel_cards(slug):
+    hs = HOTELS.get(slug) or []
+    if not hs: return ""
+    order = {"budget": 0, "mid": 1, "lux": 2}
+    cards = ""
+    for h in sorted(hs, key=lambda x: (order[x["tier"]], x["dist"])):
+        stars = ('<span class="stars" aria-label="%d stars">%s</span>' % (h["stars"], "★" * h["stars"])) if h["stars"] else ""
+        note = '<p class="hnote">%s</p>' % te(h["note"]) if h["note"] else ""
+        cards += (f'<article class="hotel"><div class="hhead"><span class="tier t-{h["tier"]}">{icon({"budget": "budget", "mid": "mid", "lux": "luxury"}[h["tier"]])}{te(TIER[h["tier"]])}</span>{stars}</div>'
+                  f'<h3>{e(h["name"])}</h3><p class="hmeta"><span>{icon("o-distance")}{e(dist_label(h["dist"]))}</span><span>Booking {e(h["score"])} ({e(h["reviews"])})</span></p>{note}'
+                  f'<a class="solid sm" href="{e(booking_hotel(h["slug"]))}" {SP}>{te(T("למחירים וזמינות", "Prices & availability", "Prix et disponibilités"))}</a></article>')
+    return (f'<section class="psec" id="hotels" aria-labelledby="s-ho"><h2 id="s-ho" class="ich">{icon("o-hotel")}{te(T("מלונות ליד בית חב״ד", "Hotels near the Chabad House", "Hôtels près du Beth Habad"))}</h2>'
+            f'<p>{te(T("מלונות במרחק הליכה מבית חב״ד, לפי רמת מחיר. המרחק בקו אווירי לפי Booking - בדקו את מסלול ההליכה לפני שמזמינים. הציונים נבדקו ב-", "Hotels within walking distance of the Chabad House, by price level. Distances are straight-line per Booking - check the walking route before booking. Scores checked on ", "Hôtels à distance de marche du Beth Habad, par niveau de prix. Distances à vol d’oiseau selon Booking - vérifiez le trajet à pied avant de réserver. Notes relevées le "))}{fmt_date(UPD)}.</p>'
+            f'<div class="hotels">{cards}</div></section>')
+
 def dest_page(d):
     slug = d["slug"]; mine = [p for p in PLACES if p["dest"] == slug]
     secs = ""
@@ -330,20 +371,28 @@ def dest_page(d):
     links = "".join('<a class="pill" href="%s" %s>%s</a>' % (e(u), EXT, te(n)) for n, u in d["links"])
     todo = "".join("<li>%s</li>" % te(x) for x in d["todo"])
     jump = "".join('<a href="#%s">%s</a>' % (c, te(CATS[c])) for c in ["chabad", "food", "shop", "hotel"] if any(p["cat"] == c for p in mine))
+    if HOTELS.get(slug): jump += '<a href="#hotels">%s</a>' % te(T("מלונות", "Hotels", "Hôtels"))
     if pes: jump += '<a href="#pesach">%s</a>' % te(T("פסח 2027", "Pesach 2027", "Pessah 2027"))
     others = "".join(dcard(x) for x in DESTS if x["slug"] != slug)[:0]
     near = [x for x in DESTS if x["slug"] != slug][:3]
-    title = t(T("%s כשר - בית חב״ד, מסעדות ושבת", "Kosher %s - Chabad, restaurants & Shabbat", "%s casher - Beth Habad, restaurants et Chabbat")) % t(d["name"])
+    X = EXTRA.get(slug, {})
+    title = t(X["seo"]) if X.get("seo") else t(T("%s כשר - בית חב״ד, מסעדות ושבת", "Kosher %s - Chabad, restaurants & Shabbat", "%s casher - Beth Habad, restaurants et Chabbat")) % t(d["name"])
+    stay_html = (f'<section class="psec" id="stay" aria-labelledby="s-st"><h2 id="s-st" class="ich">{icon("shabbat-key")}{te(T("איפה לישון", "Where to stay", "Où loger"))}</h2><p>{te(X["stay"])}</p></section>') if X.get("stay") else ""
+    tips_html = (f'<section class="psec" aria-labelledby="s-tp"><h2 id="s-tp" class="ich">{icon("list")}{te(T("טיפים למטייל הכשר", "Tips for kosher travellers", "Conseils pour le voyageur casher"))}</h2><ul class="todo">' + "".join("<li>%s</li>" % te(x) for x in X["tips"]) + "</ul></section>") if X.get("tips") else ""
+    fq = [(t(q), t(a)) for q, a in X.get("faq", [])]
+    faq_sec = (f'<section class="psec faqs-in" aria-labelledby="s-fq"><h2 id="s-fq">{te(T("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(fq)}</section>') if fq else ""
     desc = t(d["tagline"]) + ". " + t(d["intro"])[:150].rsplit(" ", 1)[0] + "..."
     body = f"""{crumb_html([(t(UI['home']), ''), (t(d['name']), 'd/%s/' % slug)])}
 <section class="wrap dhero"><div class="intro"><div class="eyebrow">{te(d['area'])}</div><h1>{te(d['name'])}</h1><p class="tagline">{te(d['tagline'])}</p>{chips(d)}<nav class="jump" aria-label="{te(T('בעמוד', 'On this page', 'Sur cette page'))}">{jump}</nav></div>{dest_photo(d, 'photo dphoto', True)}</section>
 <div class="wrap dgrid">
 <div class="dmain">
 <p class="lead">{te(d['intro'])}</p>
-{secs}{pes_html}
+{gallery(slug)}
+{secs}{hotel_cards(slug)}{stay_html}{pes_html}
 <section class="psec" aria-labelledby="s-sh"><h2 id="s-sh" class="ich">{icon('o-shabbat')}{te(T('שבת', 'Shabbat', 'Chabbat'))}</h2><p>{te(d['shabbat'])}</p><div class="pills">{links}</div></section>
 <section class="psec" aria-labelledby="s-go"><h2 id="s-go" class="ich">{icon('o-flight')}{te(T('איך מגיעים', 'Getting there', 'Comment y aller'))}</h2><p>{te(d['getting'])}</p></section>
 <section class="psec" aria-labelledby="s-do"><h2 id="s-do" class="ich">{icon('o-attraction')}{te(T('מה עושים', 'What to do', 'Que faire'))}</h2><ul class="todo">{todo}</ul></section>
+{tips_html}{faq_sec}
 </div>
 <aside class="dside" aria-labelledby="s-kit"><h2 id="s-kit">{te(T('להזמין כבר', 'Book ahead', 'Réserver'))}</h2>{kit(d)}<p class="small">{te(UI['sponsored'])}</p></aside>
 </div>
@@ -352,6 +401,7 @@ def dest_page(d):
           {"@context": "https://schema.org", "@type": "TouristDestination", "name": t(d["name"]), "description": t(d["intro"]), "url": abs_url("d/%s/" % slug),
            "geo": {"@type": "GeoCoordinates", "latitude": d["lat"], "longitude": d["lon"]}, "containedInPlace": {"@type": "Country", "name": "Greece"}}]
     ld += [place_ld(p, d) for p in mine if p["status"] == "ok"]
+    if fq: ld.append(faq_ld(fq))
     write("d/%s/" % slug, page("d/%s/" % slug, title, desc, body, ld))
 
 def pesach_card(x):
