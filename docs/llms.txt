@@ -1,0 +1,87 @@
+# GreeKosher - Everything kosher in Greece
+
+> Independent guide for kosher-keeping travellers in Greece and the Greek islands: Chabad Houses, kosher restaurants, groceries, Shabbat meals and Pesach programmes. Every place lists an official source and the date it was last checked. Available in Hebrew (https://eliranashuri-creator.github.io/greekosher/), English (https://eliranashuri-creator.github.io/greekosher/en/) and French (https://eliranashuri-creator.github.io/greekosher/fr/).
+
+Last updated: 2026-12-07
+
+## Key facts
+
+- Regular, year-round kosher service in Greece is concentrated in Athens, Thessaloniki, Rhodes (Ialysos) and Crete (Hersonissos).
+- Mykonos has a seasonal Chabad House (from before Pesach through the summer).
+- No Chabad House or certified kosher business was found on Santorini, Corfu, Paros, Naxos, Kos, Zakynthos or Kefalonia; travellers order deliveries from Athens (E-Kosher, which ships to the islands).
+- Greece has no kosher supermarket; Chabad of Greece publishes a kosher products list for chains such as AB Vassilopoulos and Sklavenitis: https://www.chabad.gr/templates/articlecco_cdo/aid/6789327/jewish/Kosher-Products-list.htm
+- GreeKosher is not a kashrut agency. Labels: Verified (official source), Seasonal, To verify (secondary sources only).
+
+## Destinations
+
+- [Athens](https://eliranashuri-creator.github.io/greekosher/en/d/athens/): The biggest kosher base in Greece
+- [Thessaloniki](https://eliranashuri-creator.github.io/greekosher/en/d/thessaloniki/): The Jerusalem of the Balkans
+- [Rhodes](https://eliranashuri-creator.github.io/greekosher/en/d/rhodes/): The island with the old Jewish quarter
+- [Crete](https://eliranashuri-creator.github.io/greekosher/en/d/crete/): Kosher service centred on Hersonissos
+- [Mykonos](https://eliranashuri-creator.github.io/greekosher/en/d/mykonos/): A seasonal Chabad House
+- [Santorini](https://eliranashuri-creator.github.io/greekosher/en/d/santorini/): Plan ahead
+- [Corfu](https://eliranashuri-creator.github.io/greekosher/en/d/corfu/): A historic community, no regular kosher service
+- [More islands](https://eliranashuri-creator.github.io/greekosher/en/d/islands/): Keeping kosher on an island with no local service
+
+## Places
+
+### Athens
+- Chabad of Athens | Verified | Aisopou 10, Psiri, Athens 105 54 | +30 210 323 3825 | Source: https://www.chabad.gr/templates/articlecco_cdo/aid/66635/jewish/Chabad-Map-Directions.htm
+- Chabad Youth & Suburbs - Marousi | Verified | Agiou Konstantinou 40, Marousi 151 24 | Source: https://www.lubavitch.com/centers/europe/greece/athens/
+- Gostijo | Verified | Meat | Kosher mehadrin, glatt, chalak Beit Yosef, bishul Yisrael (Rema) | Supervision: Rabbi Mendel Hendel, Chabad of Athens | Aisopou 10, Psiri, Athens 105 54 | +30 210 323 3825 | Source: https://www.chabad.gr/templates/articlecco_cdo/aid/1521444/jewish/Kosher-Restaurant-in-Athens.htm
+- Parakalo | Verified | Dairy | Kosher mehadrin, chalav Yisrael, pat Yisrael, bishul Yisrael (Rema) | Supervision: Rabbi Mendel Hendel, Chabad of Athens | Mikonos 18, Psiri, Athens | +30 210 324 8601 | Source: https://www.chabad.gr/templates/articlecco_cdo/aid/1521444/jewish/Kosher-Restaurant-in-Athens.htm
+- ASPENGR Italian bistro | Verified | Dairy | Kosher dairy, chalav Yisrael, pat Yisrael, bishul Yisrael (Rema) | Supervision: Rabbinical Centre of Europe | Agathonos 8, Athens 105 51 | +30 695 528 9417 | Source: https://www.chabad.gr/templates/articlecco_cdo/aid/1521444/jewish/Kosher-Restaurant-in-Athens.htm
+- E-Kosher grocery & delivery | Verified | Kosher grocery | Aisopou 10, Psiri, Athens 105 54 | +30 210 323 3825 | Source: https://e-kosher.gr/en/contact-me
+- Monastiraki Hotel & Apartments | Verified | Hotel with a kosher bistro | Agathonos 8, Athens 105 51 | +30 695 597 8087 | Source: https://www.chabad.gr/templates/articlecco_cdo/aid/1521444/jewish/Kosher-Restaurant-in-Athens.htm
+
+### Thessaloniki
+- Chabad of Thessaloniki | Verified | Salaminos 9, Thessaloniki 546 26 | +30 693 986 5991 | Source: https://jewishthessaloniki.com/en/chabad-house/
+- Yad Lezikaron Synagogue | Verified | Vasileos Irakleiou 26, Thessaloniki | Source: https://jewishthessaloniki.com/en/judaism/446/
+- Monastiriotes Synagogue | Verified | Siggrou 35, Thessaloniki | Source: https://jewishthessaloniki.com/en/judaism/468/
+- Hashalom - Astoria Hotel | Verified | Meat | Kosher meat. Level not specified - ask to see the certificate | Salaminos 9, Thessaloniki 546 26 | +30 2310 505500 | Source: https://jewishthessaloniki.com/en/food/763/
+- Pizza, pasta & salads - delivery | Verified | Dairy | +30 698 827 2699 | Source: https://jewishthessaloniki.com/en/food/340/
+- Ladino catering | Verified | Meat | Source: https://jewishthessaloniki.com/en/food/361/
+- Chabad of Thessaloniki grocery | Verified | Kosher grocery | Salaminos 9, Thessaloniki 546 26 | +30 698 837 0928 | Source: https://jewishthessaloniki.com/en/food/388/
+- Astoria Hotel | Verified | Hotel with a kosher restaurant and Chabad House | Salaminos 9, Thessaloniki 546 26 | +30 2310 505500 | Source: https://jewishthessaloniki.com/en/food/763/
+
+### Rhodes
+- Chabad of Rhodes | Verified | Leoforos Iraklidon 84, Ialysos 851 00 | +30 694 848 8761 | Source: https://chabadrhodes.com/en/chabad-house/
+- Jerusalem Restaurant | Verified | Meat | Glatt meat and poultry, Lubavitch shechita | Supervision: Chabad rabbis of Rhodes; meat certified by Rabbi Yeroslavsky | Leoforos Iraklidon 84, Ialysos 851 00 | +30 694 848 8761 | Source: https://chabadrhodes.com/en/food/5522/
+
+### Crete
+- Chabad of Crete | Verified | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/
+- Chabad House taverna | Verified | Meat | Kashrut level not stated online - ask for the certificate | Supervision: Chabad of Crete | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/
+- Le Chaim | Verified | Meat | Kosher mehadrin | Supervision: EK, supervised by Rabbi Shneor Turnheim | Lasithiou, Analipsi 700 14 | +30 694 650 2236 | Source: https://lechaimgr.com/
+- Yamanis | To verify | Meat | Meat, kosher per the business. No certificate found | Anissaras 700 14 | +30 694 666 9558 | Source: https://www.yamanis-crete.com/
+- Chabad of Crete grocery | Verified | Kosher grocery | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/
+
+### Mykonos
+- Chabad of Mykonos | Seasonal | +33 7 83 47 53 56 | Source: https://chabad-mykonos.com/en/about/
+- Kosher food at Chabad Mykonos | Seasonal | +33 7 83 47 53 56 | Source: https://chabad-mykonos.com/en/food/
+- KosherMykonos - meals to order | To verify | The certificate found dates from 2025 | +30 690 930 9531 | Source: https://koshermykonos.com/pages/kosher-mykonos-certification-2025
+
+### Santorini
+- KosherMykonos - Santorini service | To verify | The certificate found dates from 2025 | +30 690 930 9531 | Source: https://koshermykonos.com/pages/santorini-kosher
+
+## Pesach 2027 programmes
+
+- Aquila Rithymna Beach (Rethymno, Olam Holidays) - Glatt mehadrin, no kitniyot or gebrokts. Rabbi Eliezer Wolff, dayan of Amsterdam - Verified - https://olamholidays.com/passover-2027-crete/rates/ - 20.4-30.4.2027
+- Avra Imperial (Kolymbari, Chania, תור פלוס / Tour Plus) - Glatt mehadrin, no kitniyot or gebrokts, shmura matza. Rabbi Pinchas Leibush Padwa - Verified - https://www.tourplus.co.il/package/pesech-crete - 20.4-29.4.2027
+- Zeus Eleva Mirabello Bay (Agios Nikolaos, Yafeh Club) - Glatt mehadrin, chalak Beit Yosef. Rabbi Chaim Horowitz - Verified - https://yafehclub.com/hotel-passover-2027/?lang=en
+- Nana Royal / Nana Princess (Hersonissos, KLT Travel) - Glatt mehadrin per the organiser. Supervisor not named - Verified - https://klt-travel.com/he/pessah-2027/
+- Creta Maris (Hersonissos, Shainfeld) - Glatt, no kitniyot or gebrokts - Verified - https://shainfeld.com/our-vacations/passover-show/
+- Elounda Bay Palace (Elounda, My Tours Glatt) - Reported by an outside guide only - To verify - https://mytoursglatt.com/
+- Elysium Resort & Spa (Kallithea, Kosher Travelers) - Glatt mehadrin, no kitniyot or gebrokts, chalav Yisrael. Rabbi Shmuel Bornstein - Verified - https://koshertravelers.com/pesach/elysium-rhodes/ - 20.4-30.4.2027
+- Rodos Palladium (Kallithea, Club Ness One) - Reported by an outside guide only - To verify - https://www.kosher-compass.com/pesach/club-ness-one-rodos-palladium/
+- Sheraton Rhodes (Ixia, My Tours Glatt) - Reported by an outside guide only - To verify - https://mytoursglatt.com/
+- Royal Myconian (Elia Beach, Leisure Time Tours) - Glatt mehadrin. Rabbi Eli Elkaim, Paris - Verified - https://www.leisuretimetours.com/passover/royal-myconian-resort-spa/ - 21.4-30.4.2027
+- Myconian Imperial (Elia Beach, Club Turquoise) - Reported by an outside guide only - To verify - https://kosher-compass.com/en/pesach/club-turquoise-myconian-imperial/
+- Club Hotel Casino Loutraki (Loutraki, TO Club) - Paris Beth Din per the organiser - Verified - https://www.toclub.fr/pessah-loutraki-2027/ - 20.4-30.4.2027
+- SEAFOS Luxury Resort (Kantia, near Nafplio, Cantina Giuliano) - Glatt mehadrin, no kitniyot or gebrokts. Rabbi Eliezer Wolff - Verified - https://cantinagiuliano.com/pesach-2027-in-greece/ - 20.4-30.4.2027
+- Mediterranean Village (Paralia Katerini, Kangourou Prestige) - Reported by an outside guide only - To verify - https://www.kosher-compass.com/en/pesach/kangourou-mediterranean-village-paralia/
+
+## Pages
+
+- [Shabbat & holidays](https://eliranashuri-creator.github.io/greekosher/en/shabbat/)
+- [Kosher supermarket products](https://eliranashuri-creator.github.io/greekosher/en/products/)
+- [How we verify](https://eliranashuri-creator.github.io/greekosher/en/how-we-check/)

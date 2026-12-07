@@ -1,0 +1,511 @@
+# -*- coding: utf-8 -*-
+"""GreeKosher - מחולל אתר סטטי קל. python3 build.py  →  docs/ (GitHub Pages)."""
+import os, json, re, shutil, hashlib, datetime, html
+from urllib.parse import quote_plus
+from data import T, CONFIG as CFG, DESTS, P as PLACES, CATS, CAT_ICON, STATUS, CHIP, PESACH, SUPERMARKETS, KOSHER_LIST
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, "docs")
+BASE = CFG["base_path"].rstrip("/")
+URL = CFG["base_url"].rstrip("/")
+UPD = CFG["updated"]
+LANGS = ["he", "en", "fr"]
+LANG_LABEL = {"he": "עב", "en": "EN", "fr": "FR"}
+LANG_NAME = {"he": "עברית", "en": "English", "fr": "Français"}
+DIR = {"he": "rtl", "en": "ltr", "fr": "ltr"}
+OG_LOCALE = {"he": "he_IL", "en": "en_US", "fr": "fr_FR"}
+L = "he"  # השפה שנבנית כרגע
+
+def t(x):
+    """מחזיר טקסט בשפה הנוכחית. x הוא dict של T() או מחרוזת."""
+    return x[L] if isinstance(x, dict) else x
+def e(s): return html.escape(str(s), quote=True)
+def te(x): return e(t(x))
+def fmt_date(iso):
+    y, m, d = iso.split("-")
+    return "%d.%d.%s" % (int(d), int(m), y)
+
+UI = {
+    "skip": T("דילוג לתוכן", "Skip to content", "Aller au contenu"),
+    "home": T("בית", "Home", "Accueil"),
+    "dests": T("יעדים", "Destinations", "Destinations"),
+    "shabbat": T("שבת וחגים", "Shabbat & holidays", "Chabbat et fêtes"),
+    "products": T("מוצרים בסופר", "Supermarket products", "Produits au supermarché"),
+    "howcheck": T("איך אנחנו בודקים", "How we verify", "Notre vérification"),
+    "about": T("אודות", "About", "À propos"),
+    "join": T("הוספה ועדכון", "Add or update", "Ajouter ou corriger"),
+    "menu": T("תפריט", "Menu", "Menu"),
+    "search": T("חיפוש", "Search", "Recherche"),
+    "search_ph": T("לאן נוסעים? למשל, כרתים", "Where to? e.g. Crete", "Où allez-vous ? ex. Crète"),
+    "search_label": T("חיפוש יעד", "Search a destination", "Rechercher une destination"),
+    "source": T("מקור", "Source", "Source"),
+    "checked": T("נבדק", "Checked", "Vérifié le"),
+    "site": T("אתר", "Website", "Site"),
+    "map": T("במפה", "Map", "Carte"),
+    "call": T("טלפון", "Call", "Appeler"),
+    "wa": T("וואטסאפ", "WhatsApp", "WhatsApp"),
+    "email": T("מייל", "Email", "E-mail"),
+    "sup": T("השגחה", "Supervision", "Surveillance"),
+    "hours": T("שעות", "Hours", "Horaires"),
+    "updated": T("המידע עודכן ב-", "Last updated ", "Mis à jour le "),
+    "disclaimer": T("מדריך עצמאי למטייל ששומר כשרות ביוון. אנחנו לא גוף כשרות ולא בית חב״ד. לפני שאוכלים - מבקשים לראות תעודה בתוקף.",
+                    "An independent guide for kosher-keeping travellers in Greece. We are not a kashrut agency or a Chabad House. Always ask to see a valid certificate before eating.",
+                    "Un guide indépendant pour les voyageurs qui mangent casher en Grèce. Nous ne sommes ni un organisme de cacherout ni un Beth Habad. Demandez toujours un certificat valide avant de manger."),
+    "sponsored": T("חלק מהקישורים הם קישורי שותפים. אם תזמינו דרכם נקבל עמלה קטנה, בלי עלות נוספת לכם.",
+                   "Some links are affiliate links. If you book through them we earn a small commission at no extra cost to you.",
+                   "Certains liens sont affiliés. Si vous réservez par leur biais, nous touchons une petite commission sans surcoût pour vous."),
+}
+
+# ---------------------------------------------------------------- קישורי שותפים
+TP = CFG["travelpayouts"]
+def tp(prog, u):
+    """Travelpayouts. כל עוד אין מזהה פרויקט (trs) - קישור רגיל, בלי מזהה של פרויקט אחר."""
+    if not TP.get("trs"): return u
+    pr = TP[prog]
+    return "https://tp.media/r?campaign_id=%d&marker=%s&p=%d&trs=%s&u=%s" % (pr["campaign_id"], TP["marker"], pr["p"], TP["trs"], quote_plus(u))
+def flights(dest_code):
+    d = datetime.date.fromisoformat(UPD) + datetime.timedelta(days=30); r = d + datetime.timedelta(days=7)
+    return tp("aviasales", "https://www.aviasales.com/search/TLV%s%s%s2" % (d.strftime("%d%m"), dest_code, r.strftime("%d%m")))
+def yesim():
+    return tp("yesim", {"he": "https://yesim.tech/he/country/greece/", "en": "https://yesim.tech/country/greece/", "fr": "https://yesim.tech/fr/country/greece/"}[L])
+def klook(q):
+    lang = {"he": "en-US", "en": "en-US", "fr": "fr"}[L]
+    return tp("klook", "https://www.klook.com/%s/search/result/?query=%s" % (lang, quote_plus(q)))
+def kiwitaxi(): return tp("kiwitaxi", "https://kiwitaxi.com/%s/greece" % ("fr" if L == "fr" else "en"))
+def booking_near(lat, lon, meters=1500):
+    lang = {"he": "he", "en": "en-gb", "fr": "fr"}[L]
+    u = ("https://www.booking.com/searchresults.%s.html?dest_type=latlong&latitude=%.5f&longitude=%.5f&order=distance_from_search&nflt=distance%%3D%d" % (lang, lat, lon, meters))
+    return u + ("&aid=" + CFG["booking_aid"] if CFG["booking_aid"] else "")
+def gmaps(q): return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(q)
+SP = 'target="_blank" rel="sponsored nofollow noopener"'
+EXT = 'target="_blank" rel="noopener"'
+def tel(p): return "tel:" + re.sub(r"[^\d+]", "", p)
+def wa(p): return "https://wa.me/%s?text=%s" % (re.sub(r"\D", "", p), quote_plus(t(CFG["wa_hello"])))
+
+# ---------------------------------------------------------------- נכסים
+ICONS = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, "src/icons")) if f.endswith(".webp")}
+def icon(n, cls="ic"):
+    return '<img class="%s" src="%s/assets/icons/%s.webp" alt="" width="64" height="64" loading="lazy" aria-hidden="true">' % (cls, BASE, n)
+DEST_IMG = {d["slug"]: os.path.exists(os.path.join(ROOT, "src/img/dest-%s.webp" % d["slug"])) for d in DESTS}
+def dest_photo(d, cls="photo", eager=False):
+    if DEST_IMG[d["slug"]]:
+        return '<div class="%s"><img src="%s/assets/img/dest-%s.webp" alt="%s" width="1200" height="736"%s></div>' % (cls, BASE, d["slug"], te(d["name"]), "" if eager else ' loading="lazy"')
+    return '<div class="%s noimg">%s</div>' % (cls, icon("o-map", "ic big"))
+def asset_hash():
+    h = hashlib.md5()
+    for f in ["src/style.css", "src/app.js"]: h.update(open(os.path.join(ROOT, f), "rb").read())
+    return h.hexdigest()[:8]
+AV = asset_hash()
+
+# ---------------------------------------------------------------- מעטפת עמוד
+def prefix(lang): return BASE + ("" if lang == "he" else "/" + lang)
+def href(path, lang=None): return prefix(lang or L) + "/" + path
+def abs_url(path, lang=None): return URL + ("" if (lang or L) == "he" else "/" + (lang or L)) + "/" + path
+
+def nav_items():
+    return [("#destinations" if True else "", UI["dests"]), ("shabbat/", UI["shabbat"]), ("products/", UI["products"]), ("how-we-check/", UI["howcheck"]), ("about/", UI["about"])]
+
+def page(path, title, desc, body, jsonld=None, og=None, active=""):
+    canon = abs_url(path)
+    full = "GreeKosher | " + t(CFG["tagline"]) if not title else "%s | GreeKosher" % title
+    alts = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, e(abs_url(path, l))) for l in LANGS) + '<link rel="alternate" hreflang="x-default" href="%s">' % e(abs_url(path, "he"))
+    lsw = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (e(href(path, l)), l, l, ' aria-current="true"' if l == L else "", LANG_LABEL[l]) for l in LANGS)
+    nav = '<a href="%s#destinations">%s</a>' % (href(""), te(UI["dests"])) + "".join('<a href="%s"%s>%s</a>' % (href(p), ' aria-current="page"' if active == p else "", te(x)) for p, x in nav_items()[1:])
+    ld = "".join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False) for o in (jsonld or []))
+    bn = [("", "o-map", UI["dests"], "#destinations"), ("shabbat/", "o-shabbat", T("שבת", "Shabbat", "Chabbat"), ""),
+          ("products/", "list", T("מוצרים", "Products", "Produits"), ""), ("how-we-check/", "chabad", T("אמינות", "Trust", "Fiabilité"), "")]
+    bnav = "".join('<a href="%s%s"%s>%s<span>%s</span></a>' % (href(p), h, ' aria-current="page"' if active == p and p else "", icon(ic), te(x)) for p, ic, x, h in bn)
+    bnav += '<button type="button" class="mbtn" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>%s</span></button>' % te(UI["menu"])
+    dests_foot = "".join('<a href="%s">%s</a>' % (href("d/%s/" % d["slug"]), te(d["name"])) for d in DESTS)
+    return f"""<!doctype html>
+<html lang="{L}" dir="{DIR[L]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(canon)}">
+{alts}
+<meta name="theme-color" content="#faf7ef">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GreeKosher"><meta property="og:locale" content="{OG_LOCALE[L]}">
+<meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}">
+<meta property="og:image" content="{e(og or URL + '/assets/img/og.jpg')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="icon" href="{BASE}/assets/img/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="{BASE}/assets/img/apple-touch-icon.png">
+<link rel="preload" href="{BASE}/assets/fonts/heebo-he.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{BASE}/assets/style.css?v={AV}">
+<link rel="alternate" type="text/plain" title="LLM summary" href="{URL}/llms.txt">
+{ld}
+</head>
+<body>
+<a class="skip" href="#main">{te(UI['skip'])}</a>
+<header class="wrap top">
+<a class="brand" href="{href('')}" aria-label="GreeKosher - {te(CFG['tagline'])}"><img src="{BASE}/assets/img/logo.webp" alt="GreeKosher" width="520" height="167"><span>{te(CFG['tagline'])}</span></a>
+<nav class="mainnav" aria-label="{te(UI['menu'])}">{nav}</nav>
+<div class="lang" role="group" aria-label="Language">{lsw}</div>
+</header>
+<nav class="menu" id="menu" aria-label="{te(UI['menu'])}" hidden>{nav}<a href="{href('join/')}">{te(UI['join'])}</a><div class="lang">{lsw}</div></nav>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap fgrid">
+<div><img src="{BASE}/assets/img/logo.webp" alt="GreeKosher" width="190" height="61" loading="lazy"><p>{te(UI['disclaimer'])}</p><p class="small">{te(UI['updated'])}{fmt_date(UPD)}</p></div>
+<div><h2>{te(UI['dests'])}</h2>{dests_foot}</div>
+<div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a></div>
+<div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('privacy/')}">{te(T('פרטיות', 'Privacy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('נגישות', 'Accessibility', 'Accessibilité'))}</a></div>
+</div><div class="wrap small sponsor">{te(UI['sponsored'])} © 2026 GreeKosher</div></footer>
+<nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
+<script src="{BASE}/assets/app.js?v={AV}" defer></script>
+</body>
+</html>"""
+
+PAGES = []  # (lang, path) ל-sitemap
+def write(path, content):
+    fp = os.path.join(OUT, "" if L == "he" else L, path, "index.html") if not path.endswith(".html") else os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    open(fp, "w", encoding="utf-8").write(content)
+    if not path.endswith(".html"): PAGES.append((L, path))
+
+def crumbs(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": abs_url(p)} for i, (n, p) in enumerate(items)]}
+def crumb_html(items):
+    return '<nav class="crumbs wrap" aria-label="breadcrumbs">' + " / ".join('<a href="%s">%s</a>' % (href(p), e(n)) for n, p in items[:-1]) + ' / <span aria-current="page">%s</span></nav>' % e(items[-1][0])
+def faq_ld(qs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]}
+def faq_html(qs):
+    return "".join('<details class="faq"><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in qs)
+
+# ---------------------------------------------------------------- רכיבים
+def status_badge(s): return '<span class="st %s">%s</span>' % (s, te(STATUS[s]))
+def place_card(p, show_dest=False):
+    rows = []
+    if p.get("who"): rows.append('<p class="who">%s</p>' % te(p["who"]))
+    if p.get("level"): rows.append('<p class="lvl">%s</p>' % te(p["level"]))
+    if p.get("sup"): rows.append('<p class="sup"><b>%s:</b> %s</p>' % (te(UI["sup"]), te(p["sup"])))
+    if p.get("hours"): rows.append('<p class="hrs"><b>%s:</b> %s</p>' % (te(UI["hours"]), te(p["hours"])))
+    if p.get("info"): rows.append('<p>%s</p>' % te(p["info"]))
+    if p.get("addr"): rows.append('<p class="addr" dir="ltr">%s</p>' % e(p["addr"]))
+    acts = []
+    if p.get("wa"): acts.append('<a class="act wa" href="%s" %s>%s</a>' % (e(wa(p["wa"])), EXT, te(UI["wa"])))
+    if p.get("phone"): acts.append('<a class="act" href="%s"><bdi dir="ltr">%s</bdi></a>' % (tel(p["phone"]), e(p["phone"])))
+    if p.get("email"): acts.append('<a class="act" href="mailto:%s">%s</a>' % (e(p["email"]), te(UI["email"])))
+    if p.get("web"): acts.append('<a class="act" href="%s" %s>%s</a>' % (e(p["web"]), EXT, te(UI["site"])))
+    if p.get("addr"): acts.append('<a class="act" href="%s" %s>%s</a>' % (e(gmaps(p["addr"])), EXT, te(UI["map"])))
+    kind = ('<span class="kind">%s</span>' % te(p["kind"])) if p.get("kind") else ""
+    dest = ""
+    if show_dest:
+        d = next(x for x in DESTS if x["slug"] == p["dest"]); dest = '<span class="kind">%s</span>' % te(d["name"])
+    return (f'<article class="place" id="{p["id"]}"><div class="phead"><div><div class="pmeta">{dest}{kind}</div><h3>{te(p["name"])}</h3></div>{status_badge(p["status"])}</div>'
+            + "".join(rows) + ('<div class="acts">%s</div>' % "".join(acts) if acts else "")
+            + f'<p class="src"><a href="{e(p["src"])}" {EXT}>{te(UI["source"])}</a> · {te(UI["checked"])} {fmt_date(p["checked"])}</p></article>')
+
+def place_ld(p, d):
+    typ = {"chabad": "PlaceOfWorship", "food": "Restaurant", "shop": "GroceryStore", "hotel": "Hotel"}[p["cat"]]
+    o = {"@context": "https://schema.org", "@type": typ, "name": t(p["name"]), "url": abs_url("d/%s/" % d["slug"]) + "#" + p["id"]}
+    if p.get("addr"): o["address"] = {"@type": "PostalAddress", "streetAddress": p["addr"], "addressCountry": "GR"}
+    if p.get("phone") or p.get("wa"): o["telephone"] = p.get("phone") or p.get("wa")
+    if p.get("lat"): o["geo"] = {"@type": "GeoCoordinates", "latitude": p["lat"], "longitude": p["lon"]}
+    if p.get("web"): o["sameAs"] = p["web"]
+    if p["cat"] == "food": o["servesCuisine"] = "Kosher"
+    return o
+
+def chips(d):
+    return '<ul class="chips">' + "".join('<li%s>%s</li>' % (' class="warn"' if w else "", te(CHIP[c])) for c, w in d["chips"]) + "</ul>"
+def dcard(d):
+    return (f'<a class="card" href="{href("d/%s/" % d["slug"])}" data-type="{d["type"]}" data-names="{e(" ".join([d["name"]["he"], d["name"]["en"], d["name"]["fr"]] + d.get("alt", [])).lower())}">'
+            + dest_photo(d) + f'<div class="cardinfo"><small>{te(d["area"])}</small><h3>{te(d["name"])}</h3><p>{te(d["card"])}</p>{chips(d)}</div></a>')
+
+def kit(d):
+    """שורת "להזמין כבר" ליעד: טיסה, לינה ליד חב״ד, eSIM, הסעה, אטרקציות."""
+    chabad = next((p for p in PLACES if p["dest"] == d["slug"] and p["cat"] == "chabad" and p.get("lat")), None)
+    items = [
+        ("o-flight", T("טיסות מתל אביב", "Flights from Tel Aviv", "Vols depuis Tel-Aviv"),
+         T("משווים מחירים בין כל החברות, כולל לואו-קוסט.", "Compare all airlines, low-cost included.", "Comparez toutes les compagnies, low-cost comprises."), flights(d["airport"]), "Aviasales"),
+    ]
+    if chabad:
+        items.append(("o-hotel", T("לינה ליד בית חב״ד", "Stay near the Chabad House", "Dormir près du Beth Habad"),
+                      T("מלונות ברדיוס של כקילומטר וחצי, מהקרוב לרחוק. בודקים מסלול הליכה לפני שמזמינים.", "Hotels within about 1.5 km, nearest first. Check the walking route before you book.", "Hôtels dans un rayon d'environ 1,5 km, du plus proche au plus loin. Vérifiez le trajet à pied avant de réserver."),
+                      booking_near(chabad["lat"], chabad["lon"]), "Booking.com"))
+    items += [
+        ("o-sim", T("eSIM ליוון", "eSIM for Greece", "eSIM pour la Grèce"),
+         T("גלישה מהרגע שנוחתים, בלי להחליף כרטיס.", "Data from the moment you land, no SIM swap.", "Internet dès l'atterrissage, sans changer de carte."), yesim(), "Yesim"),
+        ("ferry", T("הסעה מהשדה", "Airport transfer", "Transfert aéroport"),
+         T("נהג מחכה עם שלט, מחיר קבוע מראש.", "A driver waits with a sign, fixed price.", "Un chauffeur vous attend, prix fixé à l'avance."), kiwitaxi(), "Kiwitaxi"),
+        ("o-attraction", T("אטרקציות וסיורים", "Tours & tickets", "Visites et billets"),
+         T("כרטיסים מראש בלי תור.", "Skip-the-line tickets in advance.", "Billets coupe-file à l'avance."), klook(d["name"]["en"] + " Greece"), "Klook"),
+    ]
+    return '<div class="kit">' + "".join(
+        f'<a class="kitcard" href="{e(u)}" {SP}>{icon(ic)}<span><strong>{te(a)}</strong><small>{te(b)}</small><em>{e(brand)} ←</em></span></a>'.replace(" ←", " ←" if L == "he" else " →")
+        for ic, a, b, u, brand in items) + "</div>"
+
+# ---------------------------------------------------------------- עמודים
+def home():
+    cards = "".join(dcard(d) for d in DESTS)
+    quick = [("chabad", T("בתי חב״ד", "Chabad Houses", "Beth Habad"), "#destinations"), ("o-restaurant", T("מסעדות", "Restaurants", "Restaurants"), "#destinations"),
+             ("o-market", T("מוצרים בסופר", "Supermarkets", "Supermarchés"), "products/"), ("o-shabbat", T("שבת וחגים", "Shabbat & holidays", "Chabbat et fêtes"), "shabbat/"),
+             ("seasonal", T("פסח 2027", "Pesach 2027", "Pessah 2027"), "shabbat/#pesach")]
+    qhtml = "".join('<a href="%s">%s<span>%s</span></a>' % (h if h.startswith("#") else href(h), icon(ic), te(x)) for ic, x, h in quick)
+    find = [("chabad", T("חב״ד ובתי כנסת", "Chabad & synagogues", "Beth Habad et synagogues"), T("כתובת, הרשמה לשבת ותפילות", "Address, Shabbat sign-up, prayers", "Adresse, inscription, offices")),
+            ("o-restaurant", T("מסעדות ומשלוחים", "Restaurants & delivery", "Restaurants et livraisons"), T("רמת כשרות וגוף משגיח", "Kashrut level and supervisor", "Niveau et surveillance")),
+            ("list", T("מוצרים בסופר", "Supermarket products", "Produits au supermarché"), T("לפי רשימת חב״ד יוון", "Per the Chabad of Greece list", "Selon la liste de Chabad Grèce")),
+            ("o-distance", T("לינה ליד חב״ד", "Stay near Chabad", "Dormir près du Habad"), T("מלונות מהקרוב לרחוק", "Hotels, nearest first", "Hôtels du plus proche")),
+            ("shabbat-key", T("שבת במלון", "Shabbat at the hotel", "Chabbat à l'hôtel"), T("מפתח, מדרגות, מקרר", "Key, stairs, fridge", "Clé, escaliers, frigo")),
+            ("delivery", T("משלוחים לאיים", "Island deliveries", "Livraisons aux îles"), T("כשאין שירות מקומי", "Where there's no local service", "Sans service local")),
+            ("o-flight", T("טיסות והגעה", "Flights & getting there", "Vols et accès"), T("שדות, מעבורות והעברות", "Airports, ferries, transfers", "Aéroports, ferries, transferts")),
+            ("o-sim", T("גלישה ו-eSIM", "Data & eSIM", "Internet et eSIM"), T("מהרגע שנוחתים", "From the moment you land", "Dès l'atterrissage"))]
+    fhtml = "".join('<li>%s<span><strong>%s</strong><small>%s</small></span></li>' % (icon(ic), te(a), te(b)) for ic, a, b in find)
+    n_ok = sum(1 for p in PLACES if p["status"] == "ok")
+    qs = [(t(T("איפה יש אוכל כשר ביוון?", "Where can I find kosher food in Greece?", "Où trouver de la nourriture casher en Grèce ?")),
+           t(T("השירות הכשר הקבוע ביוון מרוכז באתונה, בסלוניקי, ברודוס ובכרתים (חרסוניסוס), שבכל אחת מהן יש בית חב״ד ומסעדה כשרה. במיקונוס יש בית חב״ד עונתי. לרוב האיים האחרים מזמינים משלוח מאתונה.",
+                 "Regular kosher service in Greece is concentrated in Athens, Thessaloniki, Rhodes and Crete (Hersonissos), each with a Chabad House and a kosher restaurant. Mykonos has a seasonal Chabad House. Most other islands rely on deliveries from Athens.",
+                 "Le casher permanent en Grèce se trouve à Athènes, Thessalonique, Rhodes et en Crète (Hersonissos), chacune avec un Beth Habad et un restaurant casher. Mykonos a un Beth Habad saisonnier. Les autres îles se font livrer depuis Athènes."))),
+          (t(T("יש בית חב״ד בסנטוריני?", "Is there a Chabad House on Santorini?", "Y a-t-il un Beth Habad à Santorin ?")),
+           t(T("לא אותר בית חב״ד קבוע בסנטוריני. אפשר להזמין ארוחות מראש ממיקונוס או משלוח מאתונה.", "No permanent Chabad House was found on Santorini. Meals can be ordered in advance from Mykonos or delivered from Athens.", "Aucun Beth Habad permanent n'a été trouvé à Santorin. On peut commander des repas depuis Mykonos ou se faire livrer depuis Athènes."))),
+          (t(T("איך יודעים שהמידע באתר עדכני?", "How do I know the information is current?", "Comment savoir si l'information est à jour ?")),
+           t(T("ליד כל מקום מופיעים קישור למקור הרשמי ותאריך הבדיקה האחרון. מקום שלא אומת מול הגוף המשגיח מסומן \"לאימות\".", "Every place shows a link to its official source and the date it was last checked. Places not confirmed with the supervising body are marked \"To verify\".", "Chaque lieu affiche un lien vers sa source officielle et la date de dernière vérification. Les lieux non confirmés auprès de l'organisme de surveillance sont marqués « À vérifier ».")))]
+    body = f"""
+<section class="wrap hero" aria-labelledby="h1">
+<div class="intro">
+<h1 id="h1">{te(T('יוון והאיים', 'Greece and the islands', 'La Grèce et les îles'))}<span>{te(T('למטייל הכשר', 'for kosher travellers', 'pour le voyageur casher'))}</span></h1>
+<p>{te(T('בתי חב״ד, מסעדות, מכולות ושבת - ביעד שלכם, במקום אחד.', 'Chabad Houses, restaurants, groceries and Shabbat - for your destination, in one place.', 'Beth Habad, restaurants, épiceries et Chabbat - pour votre destination, au même endroit.'))}</p>
+<form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
+<div class="trustline"><span>{te(T('{n} מקומות מאומתים', '{n} verified places', '{n} lieux vérifiés')).replace('{n}', str(n_ok))}</span><span>{te(T('מקור וגוף משגיח לכל מקום', 'Source and supervisor for each place', 'Source et surveillance pour chaque lieu'))}</span><span>{te(UI['updated'])}{fmt_date(UPD)}</span></div>
+</div>
+<figure><img src="{BASE}/assets/img/hero.webp" alt="{te(T('איור של נמל דייגים באי יווני', 'Illustration of a fishing harbour on a Greek island', "Illustration d'un port de pêche sur une île grecque"))}" width="1000" height="667" fetchpriority="high"></figure>
+</section>
+<nav class="wrap quick" aria-label="{te(T('גישה מהירה', 'Quick access', 'Accès rapide'))}">{qhtml}</nav>
+<section class="wrap dest" id="destinations" aria-labelledby="dh">
+<div class="sectionHead"><div><h2 id="dh">{te(T('לאן נוסעים?', 'Where are you going?', 'Où allez-vous ?'))}</h2><p>{te(T('יעד עם שירות כשר קבוע, יעד עונתי, או איים שבהם מתארגנים מראש.', 'Destinations with regular kosher service, seasonal ones, and islands where you plan ahead.', 'Destinations avec service casher régulier, saisonnières, ou îles à organiser à l’avance.'))}</p></div>
+<div class="filters" role="group" aria-label="filter"><button type="button" data-filter="all" aria-pressed="true">{te(T('הכול', 'All', 'Toutes'))}</button><button type="button" data-filter="island" aria-pressed="false">{te(T('איים', 'Islands', 'Îles'))}</button><button type="button" data-filter="mainland" aria-pressed="false">{te(T('יבשת', 'Mainland', 'Continent'))}</button></div></div>
+<div class="cards" id="cards">{cards}</div>
+<p class="empty" id="noResults" hidden>{te(T('לא מצאנו יעד בשם הזה. נסו אתונה, סלוניקי, רודוס, כרתים או מיקונוס.', 'No destination by that name. Try Athens, Thessaloniki, Rhodes, Crete or Mykonos.', 'Aucune destination à ce nom. Essayez Athènes, Thessalonique, Rhodes, Crète ou Mykonos.'))}</p>
+</section>
+<section class="wrap verify" aria-labelledby="vh">
+<div><div class="eyebrow">{te(UI['howcheck'])}</div><h2 id="vh">{te(T('כל מקום עם מקור', 'Every place has a source', 'Chaque lieu a sa source'))}</h2><p>{te(T('אנחנו מפרסמים רק מה שמופיע אצל הגוף המשגיח, בית חב״ד או העסק עצמו. ליד כל מקום יש קישור למקור ותאריך בדיקה, כדי שתוכלו לוודא בעצמכם לפני הנסיעה.', 'We only publish what appears with the supervising body, the Chabad House or the business itself. Every place links to its source and shows the check date, so you can confirm before you travel.', "Nous ne publions que ce qui figure chez l'organisme de surveillance, le Beth Habad ou l'établissement. Chaque lieu renvoie à sa source avec la date de vérification, pour que vous puissiez confirmer avant de partir."))}</p><a class="more" href="{href('how-we-check/')}">{te(T('איך אנחנו בודקים', 'How we verify', 'Notre méthode'))}</a></div>
+<ul class="legend">{legend()}</ul>
+</section>
+<section class="wrap find" aria-labelledby="fh"><div class="eyebrow">{te(T('בכל עמוד יעד', 'On every destination page', 'Sur chaque page destination'))}</div><h2 id="fh">{te(T('מה תמצאו במדריך', "What's in the guide", 'Ce que vous trouverez'))}</h2><ul class="findGrid">{fhtml}</ul></section>
+{shabbat_band()}
+<section class="wrap faqs" aria-labelledby="qh"><h2 id="qh">{te(T('שאלות נפוצות', 'FAQ', 'Questions fréquentes'))}</h2>{faq_html(qs)}</section>
+"""
+    org = {"@context": "https://schema.org", "@type": "WebSite", "name": "GreeKosher", "url": abs_url(""), "inLanguage": L, "description": t(CFG["tagline"]),
+           "publisher": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/", "logo": URL + "/assets/img/logo.png", "email": CFG["contact_email"]}}
+    write("", page("", "", t(T("המדריך למטייל הכשר ביוון: בתי חב״ד, מסעדות כשרות, מכולות, שבת ופסח 2027 באתונה, סלוניקי, רודוס, כרתים, מיקונוס והאיים - עם מקור ותאריך בדיקה לכל מקום.",
+                                "The kosher traveller's guide to Greece: Chabad Houses, kosher restaurants, groceries, Shabbat and Pesach 2027 in Athens, Thessaloniki, Rhodes, Crete, Mykonos and the islands - with a source and check date for every place.",
+                                "Le guide du voyageur casher en Grèce : Beth Habad, restaurants casher, épiceries, Chabbat et Pessah 2027 à Athènes, Thessalonique, Rhodes, en Crète, à Mykonos et dans les îles - avec source et date de vérification.")),
+                   body, [org, faq_ld(qs)]))
+
+def legend():
+    txt = {"ok": T("פורסם במקור רשמי - אתר חב״ד, הגוף המשגיח או העסק - ונבדק בתאריך המצוין.", "Published by an official source - Chabad, the supervising body or the business - and checked on the date shown.", "Publié par une source officielle - Beth Habad, organisme de surveillance ou établissement - et vérifié à la date indiquée."),
+           "warn": T("פעיל רק בחלק מהשנה. בודקים מול המקום לפני שמתכננים סביבו.", "Open only part of the year. Check with them before planning around it.", "Ouvert une partie de l'année seulement. Vérifiez avant de vous organiser."),
+           "chk": T("מופיע רק במקורות משניים. הכשרות לא אושרה מול הגוף המשגיח.", "Found only in secondary sources. Kashrut not confirmed with the supervising body.", "Trouvé seulement dans des sources secondaires. Cacherout non confirmée par l'organisme de surveillance.")}
+    return "".join('<li>%s<p>%s</p></li>' % (status_badge(s), te(txt[s])) for s in ["ok", "warn", "chk"])
+
+def shabbat_band():
+    items = [(T("מה המרחק ברגל לסעודת שבת?", "How far is the Shabbat meal on foot?", "À quelle distance à pied est le repas de Chabbat ?"),
+              T("בקשו את כתובת הסעודה לפני שמזמינים חדר. בדקו את מסלול ההליכה בשני הכיוונים, כולל מדרגות ועליות בדרך חזרה.", "Ask for the meal's address before booking a room. Check the walking route both ways, including stairs and climbs on the way back.", "Demandez l'adresse du repas avant de réserver. Vérifiez le trajet à pied dans les deux sens, escaliers et montées compris.")),
+             (T("איך נכנסים לחדר?", "How do you get into the room?", "Comment entrer dans la chambre ?"),
+              T("שאלו את המלון אם יש מפתח מכני, מה נדרש לפתיחת דלת הכניסה ואם חדר המדרגות פתוח בקומה שלכם.", "Ask the hotel for a mechanical key, what opens the front door, and whether the stairwell is open on your floor.", "Demandez à l'hôtel une clé mécanique, comment s'ouvre la porte d'entrée et si l'escalier est accessible à votre étage.")),
+             (T("מתי אוספים את האוכל?", "When do you collect the food?", "Quand récupérer les repas ?"),
+              T("תאמו את שעת האיסוף עם הספק ובדקו שהיא מתאימה לשעת ההגעה לנמל או לשדה. אם החדר עוד לא מוכן, בררו איפה אפשר לשמור את האוכל בקירור.", "Agree a pickup time with the supplier that works with your ferry or flight arrival. If the room isn't ready yet, find out where the food can be refrigerated.", "Fixez l'heure de retrait avec le fournisseur selon votre arrivée au port ou à l'aéroport. Si la chambre n'est pas prête, demandez où garder les repas au frais."))]
+    det = "".join('<details%s><summary>%s</summary><p>%s</p></details>' % (" open" if i == 0 else "", te(q), te(a)) for i, (q, a) in enumerate(items))
+    return f"""<section class="wrap guideBand" aria-labelledby="gh"><div><div class="eyebrow">{te(T('לקראת הנסיעה', 'Before you go', 'Avant de partir'))}</div><h2 id="gh">{te(T('מקום לשבת', 'A place for Shabbat', 'Un lieu pour Chabbat'))}</h2><p>{te(T('אחרי שבוחרים יעד, שלוש בדיקות קטנות יעזרו להחליט איפה לישון.', 'Once you pick a destination, three small checks help you decide where to stay.', 'Une fois la destination choisie, trois vérifications aident à choisir où dormir.'))}</p><a class="more light" href="{href('shabbat/')}">{te(T('שבת וחגים ביוון', 'Shabbat & holidays in Greece', 'Chabbat et fêtes en Grèce'))}</a></div><div>{det}</div></section>"""
+
+def dest_page(d):
+    slug = d["slug"]; mine = [p for p in PLACES if p["dest"] == slug]
+    secs = ""
+    for c in ["chabad", "food", "shop", "hotel"]:
+        ps = [p for p in mine if p["cat"] == c]
+        if not ps: continue
+        secs += f'<section class="psec" id="{c}" aria-labelledby="s-{c}"><h2 id="s-{c}" class="ich">{icon(CAT_ICON[c])}{te(CATS[c])}</h2><div class="plist">{"".join(place_card(p) for p in ps)}</div></section>'
+    if not mine:
+        secs = '<p class="empty">%s</p>' % te(d.get("none", T("", "", "")))
+    pes = [x for x in PESACH if x[0] == slug]
+    pes_html = ""
+    if pes:
+        pes_html = f'<section class="psec" id="pesach" aria-labelledby="s-pes"><h2 id="s-pes" class="ich">{icon("seasonal")}{te(T("פסח 2027", "Pesach 2027", "Pessah 2027"))}</h2><div class="plist">{"".join(pesach_card(x) for x in pes)}</div></section>'
+    links = "".join('<a class="pill" href="%s" %s>%s</a>' % (e(u), EXT, te(n)) for n, u in d["links"])
+    todo = "".join("<li>%s</li>" % te(x) for x in d["todo"])
+    jump = "".join('<a href="#%s">%s</a>' % (c, te(CATS[c])) for c in ["chabad", "food", "shop", "hotel"] if any(p["cat"] == c for p in mine))
+    if pes: jump += '<a href="#pesach">%s</a>' % te(T("פסח 2027", "Pesach 2027", "Pessah 2027"))
+    others = "".join(dcard(x) for x in DESTS if x["slug"] != slug)[:0]
+    near = [x for x in DESTS if x["slug"] != slug][:3]
+    title = t(T("%s כשר - בית חב״ד, מסעדות ושבת", "Kosher %s - Chabad, restaurants & Shabbat", "%s casher - Beth Habad, restaurants et Chabbat")) % t(d["name"])
+    desc = t(d["tagline"]) + ". " + t(d["intro"])[:150].rsplit(" ", 1)[0] + "..."
+    body = f"""{crumb_html([(t(UI['home']), ''), (t(d['name']), 'd/%s/' % slug)])}
+<section class="wrap dhero"><div class="intro"><div class="eyebrow">{te(d['area'])}</div><h1>{te(d['name'])}</h1><p class="tagline">{te(d['tagline'])}</p>{chips(d)}<nav class="jump" aria-label="{te(T('בעמוד', 'On this page', 'Sur cette page'))}">{jump}</nav></div>{dest_photo(d, 'photo dphoto', True)}</section>
+<div class="wrap dgrid">
+<div class="dmain">
+<p class="lead">{te(d['intro'])}</p>
+{secs}{pes_html}
+<section class="psec" aria-labelledby="s-sh"><h2 id="s-sh" class="ich">{icon('o-shabbat')}{te(T('שבת', 'Shabbat', 'Chabbat'))}</h2><p>{te(d['shabbat'])}</p><div class="pills">{links}</div></section>
+<section class="psec" aria-labelledby="s-go"><h2 id="s-go" class="ich">{icon('o-flight')}{te(T('איך מגיעים', 'Getting there', 'Comment y aller'))}</h2><p>{te(d['getting'])}</p></section>
+<section class="psec" aria-labelledby="s-do"><h2 id="s-do" class="ich">{icon('o-attraction')}{te(T('מה עושים', 'What to do', 'Que faire'))}</h2><ul class="todo">{todo}</ul></section>
+</div>
+<aside class="dside" aria-labelledby="s-kit"><h2 id="s-kit">{te(T('להזמין כבר', 'Book ahead', 'Réserver'))}</h2>{kit(d)}<p class="small">{te(UI['sponsored'])}</p></aside>
+</div>
+<section class="wrap more-dests"><h2>{te(T('יעדים נוספים', 'More destinations', 'Autres destinations'))}</h2><div class="cards three">{"".join(dcard(x) for x in near)}</div></section>"""
+    ld = [crumbs([(t(UI["home"]), ""), (t(d["name"]), "d/%s/" % slug)]),
+          {"@context": "https://schema.org", "@type": "TouristDestination", "name": t(d["name"]), "description": t(d["intro"]), "url": abs_url("d/%s/" % slug),
+           "geo": {"@type": "GeoCoordinates", "latitude": d["lat"], "longitude": d["lon"]}, "containedInPlace": {"@type": "Country", "name": "Greece"}}]
+    ld += [place_ld(p, d) for p in mine if p["status"] == "ok"]
+    write("d/%s/" % slug, page("d/%s/" % slug, title, desc, body, ld))
+
+def pesach_card(x):
+    dest, hotel, org, where, sup, dates, st, url = x
+    return (f'<article class="place"><div class="phead"><div><div class="pmeta"><span class="kind">{te(where)}</span><span class="kind">{e(org)}</span></div><h3>{e(hotel)}</h3></div>'
+            + status_badge(st) + f'</div><p class="lvl">{te(sup)}</p>' + (f'<p class="hrs">{e(dates)}</p>' if dates else '')
+            + f'<p class="src"><a href="{e(url)}" {EXT}>{te(T("לפרסום של המארגן", "Organiser listing", "Annonce de l’organisateur") if st == "ok" else T("למקור", "Source", "Source"))}</a> · {te(UI["checked"])} {fmt_date(UPD)}</p></article>')
+
+def article(path, title, desc, inner, active="", extra_ld=None):
+    body = crumb_html([(t(UI["home"]), ""), (title, path)]) + f'<article class="wrap prose"><h1>{e(title)}</h1>{inner}</article>'
+    ld = [crumbs([(t(UI["home"]), ""), (title, path)]), {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "inLanguage": L,
+          "dateModified": UPD, "author": {"@type": "Organization", "name": "GreeKosher"}, "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/logo.png"}}}] + (extra_ld or [])
+    write(path, page(path, title, desc, body, ld, active=path))
+
+def shabbat_page():
+    rows = "".join(f'<li><a href="{href("d/%s/" % d["slug"])}"><strong>{te(d["name"])}</strong></a> - {te(d["shabbat"])}</li>' for d in DESTS)
+    pes = "".join(pesach_card(x) for x in PESACH)
+    qs = [(t(T("איפה יש סעודות שבת ביוון?", "Where are there Shabbat meals in Greece?", "Où trouver des repas de Chabbat en Grèce ?")),
+           t(T("סעודות שבת בהרשמה מראש מתקיימות בבתי חב״ד באתונה, בסלוניקי, ברודוס ובכרתים כל השנה, ובמיקונוס בעונה.", "Shabbat meals by advance registration are held at the Chabad Houses in Athens, Thessaloniki, Rhodes and Crete year-round, and in Mykonos in season.", "Des repas de Chabbat sur inscription ont lieu aux Beth Habad d'Athènes, Thessalonique, Rhodes et de Crète toute l'année, et à Mykonos en saison."))),
+          (t(T("אילו תוכניות פסח כשרות יש ביוון ב-2027?", "Which kosher Pesach programmes run in Greece in 2027?", "Quels programmes de Pessah casher en Grèce en 2027 ?")),
+           t(T("לפסח 2027 פורסמו תוכניות במלונות בכרתים, ברודוס, במיקונוס ובפלופונס. הרשימה המלאה עם המשגיח והתאריכים מופיעה בעמוד.", "Pesach 2027 programmes have been announced at hotels in Crete, Rhodes, Mykonos and the Peloponnese. The full list with supervisors and dates is on this page.", "Des programmes de Pessah 2027 ont été annoncés dans des hôtels en Crète, à Rhodes, à Mykonos et dans le Péloponnèse. La liste complète figure sur cette page.")))]
+    inner = f"""<p class="lead">{te(T('בכל יעד מתארגנים לשבת אחרת: באתונה ובסלוניקי יש סעודות כל שבוע, במיקונוס רק בעונה, ובשאר האיים מזמינים משלוח מראש.', 'Every destination does Shabbat differently: Athens and Thessaloniki have meals every week, Mykonos only in season, and on other islands you order a delivery in advance.', 'Chaque destination vit Chabbat différemment : repas chaque semaine à Athènes et Thessalonique, seulement en saison à Mykonos, et livraison à commander à l’avance ailleurs.'))}</p>
+<h2>{te(T('שבת לפי יעד', 'Shabbat by destination', 'Chabbat par destination'))}</h2><ul class="bylist">{rows}</ul>
+{shabbat_band().replace('class="wrap guideBand"', 'class="guideBand"')}
+<h2 id="pesach">{te(T('פסח 2027 ביוון', 'Pesach 2027 in Greece', 'Pessah 2027 en Grèce'))}</h2>
+<p>{te(T('תוכניות פסח שפורסמו לפסח 2027 (20-30 באפריל). רשומות שמופיעות רק במדריכים חיצוניים מסומנות "לאימות" - כדאי לבקש מהמארגן את פרטי ההשגחה בכתב.', 'Programmes announced for Pesach 2027 (20-30 April). Listings found only in outside guides are marked "To verify" - ask the organiser for supervision details in writing.', 'Programmes annoncés pour Pessah 2027 (20-30 avril). Les annonces trouvées uniquement dans des guides externes sont marquées « À vérifier » - demandez les détails de surveillance par écrit.'))}</p>
+<div class="plist">{pes}</div>
+<h2>{te(T('שאלות נפוצות', 'FAQ', 'Questions fréquentes'))}</h2>{faq_html(qs)}"""
+    article("shabbat/", t(UI["shabbat"]) + " " + t(T("ביוון", "in Greece", "en Grèce")), t(T("סעודות שבת בבתי חב״ד ביוון, טיפים ללינה בשבת ורשימת תוכניות פסח 2027 במלונות כשרים בכרתים, ברודוס, במיקונוס ובפלופונס.", "Shabbat meals at Chabad Houses in Greece, tips for staying over Shabbat, and the list of kosher Pesach 2027 hotel programmes in Crete, Rhodes, Mykonos and the Peloponnese.", "Repas de Chabbat dans les Beth Habad de Grèce, conseils de logement et liste des programmes de Pessah 2027 casher en Crète, à Rhodes, à Mykonos et dans le Péloponnèse.")), inner, extra_ld=[faq_ld(qs)])
+
+def products_page():
+    sm = "".join('<a class="pill" href="%s" %s>%s</a>' % (e(u), EXT, e(n)) for n, u in SUPERMARKETS)
+    inner = f"""<p class="lead">{te(T('אין ביוון סופרמרקט כשר, אבל ברשתות הגדולות יש לא מעט מוצרים כשרים. חב״ד יוון מפרסמת רשימה של מוצרים שנבדקו, וכדאי לקנות לפיה.', "Greece has no kosher supermarket, but the big chains carry plenty of kosher products. Chabad of Greece publishes a list of checked products - shop by it.", "La Grèce n’a pas de supermarché casher, mais les grandes chaînes ont beaucoup de produits casher. Chabad Grèce publie une liste de produits vérifiés - faites vos courses avec."))}</p>
+<p><a class="solid" href="{KOSHER_LIST}" {EXT}>{te(T('לרשימת המוצרים של חב״ד יוון', 'Chabad of Greece products list', 'Liste de produits de Chabad Grèce'))}</a></p>
+<h2>{te(T('איפה קונים', 'Where to shop', 'Où acheter'))}</h2>
+<p>{te(T('הרבה מהמוצרים ברשימה נמצאים ברשתות AB Vassilopoulos ו-Sklavenitis. המלאי משתנה בין סניפים, והסניף עצמו אינו תחת השגחה.', 'Many products on the list are found at AB Vassilopoulos and Sklavenitis. Stock varies by branch, and the store itself is not under supervision.', 'Beaucoup de produits de la liste se trouvent chez AB Vassilopoulos et Sklavenitis. Le stock varie selon les magasins, qui ne sont pas eux-mêmes sous surveillance.'))}</p><div class="pills">{sm}</div>
+<h2>{te(T('איך קוראים את הרשימה', 'How to read the list', 'Comment lire la liste'))}</h2>
+<ul class="todo">
+<li>{te(T('מוצר כשר רק כשמופיע עליו הסמל, המקור או הקוד שברשימה. מוצר אחר של אותה חברה לא נחשב כשר.', 'A product is only kosher when it carries the symbol, origin or code on the list. Other products from the same company are not covered.', 'Un produit n’est casher que s’il porte le symbole, l’origine ou le code de la liste. Les autres produits de la même marque ne sont pas couverts.'))}</li>
+<li>{te(T('מוצרים מסומנים (D) מכילים חלב ואינם חלב ישראל.', 'Products marked (D) contain milk and are not chalav Yisrael.', 'Les produits marqués (D) contiennent du lait et ne sont pas ’halav Israël.'))}</li>
+<li>{te(T('המוצרים כשרים כל השנה, אבל לא לפסח, אלא אם צוין אחרת.', 'Products are kosher year-round but not for Pesach unless stated.', 'Les produits sont casher toute l’année mais pas pour Pessah, sauf mention contraire.'))}</li>
+<li>{te(T('רכיבים משתנים - בודקים את האריזה בכל פעם.', 'Ingredients change - check the packaging every time.', 'Les ingrédients changent - vérifiez l’emballage à chaque fois.'))}</li>
+</ul>
+<h2>{te(T('מכולות כשרות', 'Kosher groceries', 'Épiceries casher'))}</h2>
+<div class="plist">{"".join(place_card(p, True) for p in PLACES if p["cat"] == "shop")}</div>"""
+    article("products/", t(T("מוצרים כשרים בסופר ביוון", "Kosher products in Greek supermarkets", "Produits casher dans les supermarchés grecs")),
+            t(T("איך קונים כשר בסופרמרקט ביוון: רשימת המוצרים של חב״ד יוון, רשתות AB ו-Sklavenitis, ומכולות כשרות באתונה, בסלוניקי ובכרתים.", "How to buy kosher in Greek supermarkets: the Chabad of Greece products list, AB and Sklavenitis, and kosher groceries in Athens, Thessaloniki and Crete.", "Acheter casher au supermarché en Grèce : la liste de Chabad Grèce, AB et Sklavenitis, et les épiceries casher d’Athènes, Thessalonique et de Crète.")), inner)
+
+def how_page():
+    inner = f"""<p class="lead">{te(T('מטייל ששומר כשרות צריך לדעת על מה הוא סומך. לכן כל מקום באתר מגיע עם מקור, גוף משגיח ותאריך בדיקה.', 'A kosher-keeping traveller needs to know what they can rely on. So every place on the site comes with a source, a supervisor and a check date.', 'Un voyageur qui mange casher doit savoir sur quoi il s’appuie. Chaque lieu du site a donc une source, une surveillance et une date de vérification.'))}</p>
+<h2>{te(T('שלושה סימונים', 'Three labels', 'Trois mentions'))}</h2><ul class="legend">{legend()}</ul>
+<h2>{te(T('מה אנחנו לא עושים', "What we don't do", 'Ce que nous ne faisons pas'))}</h2>
+<ul class="todo"><li>{te(T('לא נותנים הכשר ולא מדרגים כשרות. אנחנו מעבירים את מה שהגוף המשגיח מפרסם.', "We don't certify or rate kashrut. We pass on what the supervising body publishes.", 'Nous ne certifions ni ne notons la cacherout. Nous relayons ce que publie l’organisme de surveillance.'))}</li>
+<li>{te(T('לא מוסיפים מקום בלי מקור רשמי. מקום שמופיע רק במדריכים חיצוניים מסומן "לאימות".', 'We never add a place without an official source. Places found only in outside guides are marked "To verify".', 'Nous n’ajoutons aucun lieu sans source officielle. Ceux trouvés uniquement dans des guides externes sont marqués « À vérifier ».'))}</li>
+<li>{te(T('לא מפרסמים מקום שההשגחה עליו הוסרה.', 'We do not list places whose supervision was withdrawn.', 'Nous ne publions pas les lieux dont la surveillance a été retirée.'))}</li></ul>
+<h2>{te(T('מצאתם טעות?', 'Found a mistake?', 'Une erreur ?'))}</h2><p>{te(T('מקומות נפתחים ונסגרים, ותעודות מתחלפות. אם משהו השתנה, ספרו לנו ונבדוק מול המקור.', 'Places open and close, and certificates change. If something has changed, tell us and we will check it with the source.', 'Les lieux ouvrent et ferment, les certificats changent. Si quelque chose a changé, dites-le-nous et nous vérifierons.'))}</p><p><a class="solid" href="{href('join/')}">{te(UI['join'])}</a></p>"""
+    article("how-we-check/", t(T("איך אנחנו בודקים", "How we verify", "Notre méthode de vérification")), t(T("כך GreeKosher בודק כל מקום: מקור רשמי, גוף משגיח ותאריך בדיקה, וסימון ברור למקומות עונתיים ולמקומות שעדיין לא אומתו.", "How GreeKosher checks every place: an official source, a supervising body and a check date, with clear labels for seasonal and unverified places.", "Comment GreeKosher vérifie chaque lieu : source officielle, organisme de surveillance et date de vérification, avec des mentions claires.")), inner)
+
+def about_page():
+    inner = f"""<p class="lead">{te(T('GreeKosher הוא מדריך עצמאי למטיילים ששומרים כשרות ביוון ובאיים, בעברית, באנגלית ובצרפתית.', 'GreeKosher is an independent guide for kosher-keeping travellers in Greece and the islands, in Hebrew, English and French.', 'GreeKosher est un guide indépendant pour les voyageurs qui mangent casher en Grèce et dans les îles, en hébreu, anglais et français.'))}</p>
+<p>{te(UI['disclaimer'])}</p>
+<h2>{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</h2><p>{te(UI['sponsored'])} {te(T('הקישורים לא משפיעים על המקומות שמופיעים באתר ועל הסדר שלהם.', 'Links do not affect which places appear or their order.', 'Les liens n’influencent ni les lieux affichés ni leur ordre.'))}</p>
+<h2>{te(T('יצירת קשר', 'Contact', 'Contact'))}</h2><p><a href="mailto:{CFG['contact_email']}">{CFG['contact_email']}</a></p>"""
+    article("about/", t(UI["about"]), t(T("מי אנחנו ואיך GreeKosher עובד.", "Who we are and how GreeKosher works.", "Qui nous sommes et comment fonctionne GreeKosher.")), inner)
+
+def join_page():
+    inner = f"""<p class="lead">{te(T('יש לכם מקום כשר ביוון, או שמשהו באתר השתנה? כתבו לנו עם קישור לתעודה או למקור, ונבדוק לפני שנעדכן.', 'Run a kosher place in Greece, or has something on the site changed? Write to us with a link to the certificate or source and we will check before updating.', 'Vous tenez un lieu casher en Grèce, ou une information a changé ? Écrivez-nous avec un lien vers le certificat ou la source, nous vérifierons avant de mettre à jour.'))}</p>
+<p><a class="solid" href="mailto:{CFG['contact_email']}?subject=GreeKosher">{CFG['contact_email']}</a></p>
+<p class="small">{te(T('הוספה לאתר חינם. כל מקום מתפרסם רק אחרי אימות מול הגוף המשגיח.', 'Listing is free. Every place is published only after it is confirmed with the supervising body.', 'L’inscription est gratuite. Chaque lieu n’est publié qu’après confirmation par l’organisme de surveillance.'))}</p>"""
+    article("join/", t(UI["join"]), t(T("הוספת מקום כשר ביוון או דיווח על שינוי.", "Add a kosher place in Greece or report a change.", "Ajouter un lieu casher en Grèce ou signaler un changement.")), inner)
+
+def legal_pages():
+    article("privacy/", t(T("מדיניות פרטיות", "Privacy policy", "Politique de confidentialité")), "GreeKosher privacy", "<p>%s</p>" % te(T(
+        "האתר לא אוסף פרטים אישיים ולא משתמש בעוגיות מעקב. קישורים לאתרים חיצוניים כפופים למדיניות של אותם אתרים.",
+        "The site does not collect personal data or use tracking cookies. Links to outside sites are subject to those sites' policies.",
+        "Le site ne collecte aucune donnée personnelle et n'utilise pas de cookies de suivi. Les liens externes relèvent de la politique de ces sites.")))
+    article("accessibility/", t(T("הצהרת נגישות", "Accessibility statement", "Déclaration d'accessibilité")), "GreeKosher accessibility", "<p>%s</p><p><a href=\"mailto:%s\">%s</a></p>" % (te(T(
+        "האתר נבנה לפי הנחיות WCAG 2.1 ברמה AA: ניווט במקלדת, ניגודיות, טקסט חלופי ותמיכה בקוראי מסך. נתקלתם בבעיה? כתבו לנו.",
+        "The site follows WCAG 2.1 AA: keyboard navigation, contrast, alt text and screen reader support. Found a problem? Write to us.",
+        "Le site suit les WCAG 2.1 AA : navigation clavier, contrastes, textes alternatifs et lecteurs d'écran. Un problème ? Écrivez-nous.")), CFG["contact_email"], CFG["contact_email"]))
+
+def not_found():
+    global L
+    L = "he"
+    body = f'<section class="wrap prose"><h1>{te(T("העמוד לא נמצא", "Page not found", "Page introuvable"))}</h1><p><a class="solid" href="{href("")}">{te(T("לדף הבית", "Home", "Accueil"))}</a></p></section>'
+    write("404.html", page("", t(T("העמוד לא נמצא", "Page not found", "Page introuvable")), "404", body).replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">', '<meta name="robots" content="noindex">'))
+
+# ---------------------------------------------------------------- llms.txt, sitemap, robots
+def llms():
+    global L
+    L = "en"
+    out = ["# GreeKosher - Everything kosher in Greece", "",
+           "> Independent guide for kosher-keeping travellers in Greece and the Greek islands: Chabad Houses, kosher restaurants, groceries, Shabbat meals and Pesach programmes. Every place lists an official source and the date it was last checked. Available in Hebrew (" + URL + "/), English (" + URL + "/en/) and French (" + URL + "/fr/).", "",
+           "Last updated: " + UPD, "", "## Key facts", "",
+           "- Regular, year-round kosher service in Greece is concentrated in Athens, Thessaloniki, Rhodes (Ialysos) and Crete (Hersonissos).",
+           "- Mykonos has a seasonal Chabad House (from before Pesach through the summer).",
+           "- No Chabad House or certified kosher business was found on Santorini, Corfu, Paros, Naxos, Kos, Zakynthos or Kefalonia; travellers order deliveries from Athens (E-Kosher, which ships to the islands).",
+           "- Greece has no kosher supermarket; Chabad of Greece publishes a kosher products list for chains such as AB Vassilopoulos and Sklavenitis: " + KOSHER_LIST,
+           "- GreeKosher is not a kashrut agency. Labels: Verified (official source), Seasonal, To verify (secondary sources only).", "",
+           "## Destinations", ""]
+    for d in DESTS:
+        out.append("- [%s](%s): %s" % (d["name"]["en"], abs_url("d/%s/" % d["slug"]), d["tagline"]["en"]))
+    out += ["", "## Places", ""]
+    for d in DESTS:
+        ps = [p for p in PLACES if p["dest"] == d["slug"]]
+        if not ps: continue
+        out.append("### " + d["name"]["en"])
+        for p in ps:
+            bits = [p["name"]["en"], STATUS[p["status"]]["en"]]
+            if p.get("kind"): bits.append(p["kind"]["en"])
+            if p.get("level"): bits.append(p["level"]["en"])
+            if p.get("sup"): bits.append("Supervision: " + p["sup"]["en"])
+            if p.get("addr"): bits.append(p["addr"])
+            if p.get("phone") or p.get("wa"): bits.append(p.get("phone") or p.get("wa"))
+            bits.append("Source: " + p["src"])
+            out.append("- " + " | ".join(bits))
+        out.append("")
+    out += ["## Pesach 2027 programmes", ""] + ["- %s (%s, %s) - %s - %s - %s%s" % (h, w["en"], o, s["en"], STATUS[st]["en"], u, (" - " + dt) if dt else "") for _, h, o, w, s, dt, st, u in PESACH]
+    out += ["", "## Pages", "", "- [Shabbat & holidays](%s)" % abs_url("shabbat/"), "- [Kosher supermarket products](%s)" % abs_url("products/"), "- [How we verify](%s)" % abs_url("how-we-check/"), ""]
+    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(out))
+
+def sitemap():
+    groups = {}
+    for l, p in PAGES: groups.setdefault(p, set()).add(l)
+    xs = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for p, ls in sorted(groups.items()):
+        for l in sorted(ls):
+            xs.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>" % (e(abs_url(p, l)), UPD, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, e(abs_url(p, x))) for x in sorted(ls))))
+    xs.append("</urlset>")
+    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xs))
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % URL)
+
+# ---------------------------------------------------------------- הרצה
+def main():
+    global L
+    if os.path.exists(OUT):
+        for x in os.listdir(OUT):
+            if x == "CNAME": continue
+            fp = os.path.join(OUT, x); shutil.rmtree(fp) if os.path.isdir(fp) else os.remove(fp)
+    os.makedirs(os.path.join(OUT, "assets/icons"), exist_ok=True)
+    shutil.copy(os.path.join(ROOT, "src/style.css"), os.path.join(OUT, "assets/style.css"))
+    shutil.copy(os.path.join(ROOT, "src/app.js"), os.path.join(OUT, "assets/app.js"))
+    shutil.copytree(os.path.join(ROOT, "src/fonts"), os.path.join(OUT, "assets/fonts"))
+    shutil.copytree(os.path.join(ROOT, "src/img"), os.path.join(OUT, "assets/img"), ignore=shutil.ignore_patterns("favicon.ico"))
+    shutil.copy(os.path.join(ROOT, "src/img/favicon.ico"), os.path.join(OUT, "favicon.ico"))
+    for f in os.listdir(os.path.join(ROOT, "src/icons")):
+        if f.endswith(".webp"): shutil.copy(os.path.join(ROOT, "src/icons", f), os.path.join(OUT, "assets/icons", f))
+    open(os.path.join(OUT, ".nojekyll"), "w").write("")
+    for L in LANGS:
+        home()
+        for d in DESTS: dest_page(d)
+        shabbat_page(); products_page(); how_page(); about_page(); join_page(); legal_pages()
+    not_found(); llms(); sitemap()
+    print("built %d pages" % len(PAGES))
+
+if __name__ == "__main__":
+    main()
