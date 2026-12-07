@@ -964,6 +964,7 @@ def main():
         shabbat_page(); blog_pages(); heritage_page(); info_page(); kashrut_page(); products_page(); how_page(); about_page(); join_page(); legal_pages()
     not_found(); llms(); llms_full(); sitemap()
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
+    open(os.path.join(OUT, "googlea182893e81681d32.html"), "w").write("google-site-verification: googlea182893e81681d32.html")
     print("built %d pages" % len(PAGES))
 
 if __name__ == "__main__":
