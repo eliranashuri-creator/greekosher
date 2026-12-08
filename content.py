@@ -12,7 +12,7 @@ HERITAGE = [
      "text": T("המוזיאון מספר את סיפורה של סלוניקי היהודית, שבמשך מאות שנים הייתה עיר עם רוב יהודי ונודעה כ\"ירושלים של הבלקן\", ועד חורבנה בשואה. יש בו מצבות מבית העלמין העתיק, אוסף על חיי הקהילה ותערוכה על הגירוש.",
             "The museum tells the story of Jewish Thessaloniki - for centuries a city with a Jewish majority, known as the \"Jerusalem of the Balkans\" - up to its destruction in the Holocaust, with tombstones from the old cemetery, community life collections and an exhibition on the deportations.",
             "Le musée raconte Thessalonique juive - longtemps une ville à majorité juive, surnommée la « Jérusalem des Balkans » - jusqu'à sa destruction pendant la Shoah : stèles de l'ancien cimetière, vie communautaire et exposition sur les déportations."),
-     "src": "https://www.gtp.gr/directory/jewishmuseumofthessaloniki"},
+     "src": "https://visit-centralmacedonia.gr/en/what-to-do/64/culture/872/jewish-museum-of-thessaloniki"},
     {"dest": "thessaloniki", "name": T("בית הכנסת מונסטיריוטס", "Monastiriotes Synagogue", "Synagogue Monastiriotes"),
      "addr": "Siggrou 35, Thessaloniki",
      "text": T("בית הכנסת היחיד בסלוניקי ששרד את מלחמת העולם השנייה, ועדיין פעיל.", "The only synagogue in Thessaloniki to survive the Second World War, and still active.", "La seule synagogue de Thessalonique à avoir survécu à la Seconde Guerre mondiale, toujours active."),
@@ -20,7 +20,7 @@ HERITAGE = [
     {"dest": "athens", "name": T("בית הכנסת בית שלום", "Beth Shalom Synagogue", "Synagogue Beth Shalom"),
      "addr": "Melidoni 5, Athens 105 53", "phone": "+30 210 325 2823",
      "text": T("בית הכנסת המרכזי של הקהילה היהודית באתונה, בשכונת טיסיו, כעשר דקות הליכה מפסירי. לביקור צריך להביא דרכון.", "The main synagogue of the Athens Jewish community, in Thissio, about ten minutes' walk from Psiri. Bring your passport to visit.", "La synagogue principale de la communauté juive d'Athènes, à Thissio, à une dizaine de minutes à pied de Psiri. Munissez-vous de votre passeport."),
-     "src": "https://jguideeurope.org/en/site/beth-shalom-synagogue-of-athens/"},
+     "src": "https://www.thisisathens.org/neighbourhoods/beth-salom-synagogue"},
     {"dest": "rhodes", "name": T("בית הכנסת קהל שלום ומוזיאון יהודי רודוס", "Kahal Shalom Synagogue and Jewish Museum of Rhodes", "Synagogue Kahal Shalom et Musée juif de Rhodes"),
      "addr": "Dossiadou & Simiou, Old Town, Rhodes 851 00", "phone": "+30 2241 022364",
      "hours": T("אפריל-אוקטובר: א-ו 10:00-15:00 · נובמבר-מרץ: ב-ו 10:00-15:00 · סגור בשבת ובחגים", "Apr-Oct: Sun-Fri 10:00-15:00 · Nov-Mar: Mon-Fri 10:00-15:00 · closed Shabbat and holidays", "Avr.-oct. : dim.-ven. 10h-15h · nov.-mars : lun.-ven. 10h-15h · fermé Chabbat et fêtes"),
@@ -34,7 +34,7 @@ HERITAGE = [
     {"dest": "corfu", "name": T("בית הכנסת סקולה גרקה בקורפו", "Scuola Greca Synagogue, Corfu", "Synagogue Scuola Greca, Corfou"),
      "addr": "Velissariou 24, Corfu 491 00",
      "text": T("בית הכנסת ששרד ברובע היהודי של העיר העתיקה, ומשמש עד היום את הקהילה הקטנה של קורפו.", "The surviving synagogue in the Old Town's Jewish quarter, still used by Corfu's small community.", "La synagogue subsistante du quartier juif de la vieille ville, toujours utilisée par la petite communauté de Corfou."),
-     "src": "https://jguideeurope.org/en/site/scuola-greca-synagogue-of-corfu/"},
+     "src": "https://en.kis.gr/index.php/koinotites/kerkyras/istoriko"},
 ]
 
 # ---------------------------------------------------------------- מידע למטייל

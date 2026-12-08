@@ -214,3 +214,22 @@ GREEK_NAMES = {
     "ליטוכורו": "Litochoro", "ורגינה": "Vergina", "לדאדיקה": "Ladadika", "מנדראקי": "Mandraki", "פריסה": "Perissa", "קמרי": "Kamari", "אנו מרה": "Ano Mera",
     "קריצה": "Kritsa", "איאליסוס": "Ialysos",
 }
+
+# צילומים ייחודיים לכתבות הבלוג (לא חוזרים על צילומי דפי היעדים)
+from urllib.parse import quote as _q
+def wmq(h, fn, alt, by, lic):
+    return wm(h + "/" + _q(fn.replace(" ", "_"), safe="_-.()"), alt, by, lic)
+BLOG_PHOTOS = {
+    "agora": wmq("0/0b", "Temple of Hephaestus from ancient agora Athens.jpg", T("מקדש הפייסטוס באגורה העתיקה של אתונה", "The Temple of Hephaestus in the Ancient Agora of Athens", "Le temple d'Héphaïstos dans l'Agora antique d'Athènes"), "Jebulon", "CC0"),
+    "koules": wmq("c/ca", "Venetian Fortress of Koules in Heraklion, Crete 003.jpg", T("מבצר קולס הוונציאני בנמל הרקליון, כרתים", "The Venetian Koules fortress at Heraklion harbour, Crete", "La forteresse vénitienne de Koules au port d'Héraklion, Crète"), "Moonik", "CC BY-SA 3.0"),
+    "paros": wmq("c/cc", "Paros Parikia 02.jpg", T("פריקיה, העיירה הראשית של האי פארוס", "Parikia, the main town of Paros", "Parikia, la ville principale de Paros"), "Olaf Tausch", "CC BY 3.0"),
+    "grandmaster": wmq("f/f6", "Palace of the Grand Master of the Knights of Rhodes, Greece.jpg", T("ארמון המאסטר הגדול בעיר העתיקה של רודוס", "The Palace of the Grand Master in Rhodes Old Town", "Le palais du Grand Maître dans la vieille ville de Rhodes"), "Julian Lupyan", "CC0"),
+    "kahal_int": wmq("2/2d", "Rosi, Kahal Shalom Synagogue, int. 01.JPG", T("פנים בית הכנסת קהל שלום ברודוס, עם התיבה ורצפת החלוקים", "Inside Kahal Shalom synagogue in Rhodes, with the bimah and pebble floor", "L'intérieur de la synagogue Kahal Shalom à Rhodes, avec la bimah et le sol de galets"), "sailko", "CC BY-SA 3.0"),
+    "anopoli": wmq("f/fe", "Thessaloniki - panoramio (4).jpg", T("מבט מהעיר העליונה של סלוניקי אל המפרץ", "View from Thessaloniki's upper town over the bay", "Vue de la ville haute de Thessalonique sur la baie"), "Mister No", "CC BY 3.0"),
+    "mykonos_port": wmq("a/a6", "Old Port of Mykonos 01.jpg", T("הנמל הישן של מיקונוס, שממנו יוצאות הסירות לדלוס", "The old port of Mykonos, where boats leave for Delos", "Le vieux port de Mykonos, d'où partent les bateaux pour Délos"), "Bernard Gagnon", "CC BY-SA 3.0"),
+    "akrotiri": wmq("0/06", "Archaeological site of Akrotiri - Santorini - July 12th 2012 - 43.jpg", T("האתר הארכאולוגי המקורה באקרוטירי, סנטוריני", "The covered archaeological site of Akrotiri, Santorini", "Le site archéologique couvert d'Akrotiri, Santorin"), "Norbert Nagel", "CC BY-SA 3.0"),
+    "rethymno": wmq("7/7a", "Kreta (GR), Rethymno, Fortezza -- 2023 -- 8238.jpg", T("מבצר הפורטצה מעל העיר העתיקה של רתימנו, כרתים", "The Fortezza above Rethymno old town, Crete", "La Fortezza au-dessus de la vieille ville de Réthymnon, Crète"), "Dietmar Rabich", "CC BY-SA 4.0"),
+    "knossos_fresco": wmq("d/dd", "Knossos North entrance bull fresco.jpg", T("ציור השור בכניסה הצפונית של ארמון קנוסוס, כרתים", "The bull fresco at the north entrance of the Knossos palace, Crete", "La fresque du taureau à l'entrée nord du palais de Cnossos, Crète"), "Jebulon", "CC0"),
+    "etz_hayyim": wmq("7/7c", "Etz-Hayyim-Synagoge Chania.jpg", T("בית הכנסת עץ חיים ברובע היהודי של חאניה, כרתים", "Etz Hayyim synagogue in the Jewish quarter of Chania, Crete", "La synagogue Etz Hayyim dans le quartier juif de La Canée, Crète"), "Ahanta", "CC BY 3.0"),
+    "delphi": wmq("b/b6", "Tholos of Delphi 02.jpg", T("הטולוס במקדש אתנה פרונאיה בדלפי", "The Tholos at the sanctuary of Athena Pronaia, Delphi", "La Tholos du sanctuaire d'Athéna Pronaia à Delphes"), "Bernard Gagnon", "CC BY-SA 4.0"),
+}

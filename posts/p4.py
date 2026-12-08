@@ -47,7 +47,7 @@ POST = {
              "L'ancien cimetière juif, où des centaines de milliers de personnes auraient été inhumées au fil des siècles, s'étendait sur l'actuel campus de l'université Aristote. Un mémorial y a été érigé. Des stèles pillées servirent à la construction dans toute la ville, et on en voit encore à certains endroits.")),
   ("book", [(T('סיורי מורשת יהודית בסלוניקי', 'Jewish heritage tours in Thessaloniki', 'Visites du patrimoine juif à Thessalonique'), 'klook', 'Thessaloniki Jewish')]),
   ("h2", T("סלוניקי של היום", "Thessaloniki today", "Thessalonique aujourd'hui")),
-  ("photo", ("thessaloniki", 0)),
+  ("photo", "anopoli"),
   ("p", T("סלוניקי היא עיר של סטודנטים, בתי קפה וטיילת ארוכה לאורך המפרץ. אחרי יום המורשת כדאי להקדיש יום לעיר עצמה:",
              "Thessaloniki is a city of students, cafés and a long waterfront along the bay. After the heritage day, give a day to the city itself:",
              "Thessalonique est une ville d'étudiants, de cafés et d'un long front de mer. Après la journée patrimoine, consacrez une journée à la ville elle-même :")),
