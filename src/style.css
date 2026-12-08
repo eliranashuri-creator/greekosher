@@ -182,7 +182,7 @@ h1 span{display:block;color:var(--sea)}
 .act{display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:var(--pebble);background:var(--foam);font-size:14px;font-weight:500}
 .act:hover{background:var(--foam-2)}
 .act.wa{background:#dcf3e3;color:#145c34}
-.place .src{font-size:13px;color:var(--ink-2);margin-top:10px}
+.place .src{font-size:13px;color:var(--ink-2);margin-top:6px}.place .basis{font-size:13px;color:var(--ink-2);margin-top:10px}.hotel .acts{margin:8px 0 0}
 .place .src a{text-decoration:underline;text-underline-offset:3px}
 .todo{padding-inline-start:20px;margin:0}
 .todo li{margin-bottom:6px}

@@ -39,7 +39,7 @@ CATS = {
 CAT_ICON = {"chabad": "chabad", "food": "o-restaurant", "shop": "o-market", "hotel": "kosher-hotel"}
 
 STATUS = {
-    "ok": T("מאומת", "Verified", "Vérifié"),
+    "ok": T("מקור רשמי", "Official source", "Source officielle"),
     "warn": T("עונתי", "Seasonal", "Saisonnier"),
     "chk": T("לאימות", "To verify", "À vérifier"),
 }
@@ -53,9 +53,9 @@ DESTS = [
         "card": T("פסירי, מונסטירקי והאקרופוליס", "Psiri, Monastiraki and the Acropolis", "Psiri, Monastiraki et l'Acropole"),
         "tagline": T("הבסיס הכשר הגדול ביוון", "The biggest kosher base in Greece", "La plus grande base casher de Grèce"),
         "intro": T(
-            "אתונה היא המקום הנוח ביותר ביוון למי ששומר כשרות. בית חב״ד יושב בשכונת פסירי, כמה דקות הליכה מכיכר מונסטירקי, ובאותו בניין יש מסעדה בשרית ומכולת כשרה. ממש מעבר לפינה יש בית קפה חלבי, וממנה יוצאים משלוחים כשרים לכל יוון והאיים. רוב מי שממשיך לאיים עובר כאן קודם.",
-            "Athens is the easiest place in Greece to keep kosher. The Chabad House is in the Psiri neighbourhood, a few minutes' walk from Monastiraki Square, with a meat restaurant and a kosher grocery in the same building. A dairy café is just around the corner, and kosher deliveries leave from here to the rest of Greece and the islands. Most travellers heading to the islands pass through here first.",
-            "Athènes est l'endroit le plus simple de Grèce pour manger casher. Le Beth Habad se trouve dans le quartier de Psiri, à quelques minutes à pied de la place Monastiraki, avec un restaurant viande et une épicerie casher dans le même immeuble. Un café lacté est juste à côté, et des livraisons casher partent d'ici vers toute la Grèce et les îles. La plupart des voyageurs qui partent vers les îles passent d'abord par ici."),
+            "אתונה היא המקום הנוח ביותר ביוון למי ששומר כשרות. בית חב״ד יושב בשכונת פסירי, כמה דקות הליכה מכיכר מונסטירקי, ובאותו בניין יש מסעדה בשרית ומכולת כשרה. ממש מעבר לפינה יש בית קפה חלבי, וממנה יוצאים משלוחים כשרים לרוב היעדים והאיים ביוון. רוב מי שממשיך לאיים עובר כאן קודם.",
+            "Athens is the easiest place in Greece to keep kosher. The Chabad House is in the Psiri neighbourhood, a few minutes' walk from Monastiraki Square, with a meat restaurant and a kosher grocery in the same building. A dairy café is just around the corner, and kosher deliveries leave from here to most destinations and islands in Greece. Most travellers heading to the islands pass through here first.",
+            "Athènes est l'endroit le plus simple de Grèce pour manger casher. Le Beth Habad se trouve dans le quartier de Psiri, à quelques minutes à pied de la place Monastiraki, avec un restaurant viande et une épicerie casher dans le même immeuble. Un café lacté est juste à côté, et des livraisons casher partent d'ici vers la plupart des destinations et des îles grecques. La plupart des voyageurs qui partent vers les îles passent d'abord par ici."),
         "todo": [
             T("האקרופוליס והפרתנון - כדאי להגיע מוקדם בבוקר, לפני החום וההמונים", "The Acropolis and the Parthenon - go early, before the heat and the crowds", "L'Acropole et le Parthénon - venez tôt, avant la chaleur et la foule"),
             T("פלאקה ומונסטירקי - סמטאות, שוק פשפשים ותצפיות", "Plaka and Monastiraki - lanes, flea market and views", "Plaka et Monastiraki - ruelles, marché aux puces et points de vue"),
@@ -345,9 +345,10 @@ place(id="ekosher", dest="athens", cat="shop", status="ok",
       name=T("E-Kosher - מכולת ומשלוחים", "E-Kosher grocery & delivery", "E-Kosher - épicerie et livraison"),
       kind=T("מכולת כשרה", "Kosher grocery", "Épicerie casher"),
       hours=T("א-ה 10:00-21:00 · ו 10:00-15:00", "Sun-Thu 10:00-21:00 · Fri 10:00-15:00", "Dim-jeu 10h-21h · ven 10h-15h"),
-      info=T("חלב, בשר ועוף, מאפים, יין, ארוחות שבת וקייטרינג. משלוחים לכל יוון, כולל האיים. ההכשר נבדק לפי כל מוצר.", "Dairy, meat and poultry, bakery, wine, Shabbat meals and catering. Delivers across Greece, including the islands. Check the hechsher on each product.", "Produits laitiers, viande et volaille, boulangerie, vin, repas de Chabbat et traiteur. Livraison dans toute la Grèce, îles comprises. Vérifiez le hechsher de chaque produit."),
+      info=T("חלב, בשר ועוף, מאפים, יין, ארוחות שבת וקייטרינג. משלוחים לרוב היעדים והאיים ביוון, עד 3 ימי עבודה לפי הספק, בלי משלוחים בשבת, בראשון ובחגים. ההכשר נבדק לפי כל מוצר.", "Dairy, meat and poultry, bakery, wine, Shabbat meals and catering. Delivers to most destinations and islands in Greece, within up to 3 working days per the supplier; no deliveries on Saturday, Sunday or Jewish holidays. Check the hechsher on each product.", "Produits laitiers, viande et volaille, boulangerie, vin, repas de Chabbat et traiteur. Livraison vers la plupart des destinations et des îles grecques, en 3 jours ouvrés maximum selon le fournisseur ; pas de livraison le samedi, le dimanche ni les fêtes juives. Vérifiez le hechsher de chaque produit."),
       addr="Aisopou 10, Psiri, Athens 105 54", phone="+30 210 323 3825", web="https://e-kosher.gr/",
-      lat=37.97791, lon=23.72397, src="https://e-kosher.gr/en/contact-me")
+      lat=37.97791, lon=23.72397, src="https://e-kosher.gr/en/contact-me",
+      src2=(T("מדיניות משלוחים", "Delivery policy", "Politique de livraison"), "https://e-kosher.gr/en/content/1-delivery"))
 place(id="aspengr-hotel", dest="athens", cat="hotel", status="ok",
       name=T("Monastiraki Hotel & Apartments", "Monastiraki Hotel & Apartments", "Monastiraki Hotel & Apartments"),
       kind=T("מלון עם ביסטרו כשר", "Hotel with a kosher bistro", "Hôtel avec bistrot casher"),
@@ -474,6 +475,27 @@ place(id="koshermykonos-santorini", dest="santorini", cat="food", status="chk",
       info=T("ארוחות במשלוח או באיסוף בתיאום מראש.", "Meals by delivery or pickup, arranged in advance.", "Repas livrés ou à retirer, sur commande."),
       wa="+30 690 930 9531", email="hello@koshermykonos.com", web="https://koshermykonos.com/pages/santorini-kosher",
       src="https://koshermykonos.com/pages/santorini-kosher")
+
+# ---------------------------------------------------------------- על מה הרשומה נשענת
+# own = האתר של בית חב״ד עצמו (על המקום שלו) | sup = פרסום של הגוף המשגיח
+# chabad = רשימה של בית חב״ד המקומי, שאינו הגוף המשגיח | self = פרסום של העסק עצמו
+BASIS = {
+    "own": T("האתר הרשמי של בית חב״ד", "The Chabad House's own website", "Site officiel du Beth Habad"),
+    "sup": T("פרסום של הגוף המשגיח", "Published by the supervising body", "Publié par l'organisme de surveillance"),
+    "chabad": T("רשימה של בית חב״ד המקומי (לא הגוף המשגיח)", "Listed by the local Chabad House (not the supervisor)", "Liste du Beth Habad local (pas l'organisme de surveillance)"),
+    "self": T("פרסום של העסק עצמו", "Published by the business itself", "Publié par l'établissement lui-même"),
+}
+_B = {"chabad-athens": "own", "chabad-marousi": "own", "gostijo": "sup", "parakalo": "sup", "aspengr": "chabad", "ekosher": "self",
+      "aspengr-hotel": "chabad", "chabad-thessaloniki": "own", "syn-yad-lezikaron": "own", "syn-monastiriotes": "own", "hashalom": "sup",
+      "thess-pizza": "chabad", "ladino": "chabad", "thess-grocery": "own", "astoria": "chabad", "chabad-rhodes": "own", "jerusalem-rhodes": "sup",
+      "chabad-crete": "own", "crete-taverna": "own", "lechaim": "self", "yamanis": "self", "crete-grocery": "own",
+      "chabad-mykonos": "own", "mykonos-food": "own", "koshermykonos": "self", "koshermykonos-santorini": "self"}
+_BN = {"lechaim": T("באתר מוצגת תמונת תעודה בלי תאריך תוקף. ההשגחה מיוחסת לרב שניאור טורנהיים מחב״ד כרתים.", "The site shows a certificate image with no expiry date. Supervision is attributed to Rabbi Shneor Turnheim of Chabad of Crete.", "Le site montre une image de certificat sans date d'expiration. La supervision est attribuée au Rav Chnéour Turnheim du Beth Habad de Crète."),
+       "koshermykonos": T("התעודה שנמצאה באתר העסק היא מ-2025.", "The certificate found on the business's site dates from 2025.", "Le certificat trouvé sur le site de l'établissement date de 2025."),
+       "koshermykonos-santorini": T("התעודה שנמצאה באתר העסק היא מ-2025.", "The certificate found on the business's site dates from 2025.", "Le certificat trouvé sur le site de l'établissement date de 2025.")}
+for _p in P:
+    _p["basis"] = _B[_p["id"]]
+    if _p["id"] in _BN: _p["bnote"] = _BN[_p["id"]]
 
 # ---------------------------------------------------------------- פסח 2027
 PESACH = [
