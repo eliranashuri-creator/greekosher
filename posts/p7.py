@@ -29,7 +29,7 @@ POST = {
     [T("4", "4", "4"), T("רתימנו וחאניה", "Rethymno and Chania", "Réthymnon et La Canée"), T("כארבע שעות", "About four hours", "Environ 4h"), T("Le Chaim או הטברנה", "Le Chaim or the taverna", "Le Chaim ou la taverne")],
     [T("5", "5", "5"), T("חוף ומנוחה, או מטאלה", "Beach and rest, or Matala", "Plage et repos, ou Matala"), T("0-שלוש שעות", "0-3 hours", "0-3h"), T("הטברנה של בית חב״ד", "Chabad taverna", "Taverne du Beth Habad")],
   ])),
-  ("book", [(T("השכרת רכב בכרתים", "Car rental in Crete", "Location de voiture en Crète"), "car", None), (T("טיסות להרקליון", "Flights to Heraklion", "Vols pour Héraklion"), "flights", "HER")]),
+  ("book", [(T("השכרת רכב בכרתים", "Car rental in Crete", "Location de voiture en Crète"), "car", "crete"), (T("טיסות להרקליון", "Flights to Heraklion", "Vols pour Héraklion"), "flights", "HER")]),
   ("h2", T("יום 1: קנוסוס והרקליון", "Day 1: Knossos and Heraklion", "Jour 1 : Cnossos et Héraklion")),
   ("photo", "knossos_fresco"),
   ("p", T("הארמון המינואי בקנוסוס היה מרכזה של ציוויליזציה שפרחה כאן לפני כ-3,500 שנה. בתחילת המאה העשרים חפר אותו הארכאולוג הבריטי ארתור אוונס, ואף שחזר חלקים ממנו בבטון, וזה מה שגורם לו להיראות שונה מאתרים עתיקים אחרים. מגיעים בפתיחה, לפני האוטובוסים, ומקדישים שעה וחצי עד שעתיים. משם נוסעים כעשר דקות למוזיאון הארכאולוגי של הרקליון. כאן נמצאים הציורים המקוריים מהארמון, דיסקוס פייסטוס וכלי הזהב. בלי המוזיאון, קנוסוס היא בעיקר אבנים.",

@@ -25,6 +25,7 @@ CONFIG = {
         "yesim": {"campaign_id": 224, "p": 5998},
         "klook": {"campaign_id": 137, "p": 4110},
         "kiwitaxi": {"campaign_id": 1, "p": 647},
+        "localrent": {"campaign_id": 87, "p": 2043},
     },
     "booking_aid": "",
 }

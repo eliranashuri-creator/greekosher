@@ -96,7 +96,11 @@ def booking_near(lat, lon, meters=1500):
     lang = {"he": "he", "en": "en-gb", "fr": "fr"}[L]
     u = ("https://www.booking.com/searchresults.%s.html?dest_type=latlong&latitude=%.5f&longitude=%.5f&order=distance_from_search&nflt=distance%%3D%d" % (lang, lat, lon, meters))
     return u + ("&aid=" + CFG["booking_aid"] if CFG["booking_aid"] else "")
-CAR_RENTAL = "https://localrent.tpx.lt/iXt5no8V"  # Travelpayouts, פרויקט Greekosher
+LR_CITY = {"athens": "athens", "thessaloniki": "salonica", "rhodes": "rhodes", "crete": "crete", "mykonos": "mykonos", "santorini": "santorini", "corfu": "corfu"}
+def car_rental(slug=None):
+    """Localrent דרך Travelpayouts, ישר לעמוד היעד."""
+    c = LR_CITY.get(slug or "")
+    return tp("localrent", "https://localrent.com/en/greece/%s" % (c + "/" if c else ""))
 BK_AFF = bool(CFG.get("booking_aid"))
 def aff_btn(u, label, af=True):
     return '<a class="act affb" href="%s" %s>%s%s</a>' % (e(u), SP if af else EXT, te(label), (' <span class="aff">%s</span>' % te(T("שותפים", "affiliate", "affilié"))) if af else "")
@@ -107,7 +111,7 @@ def book_url(kind, arg=None):
     if kind == "flights": return flights(arg), True
     if kind == "yesim": return yesim(), True
     if kind == "taxi": return kiwitaxi(), True
-    if kind == "car": return CAR_RENTAL, True
+    if kind == "car": return car_rental(arg), True
     if kind == "near":
         c = chabad_of(arg); return booking_near(c["lat"], c["lon"]), BK_AFF
     raise ValueError(kind)
@@ -382,9 +386,14 @@ def kit(d):
         items.append(("o-hotel", T("לינה ליד בית חב״ד", "Stay near the Chabad House", "Dormir près du Beth Habad"),
                       T("מלונות ברדיוס של כקילומטר וחצי, מהקרוב לרחוק. בודקים מסלול הליכה לפני שמזמינים.", "Hotels within about 1.5 km, nearest first. Check the walking route before you book.", "Hôtels dans un rayon d'environ 1,5 km, du plus proche au plus loin. Vérifiez le trajet à pied avant de réserver."),
                       booking_near(chabad["lat"], chabad["lon"]), "Booking.com", BK_AFF))
-    if d["slug"] in ("crete", "rhodes", "corfu", "islands"):
-        items.append(("o-distance", T("השכרת רכב", "Car rental", "Location de voiture"),
-                      T("באי הזה רכב חוסך המון זמן. משווים חברות מקומיות.", "On this island a car saves a lot of time. Compare local companies.", "Sur cette île, une voiture fait gagner beaucoup de temps. Comparez les loueurs locaux."), CAR_RENTAL, "Localrent", True))
+    CAR_TXT = {
+        "athens": T("לטיולי יום לסוניון, לדלפי ולפלופונס. בתוך העיר עדיף מטרו.", "For day trips to Sounion, Delphi and the Peloponnese. In the city itself, the metro is easier.", "Pour les excursions au cap Sounion, à Delphes et dans le Péloponnèse. En ville, le métro est plus simple."),
+        "thessaloniki": T("לחופי חלקידיקי ולמטאורה. בתוך העיר אין צורך ברכב.", "For the Halkidiki beaches and Meteora. You won't need a car in the city.", "Pour les plages de Chalcidique et les Météores. En ville, inutile d'avoir une voiture."),
+        "mykonos": T("האי קטן, אבל רכב קטן חוסך מוניות יקרות ומגיע לחופים הרחוקים.", "The island is small, but a small car saves pricey taxis and reaches the far beaches.", "L'île est petite, mais une petite voiture évite des taxis chers et mène aux plages éloignées."),
+        "santorini": T("רכב קטן מגיע לאיה, לחופים ולכפרים בלי לחכות לאוטובוס.", "A small car reaches Oia, the beaches and the villages without waiting for the bus.", "Une petite voiture rejoint Oia, les plages et les villages sans attendre le bus."),
+    }
+    items.append(("o-distance", T("השכרת רכב", "Car rental", "Location de voiture"),
+                  CAR_TXT.get(d["slug"]) or T("באי הזה רכב חוסך המון זמן. משווים חברות מקומיות.", "On this island a car saves a lot of time. Compare local companies.", "Sur cette île, une voiture fait gagner beaucoup de temps. Comparez les loueurs locaux."), car_rental(d["slug"]), "Localrent", True))
     items += [
         ("o-sim", T("eSIM ליוון", "eSIM for Greece", "eSIM pour la Grèce"),
          T("גלישה מהרגע שנוחתים, בלי להחליף כרטיס.", "Data from the moment you land, no SIM swap.", "Internet dès l'atterrissage, sans changer de carte."), yesim(), "Yesim", True),
