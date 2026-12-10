@@ -208,7 +208,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a><a href="{href('kashrut/')}">{te(T('מונחי כשרות', 'Kashrut terms', 'Termes de cacherout'))}</a><a href="{href('info/')}">{te(T('מידע למטייל', 'Travel info', 'Infos pratiques'))}</a><a href="{href('heritage/')}">{te(T('מורשת יהודית', 'Jewish heritage', 'Patrimoine juif'))}</a><a href="{href('blog/')}">{te(T('בלוג', 'Blog', 'Blog'))}</a></div>
 <div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a></div>
 <div><h2>{te(T('אתרים נוספים שלנו', 'More of our sites', 'Nos autres sites'))}</h2><a href="https://kohsher.com/{'' if L == 'he' else L + '/'}">{te(T('KohSher - כשר בתאילנד', 'KohSher - kosher in Thailand', 'KohSher - casher en Thaïlande'))}</a><a href="https://linotrip.com/" hreflang="he">{te(T('LinoTrip - מתכנן טיול לווייטנאם', 'LinoTrip - Vietnam trip planner (Hebrew)', 'LinoTrip - voyage au Vietnam (en hébreu)'))}</a></div>
-</div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><span>© 2026 GreeKosher</span></nav></div></footer>
+</div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><a href="{href('site-info/')}" rel="nofollow">{te(T('פרטי מפעיל', 'Legal notice', 'Mentions légales'))}</a><span>© 2026 GreeKosher</span></nav></div></footer>
 <nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
 
 <script src="{BASE}/assets/app.js?v={AV}" defer></script>
@@ -875,12 +875,25 @@ def legal_pages():
     article("disclosure/", t(T("גילוי נאות - קישורי שותפים", "Affiliate disclosure", "Transparence - liens affiliés")), t(T("איך GreeKosher מתממן ומה קישורי השותפים לא משפיעים עליו.", "How GreeKosher is funded and what affiliate links do not affect.", "Comment GreeKosher est financé et ce que les liens affiliés n'influencent pas.")), legal_doc(legal.DISCLOSURE))
     article("accessibility/", t(T("הצהרת נגישות", "Accessibility statement", "Déclaration d'accessibilité")), t(T("הצהרת הנגישות של GreeKosher לפי תקן ישראלי 5568 (WCAG 2.0 AA).", "GreeKosher accessibility statement - Israeli Standard 5568 (WCAG 2.0 AA).", "Déclaration d'accessibilité de GreeKosher - norme israélienne 5568 (WCAG 2.0 AA).")), legal_doc(legal.ACCESS))
     credits_page()
-    op = T("פרטי מפעיל האתר", "Site operator", "Éditeur du site")
-    inner = "<p>%s</p><p>%s <a href=\"mailto:%s\">%s</a> · %s <a href=\"tel:+972546566591\"><bdi dir=\"ltr\">054-6566591</bdi></a></p>" % (te(T(
-        "GreeKosher הוא פרויקט פרטי שמופעל בישראל על ידי אלירן אשורי, שהוא גם האחראי על המידע באתר, על הטיפול בפרטיות ועל הנגישות.",
-        "GreeKosher is a private project operated in Israel by Eliran Ashuri, who is also responsible for the site's content, privacy and accessibility.",
-        "GreeKosher est un projet privé exploité en Israël par Eliran Ashuri, également responsable du contenu, de la confidentialité et de l'accessibilité.")),
-        te(T("לכל פנייה:", "For any enquiry:", "Pour toute demande :")), CFG["contact_email"], CFG["contact_email"], te(T("טלפון:", "Phone:", "Téléphone :")))
+    op = T("פרטי מפעיל האתר", "Legal notice", "Mentions légales")
+    import base64 as _b
+    enc = lambda x: _b.b64encode(x.encode("utf-8")).decode()
+    obf = lambda x, extra="": '<span class="obf"%s data-v="%s">…</span>' % (extra, enc(t(x)))
+    addr = obf(T("ת.ד. 2356, רמת ישי 3009500, ישראל", "PO Box 2356, Ramat Yishai 3009500, Israel", "BP 2356, 3009500 Ramat Yishai, Israël"))
+    phone = obf(T("054-6566591", "+972 54-656-6591", "+972 54 656 65 91"), ' data-tel="%s"' % "+972546566591"[::-1])
+    js = "<script>document.querySelectorAll('.obf').forEach(function(s){var v;try{v=decodeURIComponent(escape(atob(s.dataset.v)))}catch(x){return}if(s.dataset.tel){var a=document.createElement('a');a.href='tel:'+s.dataset.tel.split('').reverse().join('');a.dir='ltr';a.textContent=v;s.textContent='';s.appendChild(a)}else s.textContent=v})</script>"
+    M = CFG["contact_email"]
+    inner = "<h2>%s</h2><p>%s</p><ul><li>%s %s</li><li>%s %s</li><li>%s <a href=\"mailto:%s\">%s</a></li><li>%s</li></ul><h2>%s</h2><p dir=\"ltr\">GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA · +1 877 448 4820 · github.com</p><p dir=\"ltr\">Cloudflare, Inc. (CDN), 101 Townsend Street, San Francisco, CA 94107, USA · +1 650 319 8930 · cloudflare.com</p><p>%s <a href=\"%s\">%s</a> · <a href=\"%s\">%s</a></p>%s" % (
+        te(T("מפעיל האתר ועורך התוכן", "Publisher", "Éditeur du site")),
+        te(T("GreeKosher (greekosher.com) הוא פרויקט פרטי שמופעל בישראל על ידי אלירן אשורי. אלירן הוא גם האחראי על התוכן (עורך האתר), על הגנת הפרטיות (בעל השליטה במאגר) ועל הנגישות.",
+             "GreeKosher (greekosher.com) is a private project operated in Israel by Eliran Ashuri. Eliran is also the director of publication, the data controller and the accessibility contact.",
+             "GreeKosher (greekosher.com) est un projet privé exploité en Israël par Eliran Ashuri. Eliran Ashuri est également directeur de la publication, responsable du traitement des données et référent accessibilité.")),
+        te(T("כתובת למכתבים:", "Postal address:", "Adresse postale :")), addr,
+        te(T("טלפון:", "Phone:", "Téléphone :")), phone,
+        te(T("דוא״ל:", "Email:", "E-mail :")), M, M,
+        te(T("אחראי על התוכן: אלירן אשורי", "Director of publication: Eliran Ashuri", "Directeur de la publication : Eliran Ashuri")),
+        te(T("אחסון", "Hosting", "Hébergement")),
+        te(T("ראו גם:", "See also:", "Voir aussi :")), href("privacy/"), te(T("מדיניות פרטיות", "Privacy policy", "Politique de confidentialité")), href("disclosure/"), te(T("גילוי נאות", "Affiliate disclosure", "Transparence - liens affiliés")), js)
     body = f'<article class="wrap prose"><h1>{te(op)}</h1>{inner}</article>'
     html_ = page("site-info/", t(op), t(op), body).replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">', '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="googlebot" content="noindex,nofollow"><meta name="bingbot" content="noindex,nofollow">')
     write("site-info/", html_)

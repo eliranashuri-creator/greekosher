@@ -2,13 +2,16 @@
 """עמודים משפטיים. כל סעיף: (כותרת, [פסקאות]) ב-T()."""
 from data import T
 
-UPDATED = "2026-12-07"
+UPDATED = "2026-12-10"
 
 PRIVACY = [
-    (T("מי אנחנו", "Who we are", "Qui sommes-nous"),
-     [T("GreeKosher (greekosher.com) הוא מדריך מידע למטיילים ששומרים כשרות ביוון. האחראי על המידע באתר ועל מדיניות זו: {op}. ליצירת קשר: {mail}.",
-        "GreeKosher (greekosher.com) is an information guide for kosher-keeping travellers in Greece. The party responsible for the site and this policy is {op}. Contact: {mail}.",
-        "GreeKosher (greekosher.com) est un guide d'information pour les voyageurs qui mangent casher en Grèce. Le responsable du site et de cette politique : {op}. Contact : {mail}.")]),
+    (T("מי אחראי על המידע", "Who is responsible", "Responsable du traitement"),
+     [T("GreeKosher (greekosher.com) הוא מדריך מידע למטיילים ששומרים כשרות ביוון. בעל השליטה במידע (האחראי על העיבוד) הוא {op}, שפועל מישראל. ליצירת קשר: {mail}.",
+        "GreeKosher (greekosher.com) is an information guide for kosher-keeping travellers in Greece. The data controller is {op}, based in Israel. Contact: {mail}.",
+        "GreeKosher (greekosher.com) est un guide d'information pour les voyageurs qui mangent casher en Grèce. Le responsable du traitement est {op}, établi en Israël. Contact : {mail}."),
+      T("ישראל מוכרת על ידי האיחוד האירופי כמדינה שמגינה על מידע אישי ברמה מספקת, ולכן המידע של מבקרים מאירופה מוגן גם כשהוא מטופל כאן.",
+        "Israel is recognised by the European Union as providing an adequate level of data protection, so data of visitors from Europe stays protected when handled here.",
+        "Israël est reconnu par l'Union européenne comme offrant un niveau de protection adéquat des données, vos données restent donc protégées lorsqu'elles y sont traitées.")]),
     (T("איזה מידע נאסף", "What information is collected", "Quelles données sont collectées"),
      [T("האתר לא מבקש מכם להירשם, לא מפעיל טפסים ולא אוסף שמות, טלפונים או כתובות מייל. אין באתר כלי אנליטיקה, פיקסלים של רשתות חברתיות או עוגיות פרסום.",
         "The site does not ask you to register, has no forms, and does not collect names, phone numbers or email addresses. There are no analytics tools, social media pixels or advertising cookies.",
@@ -18,11 +21,17 @@ PRIVACY = [
         "Comme pour tout site, les serveurs qui délivrent les pages enregistrent des données techniques de base (adresse IP, navigateur, heure de visite) pour la sécurité et le fonctionnement. Cet enregistrement est effectué par les hébergeurs, pas par nous."),
       T("אם תכתבו לנו במייל, נשתמש בפרטים רק כדי לענות לכם ולבדוק את המידע ששלחתם, ולא נעביר אותם לאף אחד.",
         "If you email us, we use your details only to reply and check the information you sent, and we do not pass them on.",
-        "Si vous nous écrivez, vos coordonnées servent uniquement à vous répondre et à vérifier l'information envoyée ; elles ne sont transmises à personne.")]),
+        "Si vous nous écrivez, vos coordonnées servent uniquement à vous répondre et à vérifier l'information envoyée ; elles ne sont transmises à personne."),
+      T("הבסיס החוקי: לרישום הטכני - אינטרס לגיטימי באבטחת האתר. לפנייה במייל - ההסכמה שלכם והאינטרס שלנו לענות לכם. מסירת פרטים אינה חובה חוקית. התכתבות נשמרת עד שנה מסיום הטיפול ואז נמחקת.",
+        "Legal basis: for technical logs, legitimate interest in securing the site (GDPR art. 6(1)(f)); for emails, your consent and our legitimate interest in replying (art. 6(1)(a) and (f)). Providing details is not a legal obligation. Correspondence is kept for up to one year after we finish handling it and then deleted.",
+        "Bases légales : pour les journaux techniques, l'intérêt légitime à sécuriser le site (RGPD art. 6.1.f) ; pour les e-mails, votre consentement et notre intérêt légitime à vous répondre (art. 6.1.a et f). La communication de vos données n'est pas obligatoire. Les échanges sont conservés un an au plus après le traitement de la demande, puis supprimés.")]),
     (T("ספקים חיצוניים", "Third-party providers", "Prestataires tiers"),
      [T("האתר מתארח ב-GitHub Pages (של GitHub ומיקרוסופט), ושמות הדומיין מנוהלים ב-Cloudflare. חלק מהתמונות נטענות ישירות מוויקימדיה קומונס, ולכן הדפדפן שלכם פונה גם לשרתים של קרן ויקימדיה. לכל אחד מהספקים מדיניות פרטיות משלו.",
         "The site is hosted on GitHub Pages (GitHub/Microsoft) and its domain is managed by Cloudflare. Some photos load directly from Wikimedia Commons, so your browser also contacts Wikimedia Foundation servers. Each provider has its own privacy policy.",
         "Le site est hébergé sur GitHub Pages (GitHub/Microsoft) et son domaine est géré par Cloudflare. Certaines photos sont chargées directement depuis Wikimedia Commons : votre navigateur contacte donc aussi les serveurs de la Wikimedia Foundation. Chaque prestataire a sa propre politique de confidentialité."),
+      T("GitHub ו-Cloudflare הן חברות אמריקאיות שמצטרפות למסגרת EU-US Data Privacy Framework, שמאפשרת העברת מידע מאירופה לארה״ב באופן חוקי. אנחנו לא מוכרים ולא מעבירים מידע לאף אחד אחר.",
+        "GitHub and Cloudflare are US companies certified under the EU-US Data Privacy Framework, which allows lawful transfers of data from Europe to the US. We do not sell or hand data to anyone else.",
+        "GitHub et Cloudflare sont des sociétés américaines certifiées au titre du EU-US Data Privacy Framework, qui encadre légalement les transferts de données vers les États-Unis. Nous ne vendons ni ne cédons aucune donnée à quiconque."),
       T("כשאתם לוחצים על קישור לאתר חיצוני, כמו Booking, Aviasales, Yesim, Klook, Kiwitaxi או Localrent, או דרך רשת השותפים Travelpayouts, אתם עוברים לאתר שלהם, והם עשויים להשתמש בעוגיות כדי לזהות שהגעתם מאיתנו. המידע הזה כפוף למדיניות הפרטיות שלהם.",
         "When you click a link to an outside site such as Booking, Aviasales, Yesim, Klook, Kiwitaxi or Localrent, or through the Travelpayouts affiliate network, you move to their site, and they may use cookies to recognise that you came from us. That data is governed by their privacy policies.",
         "Lorsque vous cliquez sur un lien externe (Booking, Aviasales, Yesim, Klook, Kiwitaxi, Localrent…), y compris via le réseau d'affiliation Travelpayouts,, vous passez sur leur site, qui peut utiliser des cookies pour savoir que vous venez de chez nous. Ces données relèvent de leur politique de confidentialité.")]),
@@ -31,9 +40,9 @@ PRIVACY = [
         "The site itself sets no cookies and stores nothing in your browser, so no cookie banner is required.",
         "Le site lui-même ne dépose aucun cookie et ne stocke rien dans votre navigateur ; aucun bandeau cookies n'est donc requis.")]),
     (T("הזכויות שלכם", "Your rights", "Vos droits"),
-     [T("לפי חוק הגנת הפרטיות ולפי תקנות הגנת המידע של האיחוד האירופי (GDPR), אתם רשאים לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו. מכיוון שהאתר לא אוסף מידע אישי, בדרך כלל אין מידע כזה. אם כתבתם לנו, אפשר לבקש שנמחק את ההתכתבות. אפשר גם להגיש תלונה לרשות להגנת הפרטיות או לרשות הפיקוח במדינה שלכם.",
-        "Under Israeli privacy law and the EU General Data Protection Regulation (GDPR), you may ask to access, correct or delete information held about you. Since the site collects no personal data, there usually is none. If you wrote to us, you can ask us to delete the correspondence. You may also complain to the Israeli Privacy Protection Authority or your national supervisory authority.",
-        "Conformément à la loi israélienne sur la vie privée et au RGPD, vous pouvez demander l'accès, la rectification ou l'effacement de vos données. Le site ne collectant pas de données personnelles, il n'y en a généralement aucune. Si vous nous avez écrit, vous pouvez demander la suppression de nos échanges. Vous pouvez aussi saisir l'autorité de protection des données de votre pays (en France, la CNIL).")]),
+     [T("לפי חוק הגנת הפרטיות ולפי תקנות הגנת המידע של האיחוד האירופי (GDPR), אתם רשאים לבקש לעיין במידע שנשמר עליכם, לתקן אותו, למחוק אותו, לקבל עותק שלו, להגביל את השימוש בו, להתנגד לשימוש שמבוסס על אינטרס לגיטימי ולחזור בכם מהסכמה. נענה תוך 30 יום. מכיוון שהאתר לא אוסף מידע אישי, בדרך כלל אין מידע כזה. אם כתבתם לנו, אפשר לבקש שנמחק את ההתכתבות. אפשר גם להגיש תלונה לרשות להגנת הפרטיות או לרשות הפיקוח במדינה שלכם.",
+        "Under Israeli privacy law and the EU General Data Protection Regulation (GDPR), you may ask to access, correct or delete information held about you, receive a copy of it, restrict its use, object to processing based on legitimate interest, and withdraw consent at any time. We reply within 30 days. Since the site collects no personal data, there usually is none. If you wrote to us, you can ask us to delete the correspondence. You may also complain to the Israeli Privacy Protection Authority or your national supervisory authority.",
+        "Conformément à la loi israélienne sur la vie privée et au RGPD, vous pouvez demander l'accès, la rectification ou l'effacement de vos données, leur portabilité, la limitation du traitement, vous opposer aux traitements fondés sur l'intérêt légitime et retirer votre consentement à tout moment. Nous répondons sous 30 jours. Le site ne collectant pas de données personnelles, il n'y en a généralement aucune. Si vous nous avez écrit, vous pouvez demander la suppression de nos échanges. Vous pouvez aussi saisir l'autorité de protection des données de votre pays (en France, la CNIL).")]),
     (T("שינויים", "Changes", "Modifications"),
      [T("אם נוסיף כלי שאוסף מידע, נעדכן את המדיניות לפני כן ונציין כאן את תאריך העדכון.",
         "If we ever add a tool that collects data, we will update this policy first and note the date here.",
