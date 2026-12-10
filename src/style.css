@@ -402,3 +402,5 @@ a.il:hover{color:var(--sea)}
 .affb .aff{margin-inline-start:6px}
 .postkit{margin-top:36px;padding-top:8px;border-top:1px solid var(--line)}
 .postkit h2{margin-top:18px}
+
+.search:focus-within{outline:3px solid var(--sea);outline-offset:2px}.ztablew{overflow-x:auto}
