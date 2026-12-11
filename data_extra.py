@@ -175,7 +175,7 @@ EXTRA = {
         "tips": [T("מזמינים אוכל כמה ימים לפני ההגעה, ומתאמים את שעת המסירה מול המעבורת.", "Order food a few days before you arrive and time the handover with your ferry.", "Commandez quelques jours avant et coordonnez la remise avec votre ferry."),
                  T("את רשימת המוצרים הכשרים של חב״ד יוון אפשר להשתמש גם בסופרים באי.", "The Chabad of Greece products list works in the island's supermarkets too.", "La liste de Chabad Grèce fonctionne aussi dans les supermarchés de l'île.")],
         "faq": [(T("יש אוכל כשר בסנטוריני?", "Is there kosher food on Santorini?", "Y a-t-il de la nourriture casher à Santorin ?"),
-                 T("אין מסעדה כשרה קבועה. אפשר להזמין ארוחות מראש מספק שהבסיס שלו במיקונוס (מסומן לאימות), או משלוח מאתונה.", "There's no permanent kosher restaurant. Meals can be ordered in advance from a Mykonos-based supplier (marked to verify) or delivered from Athens.", "Pas de restaurant casher permanent. On peut commander des repas à un fournisseur basé à Mykonos (à vérifier) ou se faire livrer depuis Athènes."))],
+                 T("לא מצאנו מסעדה כשרה קבועה. אפשר להזמין משלוח מאתונה.", "We found no permanent kosher restaurant. Delivery from Athens can be ordered.", "Nous n'avons trouvé aucun restaurant casher permanent. On peut se faire livrer depuis Athènes."))],
     },
     "corfu": {
         "seo": T("כשר בקורפו - קהילה יהודית, בית כנסת ואיך מתארגנים לאוכל", "Kosher Corfu - Jewish community, synagogue & food planning", "Casher à Corfou - communauté juive, synagogue et repas"),

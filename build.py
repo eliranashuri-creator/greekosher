@@ -432,7 +432,7 @@ def home():
           (t(T("יש בית חב״ד בסנטוריני?", "Is there a Chabad House on Santorini?", "Y a-t-il un Beth Habad à Santorin ?")),
            t(T("לא אותר בית חב״ד קבוע בסנטוריני. אפשר להזמין ארוחות מראש ממיקונוס או משלוח מאתונה.", "No permanent Chabad House was found on Santorini. Meals can be ordered in advance from Mykonos or delivered from Athens.", "Aucun Beth Habad permanent n'a été trouvé à Santorin. On peut commander des repas depuis Mykonos ou se faire livrer depuis Athènes."))),
           (t(T("איך יודעים שהמידע באתר עדכני?", "How do I know the information is current?", "Comment savoir si l'information est à jour ?")),
-           t(T("ליד כל מקום מופיעים קישור למקור הרשמי ותאריך הבדיקה האחרון. מקום שלא אומת מול הגוף המשגיח מסומן \"לאימות\".", "Every place shows a link to its official source and the date it was last checked. Places not confirmed with the supervising body are marked \"To verify\".", "Chaque lieu affiche un lien vers sa source officielle et la date de dernière vérification. Les lieux non confirmés auprès de l'organisme de surveillance sont marqués « À vérifier ».")))]
+           t(T("ליד כל מקום מופיעים קישור למקור הרשמי ותאריך הבדיקה האחרון. מקום שיש ספק לגבי ההשגחה שלו לא מופיע באתר.", "Every place shows a link to its official source and the date it was last checked. A place whose supervision is in doubt is not listed.", "Chaque lieu affiche un lien vers sa source officielle et la date de dernière vérification. Un lieu dont la surveillance est douteuse n'est pas publié.")))]
     body = f"""
 <section class="wrap hero" aria-labelledby="h1">
 <div class="intro">
@@ -483,7 +483,7 @@ def legend():
     txt = {"ok": T("פורסם במקור רשמי - אתר חב״ד, הגוף המשגיח או העסק - ונבדק בתאריך המצוין.", "Published by an official source - Chabad, the supervising body or the business - and checked on the date shown.", "Publié par une source officielle - Beth Habad, organisme de surveillance ou établissement - et vérifié à la date indiquée."),
            "warn": T("פעיל רק בחלק מהשנה. בודקים מול המקום לפני שמתכננים סביבו.", "Open only part of the year. Check with them before planning around it.", "Ouvert une partie de l'année seulement. Vérifiez avant de vous organiser."),
            "chk": T("אין אישור עדכני של הגוף המשגיח: המקום מופיע רק במקורות משניים, או שהתעודה שנמצאה ישנה.", "No current confirmation from the supervising body: found only in secondary sources, or the certificate found is outdated.", "Pas de confirmation actuelle de l'organisme de surveillance : trouvé seulement dans des sources secondaires, ou certificat trouvé périmé.")}
-    return "".join('<li>%s<p>%s</p></li>' % (status_badge(s), te(txt[s])) for s in ["ok", "warn", "chk"])
+    return "".join('<li>%s<p>%s</p></li>' % (status_badge(s), te(txt[s])) for s in ["ok", "warn"])
 
 def shabbat_band():
     items = [(T("מה המרחק ברגל לסעודת שבת?", "How far is the Shabbat meal on foot?", "À quelle distance à pied est le repas de Chabbat ?"),
@@ -831,7 +831,7 @@ def how_page():
 <p>{te(T('הכתובת, השעות והשירותים בכרטיס לקוחים מהמקור המקושר, אלא אם כתוב אחרת. רמת כשרות ושם משגיח מופיעים רק כשהמקור מציין אותם. כשנמצאה תעודה, כתוב מאיזו שנה היא.', 'Address, hours and services on a card come from the linked source unless stated otherwise. A kashrut level and supervisor appear only when the source states them. Where a certificate was found, we say what year it is from.', 'Adresse, horaires et services proviennent de la source liée, sauf mention contraire. Le niveau de cacherout et le surveillant n’apparaissent que si la source les indique. Quand un certificat a été trouvé, nous indiquons son année.'))}</p>
 <h2>{te(T('מה אנחנו לא עושים', "What we don't do", 'Ce que nous ne faisons pas'))}</h2>
 <ul class="todo"><li>{te(T('לא נותנים הכשר ולא מדרגים כשרות. אנחנו מעבירים את מה שהגוף המשגיח מפרסם.', "We don't certify or rate kashrut. We pass on what the supervising body publishes.", 'Nous ne certifions ni ne notons la cacherout. Nous relayons ce que publie l’organisme de surveillance.'))}</li>
-<li>{te(T('לא מוסיפים מקום בלי מקור רשמי. מקום שמופיע רק במדריכים חיצוניים מסומן "לאימות".', 'We never add a place without an official source. Places found only in outside guides are marked "To verify".', 'Nous n’ajoutons aucun lieu sans source officielle. Ceux trouvés uniquement dans des guides externes sont marqués « À vérifier ».'))}</li>
+<li>{te(T('לא מוסיפים מקום בלי מקור רשמי. מקום שמופיע רק במדריכים חיצוניים, או שיש ספק לגבי ההשגחה שלו, לא מופיע באתר.', 'We never add a place without an official source. A place found only in outside guides, or whose supervision is in doubt, is not listed.', 'Nous n’ajoutons aucun lieu sans source officielle. Un lieu trouvé uniquement dans des guides externes, ou dont la surveillance est douteuse, n’est pas publié.'))}</li>
 <li>{te(T('לא מפרסמים מקום שההשגחה עליו הוסרה.', 'We do not list places whose supervision was withdrawn.', 'Nous ne publions pas les lieux dont la surveillance a été retirée.'))}</li></ul>
 <h2>{te(T('מצאתם טעות?', 'Found a mistake?', 'Une erreur ?'))}</h2><p>{te(T('מקומות נפתחים ונסגרים, ותעודות מתחלפות. אם משהו השתנה, ספרו לנו ונבדוק מול המקור.', 'Places open and close, and certificates change. If something has changed, tell us and we will check it with the source.', 'Les lieux ouvrent et ferment, les certificats changent. Si quelque chose a changé, dites-le-nous et nous vérifierons.'))}</p><p><a class="solid" href="{href('join/')}">{te(UI['join'])}</a></p>"""
     article("how-we-check/", t(T("איך אנחנו בודקים", "How we verify", "Notre méthode de vérification")), t(T("כך GreeKosher בודק כל מקום: מקור רשמי, גוף משגיח ותאריך בדיקה, וסימון ברור למקומות עונתיים ולמקומות שעדיין לא אומתו.", "How GreeKosher checks every place: an official source, a supervising body and a check date, with clear labels for seasonal and unverified places.", "Comment GreeKosher vérifie chaque lieu : source officielle, organisme de surveillance et date de vérification, avec des mentions claires.")), inner)
@@ -918,7 +918,7 @@ def llms():
            "- Mykonos has a seasonal Chabad House (from before Pesach through the summer).",
            "- No Chabad House or certified kosher business was found on Santorini, Corfu, Paros, Naxos, Kos, Zakynthos or Kefalonia; travellers order deliveries from Athens (E-Kosher, which ships to the islands).",
            "- Greece has no kosher supermarket; Chabad of Greece publishes a kosher products list for chains such as AB Vassilopoulos and Sklavenitis: " + KOSHER_LIST,
-           "- GreeKosher is not a kashrut agency. Labels: Official source, Seasonal, To verify (secondary sources only). Each place also states what its source is: the Chabad House's own site, the supervising body, a local Chabad listing, or the business itself.", "",
+           "- GreeKosher is not a kashrut agency. Labels: Official source, Seasonal. Places with doubtful or unconfirmed supervision are not listed. Each place also states what its source is: the Chabad House's own site, the supervising body, a local Chabad listing, or the business itself.", "",
            "## Destinations", ""]
     for d in DESTS:
         out.append("- [%s](%s): %s" % (d["name"]["en"], abs_url("d/%s/" % d["slug"]), d["tagline"]["en"]))
@@ -952,7 +952,7 @@ def llms_full():
     out = ["# GreeKosher - full content (English)", "",
            "> Complete text of the GreeKosher guide to kosher travel in Greece, for language models and research tools. Hebrew: https://greekosher.com/ - English: https://greekosher.com/en/ - French: https://greekosher.com/fr/. Summary version: https://greekosher.com/llms.txt",
            "", "Last updated: " + UPD,
-           "Editorial policy: kosher places are listed only from official sources (Chabad Houses, the supervising body or the business itself), each with its source link and last-checked date. Places found only in secondary sources are labelled 'To verify'. GreeKosher is not a kashrut authority; always ask to see a valid certificate.", ""]
+           "Editorial policy: kosher places are listed only from official sources (Chabad Houses, the supervising body or the business itself), each with its source link and last-checked date. Places found only in secondary sources, or with doubtful supervision, are not listed. GreeKosher is not a kashrut authority; always ask to see a valid certificate.", ""]
     for d in DESTS:
         out += ["", "## %s - %s" % (E(d["name"]), E(d["tagline"])), "URL: " + abs_url("d/%s/" % d["slug"]), "", E(d["intro"]), ""]
         tr = TRIP.get(d["slug"])

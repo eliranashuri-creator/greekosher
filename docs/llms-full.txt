@@ -3,7 +3,7 @@
 > Complete text of the GreeKosher guide to kosher travel in Greece, for language models and research tools. Hebrew: https://greekosher.com/ - English: https://greekosher.com/en/ - French: https://greekosher.com/fr/. Summary version: https://greekosher.com/llms.txt
 
 Last updated: 2026-12-07
-Editorial policy: kosher places are listed only from official sources (Chabad Houses, the supervising body or the business itself), each with its source link and last-checked date. Places found only in secondary sources are labelled 'To verify'. GreeKosher is not a kashrut authority; always ask to see a valid certificate.
+Editorial policy: kosher places are listed only from official sources (Chabad Houses, the supervising body or the business itself), each with its source link and last-checked date. Places found only in secondary sources, or with doubtful supervision, are not listed. GreeKosher is not a kashrut authority; always ask to see a valid certificate.
 
 
 ## Athens - The biggest kosher base in Greece
@@ -168,7 +168,6 @@ Getting around: A rental car is almost essential - Hersonissos to Elounda is abo
 - Chabad of Crete | Official source | Shabbat and holiday meals by registration, kosher taverna, grocery, a Friday food market and Shabbat kits for delivery. In winter, by WhatsApp. | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/ (checked 2026-12-07)
 - Chabad House taverna | Official source | Meat | Kashrut level not stated online - ask for the certificate | Chabad of Crete | Book a table on WhatsApp. | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/ (checked 2026-12-07)
 - Le Chaim | Official source | Meat | Kosher mehadrin | EK, supervised by Rabbi Shneor Turnheim | Israeli restaurant: dine-in, pickup, delivery and a Shabbat menu to order. Frozen meat is sold on site too. | Lasithiou, Analipsi 700 14 | +30 694 650 2236 | Source: https://lechaimgr.com/ (checked 2026-12-07)
-- Yamanis | To verify | Meat | Meat, kosher per the business. No certificate found | Seasonal; secondary sources say it closes in winter. Ask for a current certificate. | Anissaras 700 14 | +30 694 666 9558 | Source: https://www.yamanis-crete.com/ (checked 2026-12-07)
 - Chabad of Crete grocery | Official source | Kosher grocery | Kosher products. Check the hechsher on each item. | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/ (checked 2026-12-07)
 
 ### Shabbat
@@ -198,7 +197,7 @@ A: Yes, several kosher hotel programmes have been announced in Crete for Pesach 
 ## Mykonos - A seasonal Chabad House
 URL: https://greekosher.com/en/d/mykonos/
 
-Mykonos has a seasonal Chabad House that opens ahead of Pesach and runs through the summer, with prayers, Shabbat meals and kosher food. Outside the season there is no regular service, so check with them before you plan. A private supplier also offers kosher meals to order, but no current kashrut certificate was found for it.
+Mykonos has a seasonal Chabad House that opens ahead of Pesach and runs through the summer, with prayers, Shabbat meals and kosher food. Outside the season there is no regular service, so check with them before you plan.
 
 When to go: June-September, when the Chabad House is open; in winter much of the island shuts.
 How long: 3-4 days including Delos.
@@ -213,7 +212,6 @@ Getting around: The town is compact and walkable; reach beaches by bus, water ta
 ### Kosher places
 - Chabad of Mykonos | Seasonal | Open in season, from just before Pesach. Prayers, Shabbat meals and kosher food. Meeting point by arrangement. | +33 7 83 47 53 56 | Source: https://chabad-mykonos.com/en/about/ (checked 2026-12-07)
 - Kosher food at Chabad Mykonos | Seasonal | Meals and fast food in season. Supervision details vary by season - ask. | +33 7 83 47 53 56 | Source: https://chabad-mykonos.com/en/food/ (checked 2026-12-07)
-- KosherMykonos - meals to order | To verify | The certificate found dates from 2025 | Private supplier: catering, meals and a product shop. Not a permanent restaurant. Ask for a valid certificate. | +30 690 930 9531 | Source: https://koshermykonos.com/pages/kosher-mykonos-certification-2025 (checked 2026-12-07)
 
 ### Shabbat
 Shabbat meals at the Chabad House in season, arranged in advance by WhatsApp or email. The meeting point is set with them.
@@ -237,7 +235,7 @@ A: By WhatsApp or email to the Chabad House, a few days ahead.
 ## Santorini - Plan ahead
 URL: https://greekosher.com/en/d/santorini/
 
-No Chabad House or regular kosher restaurant was found on Santorini. Meals can be ordered in advance from a supplier based in Mykonos, but no current certificate was found for it. Delivery from Athens can be arranged. For a few days, most travellers pick an apartment with a kitchenette and bring kosher products with them.
+No Chabad House or regular kosher restaurant was found on Santorini. Delivery from Athens can be arranged. For a few days, most travellers pick an apartment with a kitchenette and bring kosher products with them.
 
 When to go: May-June and September-October; July-August is very crowded.
 How long: 2-3 days.
@@ -250,7 +248,7 @@ Getting around: Buses run from Fira to every village; for the Oia sunset leave e
 - Akrotiri and Red Beach: A Minoan town preserved under volcanic ash, near a beach with red cliffs.
 
 ### Kosher places
-- KosherMykonos - Santorini service | To verify | The certificate found dates from 2025 | Meals by delivery or pickup, arranged in advance. | +30 690 930 9531 | Source: https://koshermykonos.com/pages/santorini-kosher (checked 2026-12-07)
+- No permanent kosher places were found on the island.
 
 ### Shabbat
 There are no organised Shabbat meals on the island. Order food in advance and choose a place with a kitchenette and a fridge. Ask the hotel about a mechanical room key.
@@ -267,7 +265,7 @@ Fira and Imerovigli have the widest choice; Oia is pricier and busier. For Shabb
 
 ### FAQ
 Q: Is there kosher food on Santorini?
-A: There's no permanent kosher restaurant. Meals can be ordered in advance from a Mykonos-based supplier (marked to verify) or delivered from Athens.
+A: We found no permanent kosher restaurant. Delivery from Athens can be ordered.
 
 ## Corfu - A historic community, no regular kosher service
 URL: https://greekosher.com/en/d/corfu/
@@ -533,19 +531,15 @@ In Crete all kosher service is in the north, around Hersonissos: the Chabad Hous
 |---|---|---|---|
 | Chabad House taverna | Meat | Kashrut level not stated online - ask for the certificate | Official source |
 | Le Chaim | Meat | Kosher mehadrin | Official source |
-| Yamanis | Meat | Meat, kosher per the business. No certificate found | To verify |
 | Chabad of Crete grocery | Kosher grocery | Not stated by the source | Official source |
-Yamanis appears on some lists as kosher, but we found no certificate for it. It's marked to verify - ask for a current certificate before eating.
 
 ### Kosher food on Mykonos and Santorini
-On Mykonos Chabad is seasonal: it opens before Pesach and runs through summer, with meals, fast food and Shabbat dinners. Off-season there's no regular service. On Santorini we found no kosher restaurant or Chabad House. A private supplier serves both islands with meals to order, but the certificate we found dates from 2025. The safe option on both islands is delivery from E-Kosher in Athens and an apartment with a kitchenette.
+On Mykonos Chabad is seasonal: it opens before Pesach and runs through summer, with meals, fast food and Shabbat dinners. Off-season there's no regular service. On Santorini we found no kosher restaurant or Chabad House. The option on both islands is delivery from E-Kosher in Athens and an apartment with a kitchenette.
 | Place | Type | Kashrut per the source | Label |
 |---|---|---|---|
 | Kosher food at Chabad Mykonos | Meals to order | Not stated by the source | Seasonal |
-| KosherMykonos - meals to order | Meals to order | The certificate found dates from 2025 | To verify |
 | Place | Type | Kashrut per the source | Label |
 |---|---|---|---|
-| KosherMykonos - Santorini service | Meals to order | The certificate found dates from 2025 | To verify |
 
 ### Corfu and the other islands: no kosher restaurant
 Corfu has a small Jewish community and a historic synagogue, but we found no Chabad House or certified business. The same goes for most small islands, such as Paros, Naxos and Zakynthos. What works: delivery from Athens, supermarket products with a hechsher, and fruit and vegetables from the market. Our article on Greek supermarket shopping explains what to look for on the packaging.
@@ -565,7 +559,7 @@ A: Yes, around Hersonissos: the Chabad House taverna, and Le Chaim in Analipsi. 
 Q: Is there kosher food on Mykonos?
 A: Only in season. Chabad of Mykonos opens before Pesach and runs through summer. Off-season, order delivery from Athens.
 Q: Is there a kosher restaurant on Santorini?
-A: We found none. Order delivery from E-Kosher in Athens or meals from a private supplier, and rent an apartment with a kitchenette.
+A: We found none. Order delivery from E-Kosher in Athens and rent an apartment with a kitchenette.
 Q: Are kosher restaurants in Greece open on Shabbat?
 A: No. Shabbat meals are held at Chabad Houses by advance registration, and several places sell ready Shabbat food.
 
@@ -742,9 +736,6 @@ This is how E-Kosher lists its deliveries from Athens. Prices and times may chan
 | Santorini | €70 | 16:00-18:00 |
 | Eastern Crete (Lasithi) | €70 | Morning |
 In December and January Shabbat starts before 17:00, and on Santorini and Mykonos the usual delivery slot is in the afternoon. So never book a Friday delivery: book Thursday, or Wednesday in stormy weather. For the islands you can also ask for ferry shipping from Piraeus, in a styrofoam box with ice packs.
-
-#### Local suppliers in the Cyclades
-On Mykonos and Santorini a private supplier, KosherMykonos, also offers meals to order. The certificate we found dates from 2025, so we mark it "To verify". If you're considering it, ask for a valid certificate and the supervisor's name before ordering.
 
 #### What to buy on the island
 Every large Greek supermarket has fruit, vegetables and eggs. Buy processed products only by the Chabad of Greece kosher list - save it on your phone before you go, since reception is weak on some islands. Local bread, cheese and wine aren't supervised, so bring them by delivery or from home.
@@ -930,7 +921,7 @@ Almost everyone planning a Greek island holiday gets stuck on this question. Bot
 |---|---|---|
 | Chabad House | Yes, in season (from just before Pesach) | No |
 | Shabbat meals | By registration, in season | None - order a delivery |
-| Weekday kosher food | At Chabad in season, plus a private supplier (to verify) | A private supplier (to verify), or delivery from Athens |
+| Weekday kosher food | At Chabad in season | Delivery from Athens |
 | Atmosphere | Beaches, nightlife, a lively town | Views, romance, sunsets |
 | Beaches | Sandy and developed | Black and red volcanic sand, less for swimming |
 | Families | Good, at the quieter beaches | Good, but many steps in the caldera villages |
@@ -949,7 +940,7 @@ Chabad of Mykonos, led by Rabbi Uziel Friedland, runs in season, opening just be
 ### Santorini
 
 #### Kashrut and Shabbat
-On Santorini we found no Chabad House or business with a standing kosher certificate. There are two options: a delivery from E-Kosher in Athens, which also delivers to Santorini (€70 per the supplier, delivered 16:00-18:00), or a private supplier, KosherMykonos, offering meals on Santorini by delivery or pickup, arranged in advance. The certificate we found dates from 2025, so we mark it "To verify". For Shabbat, choose a room with a kitchenette, a fridge and a regular key - and above all, one without dozens of steps, a real issue in the caldera villages.
+On Santorini we found no Chabad House or business with a standing kosher certificate. The solution is a delivery from E-Kosher in Athens, which also delivers to Santorini (€70 per the supplier, delivered 16:00-18:00). For Shabbat, choose a room with a kitchenette, a fridge and a regular key - and above all, one without dozens of steps, a real issue in the caldera villages.
 
 #### What to do
 - The Fira-to-Oia hike along the caldera rim: about 10 km and three to four hours, with the island's best views. Start early and return by bus.
@@ -973,7 +964,7 @@ May, June and September are the best months for both islands: the sea is warm en
 
 #### FAQ
 Q: Is there kosher food on Santorini?
-A: There's no permanent kosher restaurant. Order a delivery from Athens, or meals from a private supplier whose certificate needs verifying.
+A: We found no permanent kosher restaurant. Order a delivery from Athens.
 Q: Is Chabad of Mykonos open year-round?
 A: No. It runs in season, from just before Pesach, with the meeting point arranged in advance by WhatsApp or email.
 Q: How long from Mykonos to Santorini?

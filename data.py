@@ -176,9 +176,9 @@ DESTS = [
         "card": T("העיר הלבנה, טחנות הרוח וחופי הדרום", "The white town, the windmills and the south beaches", "La ville blanche, les moulins et les plages du sud"),
         "tagline": T("בית חב״ד עונתי", "A seasonal Chabad House", "Un Beth Habad saisonnier"),
         "intro": T(
-            "במיקונוס פועל בית חב״ד עונתי, שנפתח לקראת פסח ופעיל בקיץ. יש בו תפילות, סעודות שבת ואוכל כשר. מחוץ לעונה אין שירות קבוע, ולכן כדאי לבדוק מול הבית לפני שמתכננים. יש גם ספק פרטי שמציע ארוחות כשרות בהזמנה, אבל לא אותרה עבורו תעודת כשרות עדכנית.",
-            "Mykonos has a seasonal Chabad House that opens ahead of Pesach and runs through the summer, with prayers, Shabbat meals and kosher food. Outside the season there is no regular service, so check with them before you plan. A private supplier also offers kosher meals to order, but no current kashrut certificate was found for it.",
-            "Mykonos a un Beth Habad saisonnier qui ouvre avant Pessah et fonctionne l'été, avec offices, repas de Chabbat et nourriture casher. Hors saison, il n'y a pas de service régulier : vérifiez avec eux avant de planifier. Un fournisseur privé propose aussi des repas casher sur commande, mais aucun certificat de cacherout à jour n'a été trouvé."),
+            "במיקונוס פועל בית חב״ד עונתי, שנפתח לקראת פסח ופעיל בקיץ. יש בו תפילות, סעודות שבת ואוכל כשר. מחוץ לעונה אין שירות קבוע, ולכן כדאי לבדוק מול הבית לפני שמתכננים.",
+            "Mykonos has a seasonal Chabad House that opens ahead of Pesach and runs through the summer, with prayers, Shabbat meals and kosher food. Outside the season there is no regular service, so check with them before you plan.",
+            "Mykonos a un Beth Habad saisonnier qui ouvre avant Pessah et fonctionne l'été, avec offices, repas de Chabbat et nourriture casher. Hors saison, il n'y a pas de service régulier : vérifiez avec eux avant de planifier."),
         "todo": [
             T("טחנות הרוח של קאטו מילי", "The Kato Mili windmills", "Les moulins de Kato Mili"),
             T("ונציה הקטנה בשקיעה", "Little Venice at sunset", "La Petite Venise au coucher du soleil"),
@@ -205,9 +205,9 @@ DESTS = [
         "card": T("אויה, פירה והקלדרה", "Oia, Fira and the caldera", "Oia, Fira et la caldeira"),
         "tagline": T("מתארגנים מראש", "Plan ahead", "À organiser à l'avance"),
         "intro": T(
-            "בסנטוריני לא אותרו בית חב״ד או מסעדה כשרה קבועה. אפשר להזמין ארוחות מראש מספק שהבסיס שלו במיקונוס, אבל לא אותרה עבורו תעודה עדכנית. משלוח מאתונה אפשרי בתיאום. מי שנוסע לכמה ימים בוחר בדרך כלל דירה עם מטבחון ומביא איתו מוצרים כשרים.",
-            "No Chabad House or regular kosher restaurant was found on Santorini. Meals can be ordered in advance from a supplier based in Mykonos, but no current certificate was found for it. Delivery from Athens can be arranged. For a few days, most travellers pick an apartment with a kitchenette and bring kosher products with them.",
-            "Aucun Beth Habad ni restaurant casher permanent n'a été trouvé à Santorin. Des repas peuvent être commandés à un fournisseur basé à Mykonos, mais aucun certificat à jour n'a été trouvé. Une livraison depuis Athènes peut s'organiser. Pour quelques jours, la plupart des voyageurs choisissent un appartement avec kitchenette et apportent des produits casher."),
+            "בסנטוריני לא אותרו בית חב״ד או מסעדה כשרה קבועה. משלוח מאתונה אפשרי בתיאום. מי שנוסע לכמה ימים בוחר בדרך כלל דירה עם מטבחון ומביא איתו מוצרים כשרים.",
+            "No Chabad House or regular kosher restaurant was found on Santorini. Delivery from Athens can be arranged. For a few days, most travellers pick an apartment with a kitchenette and bring kosher products with them.",
+            "Aucun Beth Habad ni restaurant casher permanent n'a été trouvé à Santorin. Une livraison depuis Athènes peut s'organiser. Pour quelques jours, la plupart des voyageurs choisissent un appartement avec kitchenette et apportent des produits casher."),
         "todo": [
             T("השקיעה באויה", "Sunset in Oia", "Le coucher du soleil à Oia"),
             T("מסלול ההליכה על שפת הקלדרה מפירה לאויה", "The caldera-edge walk from Fira to Oia", "La randonnée sur la caldeira de Fira à Oia"),
@@ -437,12 +437,6 @@ place(id="lechaim", dest="crete", cat="food", status="ok",
       info=T("מסעדה ישראלית: ישיבה, איסוף, משלוחים ותפריט שבת בהזמנה. ליד המסעדה יש גם מכירת בשר קפוא.", "Israeli restaurant: dine-in, pickup, delivery and a Shabbat menu to order. Frozen meat is sold on site too.", "Restaurant israélien : sur place, à emporter, livraison et menu de Chabbat. Vente de viande surgelée sur place."),
       addr="Lasithiou, Analipsi 700 14", wa="+30 694 650 2236", web="https://lechaimgr.com/",
       src="https://lechaimgr.com/")
-place(id="yamanis", dest="crete", cat="food", status="chk",
-      name=T("Yamanis", "Yamanis", "Yamanis"), kind=T("בשרי", "Meat", "Viande"),
-      level=T("לפי העסק בשרי כשר. לא נמצאה תעודה", "Meat, kosher per the business. No certificate found", "Viande casher selon l'établissement. Aucun certificat trouvé"),
-      info=T("עונתי. לפי מקורות משניים סגור בחורף. מומלץ לבקש תעודה עדכנית.", "Seasonal; secondary sources say it closes in winter. Ask for a current certificate.", "Saisonnier ; fermé l'hiver selon des sources secondaires. Demandez un certificat à jour."),
-      addr="Anissaras 700 14", phone="+30 694 666 9558", web="https://www.yamanis-crete.com/",
-      src="https://www.yamanis-crete.com/")
 place(id="crete-grocery", dest="crete", cat="shop", status="ok",
       name=T("מכולת בית חב״ד כרתים", "Chabad of Crete grocery", "Épicerie du Beth Habad de Crète"),
       kind=T("מכולת כשרה", "Kosher grocery", "Épicerie casher"),
@@ -461,20 +455,8 @@ place(id="mykonos-food", dest="mykonos", cat="food", status="warn",
       name=T("אוכל כשר בחב״ד מיקונוס", "Kosher food at Chabad Mykonos", "Repas casher au Beth Habad de Mykonos"),
       info=T("ארוחות ואוכל מהיר בעונה. פרטי ההשגחה משתנים לפי העונה - כדאי לשאול.", "Meals and fast food in season. Supervision details vary by season - ask.", "Repas et restauration rapide en saison. Les détails de supervision varient - renseignez-vous."),
       wa="+33 7 83 47 53 56", src="https://chabad-mykonos.com/en/food/")
-place(id="koshermykonos", dest="mykonos", cat="food", status="chk",
-      name=T("KosherMykonos - ארוחות בהזמנה", "KosherMykonos - meals to order", "KosherMykonos - repas sur commande"),
-      level=T("תעודת הכשרות שנמצאה היא מ-2025", "The certificate found dates from 2025", "Le certificat trouvé date de 2025"),
-      info=T("ספק פרטי: קייטרינג, ארוחות וחנות מוצרים. לא מסעדה קבועה. כדאי לבקש תעודה בתוקף.", "Private supplier: catering, meals and a product shop. Not a permanent restaurant. Ask for a valid certificate.", "Fournisseur privé : traiteur, repas et produits. Pas un restaurant permanent. Demandez un certificat valide."),
-      wa="+30 690 930 9531", email="hello@koshermykonos.com", web="https://koshermykonos.com/",
-      src="https://koshermykonos.com/pages/kosher-mykonos-certification-2025")
 
 # סנטוריני
-place(id="koshermykonos-santorini", dest="santorini", cat="food", status="chk",
-      name=T("KosherMykonos - שירות לסנטוריני", "KosherMykonos - Santorini service", "KosherMykonos - service à Santorin"),
-      level=T("תעודת הכשרות שנמצאה היא מ-2025", "The certificate found dates from 2025", "Le certificat trouvé date de 2025"),
-      info=T("ארוחות במשלוח או באיסוף בתיאום מראש.", "Meals by delivery or pickup, arranged in advance.", "Repas livrés ou à retirer, sur commande."),
-      wa="+30 690 930 9531", email="hello@koshermykonos.com", web="https://koshermykonos.com/pages/santorini-kosher",
-      src="https://koshermykonos.com/pages/santorini-kosher")
 
 # ---------------------------------------------------------------- על מה הרשומה נשענת
 # own = האתר של בית חב״ד עצמו (על המקום שלו) | sup = פרסום של הגוף המשגיח
@@ -488,11 +470,9 @@ BASIS = {
 _B = {"chabad-athens": "own", "chabad-marousi": "own", "gostijo": "sup", "parakalo": "sup", "aspengr": "chabad", "ekosher": "self",
       "aspengr-hotel": "chabad", "chabad-thessaloniki": "own", "syn-yad-lezikaron": "own", "syn-monastiriotes": "own", "hashalom": "sup",
       "thess-pizza": "chabad", "ladino": "chabad", "thess-grocery": "own", "astoria": "chabad", "chabad-rhodes": "own", "jerusalem-rhodes": "sup",
-      "chabad-crete": "own", "crete-taverna": "own", "lechaim": "self", "yamanis": "self", "crete-grocery": "own",
-      "chabad-mykonos": "own", "mykonos-food": "own", "koshermykonos": "self", "koshermykonos-santorini": "self"}
-_BN = {"lechaim": T("באתר מוצגת תמונת תעודה בלי תאריך תוקף. ההשגחה מיוחסת לרב שניאור טורנהיים מחב״ד כרתים.", "The site shows a certificate image with no expiry date. Supervision is attributed to Rabbi Shneor Turnheim of Chabad of Crete.", "Le site montre une image de certificat sans date d'expiration. La supervision est attribuée au Rav Chnéour Turnheim du Beth Habad de Crète."),
-       "koshermykonos": T("התעודה שנמצאה באתר העסק היא מ-2025.", "The certificate found on the business's site dates from 2025.", "Le certificat trouvé sur le site de l'établissement date de 2025."),
-       "koshermykonos-santorini": T("התעודה שנמצאה באתר העסק היא מ-2025.", "The certificate found on the business's site dates from 2025.", "Le certificat trouvé sur le site de l'établissement date de 2025.")}
+      "chabad-crete": "own", "crete-taverna": "own", "lechaim": "self", "crete-grocery": "own",
+      "chabad-mykonos": "own", "mykonos-food": "own"}
+_BN = {"lechaim": T("באתר מוצגת תמונת תעודה בלי תאריך תוקף. ההשגחה מיוחסת לרב שניאור טורנהיים מחב״ד כרתים.", "The site shows a certificate image with no expiry date. Supervision is attributed to Rabbi Shneor Turnheim of Chabad of Crete.", "Le site montre une image de certificat sans date d'expiration. La supervision est attribuée au Rav Chnéour Turnheim du Beth Habad de Crète."),}
 for _p in P:
     _p["basis"] = _B[_p["id"]]
     if _p["id"] in _BN: _p["bnote"] = _BN[_p["id"]]

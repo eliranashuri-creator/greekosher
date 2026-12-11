@@ -12,7 +12,7 @@ Full text of every page and article (English): https://greekosher.com/llms-full.
 - Mykonos has a seasonal Chabad House (from before Pesach through the summer).
 - No Chabad House or certified kosher business was found on Santorini, Corfu, Paros, Naxos, Kos, Zakynthos or Kefalonia; travellers order deliveries from Athens (E-Kosher, which ships to the islands).
 - Greece has no kosher supermarket; Chabad of Greece publishes a kosher products list for chains such as AB Vassilopoulos and Sklavenitis: https://www.chabad.gr/templates/articlecco_cdo/aid/6789327/jewish/Kosher-Products-list.htm
-- GreeKosher is not a kashrut agency. Labels: Official source, Seasonal, To verify (secondary sources only). Each place also states what its source is: the Chabad House's own site, the supervising body, a local Chabad listing, or the business itself.
+- GreeKosher is not a kashrut agency. Labels: Official source, Seasonal. Places with doubtful or unconfirmed supervision are not listed. Each place also states what its source is: the Chabad House's own site, the supervising body, a local Chabad listing, or the business itself.
 
 ## Destinations
 
@@ -54,16 +54,11 @@ Full text of every page and article (English): https://greekosher.com/llms-full.
 - Chabad of Crete | Official source | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/
 - Chabad House taverna | Official source | Meat | Kashrut level not stated online - ask for the certificate | Supervision: Chabad of Crete | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/
 - Le Chaim | Official source | Meat | Kosher mehadrin | Supervision: EK, supervised by Rabbi Shneor Turnheim | Lasithiou, Analipsi 700 14 | +30 694 650 2236 | Source: https://lechaimgr.com/
-- Yamanis | To verify | Meat | Meat, kosher per the business. No certificate found | Anissaras 700 14 | +30 694 666 9558 | Source: https://www.yamanis-crete.com/
 - Chabad of Crete grocery | Official source | Kosher grocery | Eleftheriou Venizelou 44, Limenas Chersonisou 700 14 | +30 695 588 0500 | Source: https://chabadcrete.com/en/
 
 ### Mykonos
 - Chabad of Mykonos | Seasonal | +33 7 83 47 53 56 | Source: https://chabad-mykonos.com/en/about/
 - Kosher food at Chabad Mykonos | Seasonal | +33 7 83 47 53 56 | Source: https://chabad-mykonos.com/en/food/
-- KosherMykonos - meals to order | To verify | The certificate found dates from 2025 | +30 690 930 9531 | Source: https://koshermykonos.com/pages/kosher-mykonos-certification-2025
-
-### Santorini
-- KosherMykonos - Santorini service | To verify | The certificate found dates from 2025 | +30 690 930 9531 | Source: https://koshermykonos.com/pages/santorini-kosher
 
 ## Pesach 2027 programmes
 
