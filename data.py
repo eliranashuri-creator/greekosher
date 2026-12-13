@@ -47,7 +47,7 @@ STATUS = {
 # ---------------------------------------------------------------- יעדים
 DESTS = [
     {
-        "slug": "athens", "name": T("אתונה", "Athens", "Athènes"), "type": "mainland",
+        "alt": ["פיראוס", "פלאקה", "פסירי", "מונסטירקי", "סוניו", "piraeus", "plaka", "psiri", "monastiraki", "sounion", "athina", "le pirée"], "slug": "athens", "name": T("אתונה", "Athens", "Athènes"), "type": "mainland",
         "area": T("יוון היבשתית", "Mainland Greece", "Grèce continentale"),
         "img": "athens", "airport": "ATH", "lat": 37.97791, "lon": 23.72397,
         "card": T("פסירי, מונסטירקי והאקרופוליס", "Psiri, Monastiraki and the Acropolis", "Psiri, Monastiraki et l'Acropole"),
@@ -79,7 +79,7 @@ DESTS = [
         "chips": [("chabad", 0), ("food3", 0), ("shop", 0)],
     },
     {
-        "slug": "thessaloniki", "name": T("סלוניקי", "Thessaloniki", "Thessalonique"), "type": "mainland",
+        "alt": ["סלוניקה", "saloniki", "salonica", "salonique", "pella", "vergina"], "slug": "thessaloniki", "name": T("סלוניקי", "Thessaloniki", "Thessalonique"), "type": "mainland",
         "area": T("צפון יוון", "Northern Greece", "Grèce du Nord"),
         "img": "thessaloniki", "airport": "SKG", "lat": 40.63636, "lon": 22.93603,
         "card": T("הטיילת, העיר העליונה והמורשת היהודית", "The promenade, the Upper Town and Jewish heritage", "La promenade, la ville haute et le patrimoine juif"),
@@ -111,7 +111,7 @@ DESTS = [
         "chips": [("chabad", 0), ("meat", 0), ("shop", 0)],
     },
     {
-        "slug": "rhodes", "name": T("רודוס", "Rhodes", "Rhodes"), "type": "island",
+        "alt": ["לינדוס", "איאליסוס", "איקסיה", "פלירקי", "lindos", "ialysos", "ixia", "faliraki", "rodos"], "slug": "rhodes", "name": T("רודוס", "Rhodes", "Rhodes"), "type": "island",
         "area": T("האיים הדודקאנסיים", "Dodecanese", "Dodécanèse"),
         "img": "rhodes", "airport": "RHO", "lat": 36.41943, "lon": 28.18302,
         "card": T("העיר העתיקה, לינדוס וחופי המזרח", "The Old Town, Lindos and the east coast beaches", "La vieille ville, Lindos et les plages de l'est"),
@@ -140,7 +140,7 @@ DESTS = [
         "chips": [("chabad", 0), ("meat", 0)],
     },
     {
-        "slug": "crete", "name": T("כרתים", "Crete", "Crète"), "type": "island",
+        "alt": ["חאניה", "הרקליון", "חרסוניסוס", "רתימנו", "אלונדה", "אגיוס ניקולאוס", "chania", "heraklion", "iraklion", "hersonissos", "rethymno", "elounda", "agios nikolaos", "la canée", "héraklion", "kriti"], "slug": "crete", "name": T("כרתים", "Crete", "Crète"), "type": "island",
         "area": T("האי הגדול", "The big island", "La grande île"),
         "img": "crete", "airport": "HER", "lat": 35.31679, "lon": 25.39167,
         "card": T("חרסוניסוס, הרקליון ופסח במלונות", "Hersonissos, Heraklion and Pesach hotels", "Hersonissos, Héraklion et Pessah à l'hôtel"),
@@ -170,7 +170,7 @@ DESTS = [
         "chips": [("chabad", 0), ("food2", 0), ("shop", 0)],
     },
     {
-        "slug": "mykonos", "name": T("מיקונוס", "Mykonos", "Mykonos"), "type": "island",
+        "alt": ["דלוס", "delos", "délos"], "slug": "mykonos", "name": T("מיקונוס", "Mykonos", "Mykonos"), "type": "island",
         "area": T("האיים הקיקלאדיים", "Cyclades", "Cyclades"),
         "img": "mykonos", "airport": "JMK", "lat": 37.4467, "lon": 25.3289,
         "card": T("העיר הלבנה, טחנות הרוח וחופי הדרום", "The white town, the windmills and the south beaches", "La ville blanche, les moulins et les plages du sud"),
@@ -199,7 +199,7 @@ DESTS = [
         "chips": [("seasonal", 1), ("order", 1)],
     },
     {
-        "slug": "santorini", "name": T("סנטוריני", "Santorini", "Santorin"), "type": "island",
+        "alt": ["אויה", "פירה", "thira", "oia", "fira", "santorin"], "slug": "santorini", "name": T("סנטוריני", "Santorini", "Santorin"), "type": "island",
         "area": T("האיים הקיקלאדיים", "Cyclades", "Cyclades"),
         "img": "santorini", "airport": "JTR", "lat": 36.4166, "lon": 25.4325,
         "card": T("אויה, פירה והקלדרה", "Oia, Fira and the caldera", "Oia, Fira et la caldeira"),
@@ -227,7 +227,7 @@ DESTS = [
         "chips": [("order", 1), ("delivery", 0)],
     },
     {
-        "slug": "corfu", "name": T("קורפו", "Corfu", "Corfou"), "type": "island",
+        "alt": ["קרקירה", "פלאוקסטריצה", "kerkyra", "paleokastritsa", "corfou"], "slug": "corfu", "name": T("קורפו", "Corfu", "Corfou"), "type": "island",
         "area": T("האיים היוניים", "Ionian Islands", "Îles Ioniennes"),
         "img": "corfu", "airport": "CFU", "lat": 39.6243, "lon": 19.9217,
         "card": T("העיר העתיקה, הרובע היהודי והחופים הירוקים", "The Old Town, the Jewish quarter and green beaches", "La vieille ville, le quartier juif et les plages vertes"),

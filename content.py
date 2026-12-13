@@ -28,13 +28,13 @@ HERITAGE = [
      "src": "https://jewishrhodes.org/?p=254"},
     {"dest": "crete", "name": T("בית הכנסת עץ חיים בחאניה", "Etz Hayyim Synagogue, Chania", "Synagogue Etz Hayyim, La Canée"),
      "addr": "Parodos Kondylaki, Chania",
-     "hours": T("ב-ה 10:00-16:00 · ו 10:00-15:00 · סגור בשבת, ביום ראשון ובחגים", "Mon-Thu 10:00-16:00 · Fri 10:00-15:00 · closed Sat, Sun and public holidays", "Lun.-jeu. 10h-16h · ven. 10h-15h · fermé sam., dim. et jours fériés"),
-     "text": T("בית הכנסת היחיד שנותר בכרתים, ברובע היהודי ההיסטורי של חאניה. הוא שוקם ונפתח מחדש, וכל יום שישי בערב מתקיימת בו תפילת קבלת שבת. יש בו גם מקווה.", "Crete's only surviving synagogue, in Chania's historic Jewish quarter. Restored and reopened, it holds Kabbalat Shabbat every Friday evening, and has a mikveh.", "La seule synagogue subsistante de Crète, dans l'ancien quartier juif de La Canée. Restaurée, elle accueille l'office de Kabbalat Chabbat chaque vendredi soir et possède un mikvé."),
+     "hours": T("ב-ה 10:00-16:00 · ו 10:00-15:00 · סגור בשבת, ביום ראשון ובחגים הרשמיים של יוון", "Mon-Thu 10:00-16:00 · Fri 10:00-15:00 · closed Sat, Sun and Greek public holidays", "Lun.-jeu. 10h-16h · ven. 10h-15h · fermé sam., dim. et jours fériés"),
+     "text": T("בית הכנסת היחיד שנותר בכרתים, ברובע היהודי ההיסטורי של חאניה. הוא שוקם ונפתח מחדש, וכל יום שישי בערב מתקיימת בו תפילת קבלת שבת. יש בו גם מקווה. הכניסה 4 אירו וכוללת הדרכה, וילדים עד גיל 14 וסטודנטים נכנסים חינם.", "Crete's only surviving synagogue, in Chania's historic Jewish quarter. Restored and reopened, it holds Kabbalat Shabbat every Friday evening, and has a mikveh. Entry is €4 including a guided tour; free for children under 14 and students.", "La seule synagogue subsistante de Crète, dans l'ancien quartier juif de La Canée. Restaurée, elle accueille l'office de Kabbalat Chabbat chaque vendredi soir et possède un mikvé. Entrée 4 € avec visite guidée, gratuite pour les moins de 14 ans et les étudiants."),
      "src": "https://www.etz-hayyim-hania.org/?p=3288"},
     {"dest": "corfu", "name": T("בית הכנסת סקולה גרקה בקורפו", "Scuola Greca Synagogue, Corfu", "Synagogue Scuola Greca, Corfou"),
      "addr": "Velissariou 24, Corfu 491 00",
      "text": T("בית הכנסת ששרד ברובע היהודי של העיר העתיקה, ומשמש עד היום את הקהילה הקטנה של קורפו.", "The surviving synagogue in the Old Town's Jewish quarter, still used by Corfu's small community.", "La synagogue subsistante du quartier juif de la vieille ville, toujours utilisée par la petite communauté de Corfou."),
-     "src": "https://en.kis.gr/index.php/koinotites/kerkyras/istoriko"},
+     "src": "https://www.kis.gr/en/communities/active-communities/kerkyra/history"},
 ]
 
 # ---------------------------------------------------------------- מידע למטייל
