@@ -123,10 +123,32 @@ def gyg_avail(tid):
     """כרטיס של סיור מסוים, עם תאריכים פנויים ומחיר."""
     return ('<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="%s" data-gyg-locale-code="%s" data-gyg-currency="%s" '
             'data-gyg-widget="availability" data-gyg-variant="horizontal" data-gyg-partner-id="%s"></div>%s</div>' % (tid, GYG_LOCALE[L], GYG_CUR[L], GYG_ID, GYG_NOTE()))
-# נטען רק כשמתקרבים בגלילה לכרטיס הראשון - חוסך עבודה בטעינה ומונע פנייה ל-GetYourGuide ממי שלא גולל
-GYG_SCRIPT = ("<script>(function(){var b=document.querySelectorAll('[data-gyg-widget]');if(!b.length)return;var done=0;function go(){if(done)return;done=1;var s=document.createElement('script');"
-              "s.src='https://widget.getyourguide.com/dist/pa.umd.production.min.js';s.async=1;s.setAttribute('data-gyg-partner-id','%s');document.body.appendChild(s)}"
-              "if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(x){for(var i=0;i<x.length;i++)if(x[i].isIntersecting){o.disconnect();go();break}},{rootMargin:'900px 0px'});b.forEach(function(n){o.observe(n)})})();</script>") % GYG_ID
+# הסכמה לעוגיות (GDPR/ePrivacy): כרטיסי GetYourGuide נטענים רק אחרי אישור, ורק כשמתקרבים אליהם בגלילה.
+# הבחירה נשמרת בדפדפן (localStorage, הכרחי לזכירת הבחירה), ואפשר לשנות אותה בכל עמוד מכפתור "הגדרות עוגיות" בתחתית.
+def gyg_block():
+    S = {k: t(v) for k, v in {
+        "msg": T("בדפים האלה מוצגים סיורים של GetYourGuide, שעשויה להשתמש בעוגיות ובמידע טכני מהדפדפן. נטען אותם רק אם תאשרו.",
+                 "These pages show tours from GetYourGuide, which may use cookies and technical data from your browser. We only load them if you agree.",
+                 "Ces pages affichent des visites GetYourGuide, qui peut utiliser des cookies et des données techniques de votre navigateur. Nous ne les chargeons qu'avec votre accord."),
+        "pol": T("מדיניות פרטיות", "Privacy policy", "Politique de confidentialité"),
+        "yes": T("אישור", "Accept", "Accepter"), "no": T("דחייה", "Decline", "Refuser"),
+        "ph": T("כאן מוצגים סיורים של GetYourGuide עם תאריכים ומחירים. הם נטענים רק בהסכמה לעוגיות שלהם.",
+                "GetYourGuide tours with dates and prices appear here. They load only if you accept their cookies.",
+                "Les visites GetYourGuide, avec dates et prix, s'affichent ici. Elles ne se chargent qu'avec votre accord pour leurs cookies."),
+        "show": T("הצגת הסיורים", "Show tours", "Afficher les visites"),
+        "lab": T("הסכמה לעוגיות", "Cookie consent", "Consentement aux cookies")}.items()}
+    banner = ('<div class="ck" id="ck" role="region" aria-label="%s" hidden><p>%s <a href="%s">%s</a></p><div class="ckb"><button type="button" class="cka" data-ck="no">%s</button><button type="button" class="cka" data-ck="yes">%s</button></div></div>'
+              % (e(S["lab"]), e(S["msg"]), href("privacy/"), e(S["pol"]), e(S["no"]), e(S["yes"])))
+    js = ("<script>(function(){var K='gk-ck',S=%s,ID='%s';function g(){try{return localStorage.getItem(K)}catch(x){return null}}function p(v){try{localStorage.setItem(K,v)}catch(x){}}"
+          "var W=document.querySelectorAll('[data-gyg-widget]'),bn=document.getElementById('ck'),done=0;"
+          "function go(){if(done)return;done=1;var s=document.createElement('script');s.src='https://widget.getyourguide.com/dist/pa.umd.production.min.js';s.async=1;s.setAttribute('data-gyg-partner-id',ID);document.body.appendChild(s)}"
+          "function lazy(){document.querySelectorAll('.gygph').forEach(function(n){n.remove()});if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(x){for(var i=0;i<x.length;i++)if(x[i].isIntersecting){o.disconnect();go();break}},{rootMargin:'900px 0px'});W.forEach(function(n){o.observe(n)})}"
+          "function yes(){p('yes');if(bn)bn.hidden=true;lazy()}"
+          "function ph(){W.forEach(function(n){var d=document.createElement('div');d.className='gygph';var t=document.createElement('p');t.textContent=S.ph;var b=document.createElement('button');b.type='button';b.className='cka';b.textContent=S.show;b.onclick=yes;d.appendChild(t);d.appendChild(b);n.parentNode.insertBefore(d,n)})}"
+          "if(bn)bn.addEventListener('click',function(ev){var v=ev.target.getAttribute&&ev.target.getAttribute('data-ck');if(v==='yes')yes();else if(v==='no'){p('no');bn.hidden=true}});"
+          "var c=g();if(c==='yes')lazy();else{ph();if(c!=='no'&&bn)bn.hidden=false}})();</script>") % (json.dumps({"ph": S["ph"], "show": S["show"]}, ensure_ascii=False), GYG_ID)
+    return banner + js
+CK_RESET = "<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ckreset]');if(!b)return;try{localStorage.removeItem('gk-ck')}catch(x){}location.reload()});</script>"
 
 # תמונה אמיתית לכל יעד (מ-PHOTOS, ויקימדיה ברישיון חופשי) - איזו מהשלוש מובילה
 HERO_IX = {"athens": 0, "thessaloniki": 0, "rhodes": 1, "crete": 0, "mykonos": 0, "santorini": 0, "corfu": 2, "islands": 2}
@@ -268,10 +290,10 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a><a href="{href('kashrut/')}">{te(T('מונחי כשרות', 'Kashrut terms', 'Termes de cacherout'))}</a><a href="{href('info/')}">{te(T('מידע למטייל', 'Travel info', 'Infos pratiques'))}</a><a href="{href('heritage/')}">{te(T('מורשת יהודית', 'Jewish heritage', 'Patrimoine juif'))}</a><a href="{href('blog/')}">{te(T('בלוג', 'Blog', 'Blog'))}</a></div>
 <div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a></div>
 <div><h2>{te(T('אתרים נוספים שלנו', 'More of our sites', 'Nos autres sites'))}</h2><a href="https://kohsher.com/{'' if L == 'he' else L + '/'}">{te(T('KohSher - כשר בתאילנד', 'KohSher - kosher in Thailand', 'KohSher - casher en Thaïlande'))}</a><a href="https://linotrip.com/" hreflang="he">{te(T('LinoTrip - מתכנן טיול לווייטנאם', 'LinoTrip - Vietnam trip planner (Hebrew)', 'LinoTrip - voyage au Vietnam (en hébreu)'))}</a></div>
-</div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><a href="{href('site-info/')}" rel="nofollow">{te(T('פרטי מפעיל', 'Legal notice', 'Mentions légales'))}</a><span>© 2026 GreeKosher</span></nav></div></footer>
+</div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><a href="{href('site-info/')}" rel="nofollow">{te(T('פרטי מפעיל', 'Legal notice', 'Mentions légales'))}</a><button type="button" class="cklink" data-ckreset>{te(T('הגדרות עוגיות', 'Cookie settings', 'Paramètres des cookies'))}</button><span>© 2026 GreeKosher</span></nav></div></footer>
 <nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
 
-<script src="{BASE}/assets/app.js?v={AV}" defer></script>{GYG_SCRIPT if "data-gyg-widget" in body else ""}
+<script src="{BASE}/assets/app.js?v={AV}" defer></script>{gyg_block() if "data-gyg-widget" in body else ""}{CK_RESET}
 </body>
 </html>"""
 
