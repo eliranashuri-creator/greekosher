@@ -5,7 +5,7 @@ from urllib.parse import quote_plus
 from data import T, CONFIG as CFG, DESTS, P as PLACES, CATS, CAT_ICON, STATUS, CHIP, PESACH, SUPERMARKETS, KOSHER_LIST, BASIS
 from data_extra import PHOTOS, BLOG_PHOTOS, HOTELS, EXTRA, TIER, GREEK_NAMES
 import legal
-from attractions import TRIP
+from attractions import TRIP, GYG as GYG_MAP, GYG_LOC
 from content import HERITAGE, INFO, KASHRUT
 from blog import POSTS
 import json as _json
@@ -101,6 +101,35 @@ def car_rental(slug=None):
     """Localrent דרך Travelpayouts, ישר לעמוד היעד."""
     c = LR_CITY.get(slug or "")
     return tp("localrent", "https://localrent.com/en/greece/%s" % (c + "/" if c else ""))
+# GetYourGuide - שותף ישיר (אותו חשבון כמו KohSher). נפתח בשפת העמוד: עברית, אנגלית או צרפתית
+GYG_ID = "VADKSUE"
+GYG_PATH = {"he": "he-il/", "en": "", "fr": "fr-fr/"}
+GYG_LOCALE = {"he": "he-IL", "en": "en-US", "fr": "fr-FR"}
+GYG_CUR = {"he": "ILS", "en": "USD", "fr": "EUR"}
+def gyg_search(q, cmp="greekosher"):
+    return "https://www.getyourguide.com/%ss/?q=%s&partner_id=%s&cmp=%s" % (GYG_PATH[L], quote_plus(q), GYG_ID, cmp)
+def gyg_tour(loc, tid, cmp="greekosher"):
+    return "https://www.getyourguide.com/%s%s/-t%s/?partner_id=%s&cmp=%s" % (GYG_PATH[L], loc, tid, GYG_ID, cmp)
+def gyg_widget(q, n=3):
+    """כרטיסי סיורים של GetYourGuide (תמונה, דירוג ומחיר), לפי חיפוש, בשפה ובמטבע של העמוד."""
+    return ('<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="%s" data-gyg-currency="%s" data-gyg-widget="activities" '
+            'data-gyg-number-of-items="%d" data-gyg-partner-id="%s" data-gyg-q="%s"></div></div>' % (GYG_LOCALE[L], GYG_CUR[L], n, GYG_ID, e(q)))
+def gyg_avail(tid):
+    """כרטיס של סיור מסוים, עם תאריכים פנויים ומחיר."""
+    return ('<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="%s" data-gyg-locale-code="%s" data-gyg-currency="%s" '
+            'data-gyg-widget="availability" data-gyg-variant="horizontal" data-gyg-partner-id="%s"></div></div>' % (tid, GYG_LOCALE[L], GYG_CUR[L], GYG_ID))
+GYG_SCRIPT = '<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="%s"></script>' % GYG_ID
+
+# תמונה אמיתית לכל יעד (מ-PHOTOS, ויקימדיה ברישיון חופשי) - איזו מהשלוש מובילה
+HERO_IX = {"athens": 0, "thessaloniki": 0, "rhodes": 1, "crete": 0, "mykonos": 0, "santorini": 0, "corfu": 2, "islands": 2}
+def hero_photo(slug):
+    ph = PHOTOS.get(slug) or []
+    return ph[min(HERO_IX.get(slug, 0), len(ph) - 1)] if ph else None
+def wm(u, w): return u.replace("/1280px-", "/%dpx-" % w)
+def photo_credit(p):
+    by = p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))
+    return '<a href="%s" %s>%s</a> · %s' % (e(p["src"]), EXT, e(by), lic_link(p["lic"]))
+
 BK_AFF = bool(CFG.get("booking_aid"))
 def aff_btn(u, label, af=True):
     return '<a class="act affb" href="%s" %s>%s%s</a>' % (e(u), SP if af else EXT, te(label), (' <span class="aff">%s</span>' % te(T("שותפים", "affiliate", "affilié"))) if af else "")
@@ -216,7 +245,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 </div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><a href="{href('site-info/')}" rel="nofollow">{te(T('פרטי מפעיל', 'Legal notice', 'Mentions légales'))}</a><span>© 2026 GreeKosher</span></nav></div></footer>
 <nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
 
-<script src="{BASE}/assets/app.js?v={AV}" defer></script>
+<script src="{BASE}/assets/app.js?v={AV}" defer></script>{GYG_SCRIPT if "data-gyg-widget" in body else ""}
 </body>
 </html>"""
 
@@ -378,9 +407,14 @@ def place_ld(p, d):
 
 def chips(d):
     return '<ul class="chips">' + "".join('<li%s>%s</li>' % (' class="warn"' if w else "", te(CHIP[c])) for c, w in d["chips"]) + "</ul>"
+def card_photo(d):
+    p = hero_photo(d["slug"])
+    if not p: return dest_photo(d)
+    return ('<div class="cphoto"><img src="%s" srcset="%s 330w, %s 500w, %s 960w" sizes="(max-width:650px) 92vw, 300px" alt="%s" width="960" height="640" loading="lazy" referrerpolicy="no-referrer"><span class="cbadge">%s</span></div>'
+            % (e(wm(p["u"], 500)), e(wm(p["u"], 330)), e(wm(p["u"], 500)), e(wm(p["u"], 960)), ta(p["alt"]), te(d["area"])))
 def dcard(d):
-    return (f'<a class="card" href="{href("d/%s/" % d["slug"])}" data-type="{d["type"]}" data-names="{e(" ".join([d["name"]["he"], d["name"]["en"], d["name"]["fr"]] + d.get("alt", [])).lower())}">'
-            + dest_photo(d) + f'<div class="cardinfo"><small>{te(d["area"])}</small><h3>{te(d["name"])}</h3><p>{te(d["card"])}</p>{chips(d)}</div></a>')
+    return (f'<a class="card pc" href="{href("d/%s/" % d["slug"])}" data-type="{d["type"]}" data-names="{e(" ".join([d["name"]["he"], d["name"]["en"], d["name"]["fr"]] + d.get("alt", [])).lower())}">'
+            + card_photo(d) + f'<div class="cardinfo"><small>{te(d["area"])}</small><h3>{te(d["name"])}</h3><p>{te(d["card"])}</p>{chips(d)}</div></a>')
 
 def kit(d):
     """שורת "להזמין כבר" ליעד: טיסה, לינה ליד חב״ד, eSIM, הסעה, אטרקציות."""
@@ -407,7 +441,7 @@ def kit(d):
         ("ferry", T("הסעה מהשדה", "Airport transfer", "Transfert aéroport"),
          T("נהג מחכה עם שלט, מחיר קבוע מראש.", "A driver waits with a sign, fixed price.", "Un chauffeur vous attend, prix fixé à l'avance."), kiwitaxi(), "Kiwitaxi", True),
         ("o-attraction", T("אטרקציות וסיורים", "Tours & tickets", "Visites et billets"),
-         T("כרטיסים מראש בלי תור.", "Skip-the-line tickets in advance.", "Billets coupe-file à l'avance."), klook(d["name"]["en"] + " Greece"), "Klook", True),
+         T("כרטיסים מראש בלי תור, עם ביטול חינם ברוב הסיורים.", "Skip-the-line tickets, most with free cancellation.", "Billets coupe-file, la plupart avec annulation gratuite."), gyg_search(d["name"]["en"] + " Greece", "greekosher-kit"), "GetYourGuide", True),
     ]
     return '<div class="kit">' + "".join(
         f'<a class="kitcard" href="{e(u)}" {SP if af else EXT}>{icon(ic)}<span><strong>{te(a)}</strong><small>{te(b)}</small><em>{e(brand)}' + (f' · <span class="aff">{te(T("שותפים", "affiliate", "affilié"))}</span>' if af else "") + '</em></span></a>'
@@ -430,6 +464,9 @@ def home():
             ("o-sim", T("גלישה ו-eSIM", "Data & eSIM", "Internet et eSIM"), T("מהרגע שנוחתים", "From the moment you land", "Dès l'atterrissage"))]
     fhtml = "".join('<li>%s<span><strong>%s</strong><small>%s</small></span></li>' % (icon(ic), te(a), te(b)) for ic, a, b in find)
     n_ok = sum(1 for p in PLACES if p["status"] == "ok")
+    HP = PHOTOS["santorini"][0]
+    n_food = sum(1 for p in PLACES if p["cat"] == "food"); n_chabad = sum(1 for p in PLACES if p["cat"] == "chabad")
+    n_hotels = sum(len(v) for v in HOTELS.values()); n_tours = sum(len(v["list"]) for v in TRIP.values())
     qs = [(t(T("איפה יש אוכל כשר ביוון?", "Where can I find kosher food in Greece?", "Où trouver de la nourriture casher en Grèce ?")),
            t(T("השירות הכשר הקבוע ביוון מרוכז באתונה, בסלוניקי, ברודוס ובכרתים (חרסוניסוס), שבכל אחת מהן יש בית חב״ד ומסעדה כשרה. במיקונוס יש בית חב״ד עונתי. לרוב האיים האחרים מזמינים משלוח מאתונה.",
                  "Regular kosher service in Greece is concentrated in Athens, Thessaloniki, Rhodes and Crete (Hersonissos), each with a Chabad House and a kosher restaurant. Mykonos has a seasonal Chabad House. Most other islands rely on deliveries from Athens.",
@@ -439,15 +476,23 @@ def home():
           (t(T("איך יודעים שהמידע באתר עדכני?", "How do I know the information is current?", "Comment savoir si l'information est à jour ?")),
            t(T("ליד כל מקום מופיעים קישור למקור הרשמי ותאריך הבדיקה האחרון. מקום שיש ספק לגבי ההשגחה שלו לא מופיע באתר.", "Every place shows a link to its official source and the date it was last checked. A place whose supervision is in doubt is not listed.", "Chaque lieu affiche un lien vers sa source officielle et la date de dernière vérification. Un lieu dont la surveillance est douteuse n'est pas publié.")))]
     body = f"""
-<section class="wrap hero" aria-labelledby="h1">
-<div class="intro">
-<h1 id="h1">{te(T('יוון והאיים', 'Greece and the islands', 'La Grèce et les îles'))}<span>{te(T('למטייל הכשר', 'for kosher travellers', 'pour le voyageur casher'))}</span></h1>
-<p>{te(T('בתי חב״ד, מסעדות, מכולות ושבת - ביעד שלכם, במקום אחד.', 'Chabad Houses, restaurants, groceries and Shabbat - for your destination, in one place.', 'Beth Habad, restaurants, épiceries et Chabbat - pour votre destination, au même endroit.'))}</p>
+<section class="wrap phero" aria-labelledby="h1">
+<img class="pbg" src="{e(wm(HP["u"], 1280))}" srcset="{e(wm(HP["u"], 500))} 500w, {e(wm(HP["u"], 960))} 960w, {e(wm(HP["u"], 1280))} 1280w" sizes="(max-width:1240px) 100vw, 1240px" alt="{ta(HP["alt"])}" width="1280" height="853" fetchpriority="high" referrerpolicy="no-referrer">
+<div class="pinner">
+<span class="pkick">{te(T('המדריך למטייל ששומר כשרות', 'The guide for kosher-keeping travellers', 'Le guide du voyageur qui mange casher'))}</span>
+<h1 id="h1">{te(T('יוון כשרה 2027,', 'Kosher Greece 2027,', 'La Grèce casher 2027,'))} <span>{te(T('בלי לחפש איפה לאכול.', 'without hunting for food.', 'sans chercher où manger.'))}</span></h1>
+<p>{te(T('בתי חב״ד, מסעדות כשרות, מלונות במרחק הליכה, שבת וסיורים - לכל יעד, במקום אחד.', 'Chabad Houses, kosher restaurants, hotels within walking distance, Shabbat and tours - for every destination, in one place.', 'Beth Habad, restaurants casher, hôtels à distance de marche, Chabbat et visites - pour chaque destination, au même endroit.'))}</p>
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
-<div class="trustline"><span>{te(T('{n} מקומות ממקור רשמי', '{n} places from official sources', '{n} lieux de source officielle')).replace('{n}', str(n_ok))}</span><span>{te(T('מקור וגוף משגיח לכל מקום', 'Source and supervisor for each place', 'Source et surveillance pour chaque lieu'))}</span><span>{te(UI['updated'])}{fmt_date(UPD)}</span></div>
+<div class="pchips">{"".join('<a href="%s">%s</a>' % (href("d/%s/" % x["slug"]), te(x["name"])) for x in DESTS[:5])}</div>
 </div>
-<figure><img src="{BASE}/assets/img/greek-island-harbour-kosher-travel.webp" srcset="{BASE}/assets/img/greek-island-harbour-kosher-travel-480.webp 480w, {BASE}/assets/img/greek-island-harbour-kosher-travel-720.webp 720w, {BASE}/assets/img/greek-island-harbour-kosher-travel.webp 756w" sizes="(max-width:900px) 92vw, 560px" alt="{ta(T('איור של נמל דייגים באי יווני - טיול כשר ביוון', 'Illustration of a fishing harbour on a Greek island - kosher travel in Greece', "Illustration d'un port de pêche sur une île grecque - voyage casher en Grèce"))}" width="1000" height="667" fetchpriority="high"></figure>
+<small class="pcred">{te(T('צילום', 'Photo', 'Photo'))}: {photo_credit(HP)}</small>
 </section>
+<div class="wrap stats">
+<div><b>{n_food}</b><span>{te(T('מסעדות ומשלוחים כשרים', 'kosher restaurants & deliveries', 'restaurants et livraisons casher'))}</span></div>
+<div><b>{n_chabad}</b><span>{te(T('בתי חב״ד ובתי כנסת', 'Chabad Houses & synagogues', 'Beth Habad et synagogues'))}</span></div>
+<div><b>{n_hotels}</b><span>{te(T('מלונות ליד חב״ד', 'hotels near Chabad', 'hôtels près du Habad'))}</span></div>
+<div><b>{n_tours}</b><span>{te(T('אטרקציות עם הזמנה מראש', 'attractions to book ahead', 'activités à réserver'))}</span></div>
+</div>
 <nav class="wrap quick" aria-label="{te(T('גישה מהירה', 'Quick access', 'Accès rapide'))}">{qhtml}</nav>
 <section class="wrap dest" id="destinations" aria-labelledby="dh">
 <div class="sectionHead"><div><h2 id="dh">{te(T('לאן נוסעים?', 'Where are you going?', 'Où allez-vous ?'))}</h2><p>{te(T('יעד עם שירות כשר קבוע, יעד עונתי, או איים שבהם מתארגנים מראש.', 'Destinations with regular kosher service, seasonal ones, and islands where you plan ahead.', 'Destinations avec service casher régulier, saisonnières, ou îles à organiser à l’avance.'))}</p></div>
@@ -543,15 +588,60 @@ def trip_facts(slug):
     if not tr: return ""
     items = [("seasonal", T("מתי לבוא", "When to go", "Quand partir"), tr["when"]), ("list", T("כמה ימים", "How long", "Combien de jours"), tr["days"]), ("ferry", T("איך מתניידים", "Getting around", "Se déplacer"), tr["move"])]
     return '<div class="facts">' + "".join('<div class="fact">%s<div><strong>%s</strong><p>%s</p></div></div>' % (icon(ic), te(a), te(b)) for ic, a, b in items) + "</div>"
+def gyg_of(slug, i):
+    g = (GYG_MAP.get(slug) or [None] * 99)[i]
+    if g is None: return None, None
+    if isinstance(g, int): return gyg_tour(GYG_LOC[slug], g, "greekosher-attr"), g
+    return gyg_search(g, "greekosher-attr"), None
+def gyg_q(slug, i, a, d):
+    g = (GYG_MAP.get(slug) or [None] * 99)[i]
+    return g if isinstance(g, str) else a["name"]["en"] + " " + d["name"]["en"]
+BOOK_GYG = T("להזמנה ב-GetYourGuide", "Book on GetYourGuide", "Réserver sur GetYourGuide")
 def attractions_html(d):
     tr = TRIP.get(d["slug"])
     if not tr: return ""
     cards = ""
-    for a in tr["list"]:
+    for i, a in enumerate(tr["list"]):
         tip = '<p class="atip">%s %s</p>' % (icon("o-attraction"), te(a["tip"])) if a.get("tip") else ""
-        btn = ('<a class="act" href="%s" %s>%s <span class="aff">%s</span></a>' % (e(klook(a["q"])), SP, te(T("כרטיסים וסיורים", "Tickets & tours", "Billets et visites")), te(T("שותפים", "affiliate", "affilié")))) if a.get("q") else ""
+        u, _ = gyg_of(d["slug"], i)
+        btn = ('<a class="act book" href="%s" %s>%s <span class="aff">%s</span></a>' % (e(u), SP, te(BOOK_GYG), te(T("שותפים", "affiliate", "affilié")))) if u else ""
         cards += f'<article class="attr"><div class="ahead"><h3>{te(a["name"])}</h3><span class="atime">{te(a["time"])}</span></div><p>{te(a["text"])}</p>{tip}{btn}</article>'
-    return f'<section class="psec" id="todo" aria-labelledby="s-do"><h2 id="s-do" class="ich">{icon("o-attraction")}{te(T("מה עושים ב", "Things to do in ", "Que faire à "))}{te(d["name"])}</h2><div class="attrs">{cards}</div></section>'
+    more = f'<p class="amore"><a class="cta pri" href="{href("d/%s/attractions/" % d["slug"])}">{te(T("כל האטרקציות ב", "All attractions in ", "Toutes les activités à "))}{te(d["name"])}</a></p>'
+    return (f'<section class="psec" id="todo" aria-labelledby="s-do"><h2 id="s-do" class="ich">{icon("o-attraction")}{te(T("מה עושים ב", "Things to do in ", "Que faire à "))}{te(d["name"])}</h2><div class="attrs">{cards}</div>'
+            f'<h3 class="gyh">{te(T("סיורים מומלצים ב", "Popular tours in ", "Visites populaires à "))}{te(d["name"])}</h3>{gyg_widget(d["name"]["en"] + " Greece", 3)}{more}</section>')
+
+def attractions_page(d):
+    slug = d["slug"]; tr = TRIP.get(slug)
+    if not tr: return
+    n = len(tr["list"]); nm = t(d["name"])
+    title = t(T("אטרקציות ב%s - %d הדברים הכי שווים לעשות (2027)", "Things to do in %s - the %d best attractions (2027)", "Que faire à %s - les %d meilleures activités (2027)")) % (nm, n)
+    h1 = t(T("אטרקציות ב%s: %d הדברים הכי שווים לעשות", "Things to do in %s: the %d best attractions", "Que faire à %s : les %d meilleures activités")) % (nm, n)
+    names = [t(a["name"]) for a in tr["list"]]
+    answer = t(T("האטרקציות המובילות ב%s הן ", "The top attractions in %s are ", "Les principales activités à %s sont ")) % nm + ", ".join(names[:-1]) + t(T(" ו", " and ", " et ")) + names[-1] + ". " + t(tr["days"])
+    facts = [(T("כמה ימים צריך", "How many days", "Combien de jours"), tr["days"]), (T("מתי לבוא", "When to go", "Quand partir"), tr["when"]), (T("איך מתניידים", "Getting around", "Se déplacer"), tr["move"]),
+             (T("אוכל כשר בדרך", "Kosher food on the way", "Manger casher en route"), T("הארוחות בסיורים המאורגנים לא כשרות. מצטיידים מראש, ואת המקומות הכשרים ביעד מוצאים בעמוד היעד.", "Meals on organised tours are not kosher. Bring your own; kosher options are on the destination page.", "Les repas des excursions ne sont pas casher. Prévoyez vos repas ; les adresses casher sont sur la page destination."))]
+    fhtml = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (te(a), te(b)) for a, b in facts)
+    rows = "".join('<tr><td><a href="#a%d">%s</a></td><td>%s</td></tr>' % (i, te(a["name"]), te(a["time"])) for i, a in enumerate(tr["list"]))
+    secs = ""
+    for i, a in enumerate(tr["list"]):
+        u, tid = gyg_of(slug, i)
+        tip = '<p class="atip">%s %s</p>' % (icon("o-attraction"), te(a["tip"])) if a.get("tip") else ""
+        w = (gyg_avail(tid) if tid else gyg_widget(gyg_q(slug, i, a, d), 1)) if u else ""
+        btn = ('<a class="cta pri" href="%s" %s>%s</a>' % (e(u), SP, te(BOOK_GYG))) if u else ""
+        free = "" if u else '<p class="afree">%s</p>' % te(T("אין צורך בהזמנה מראש - מגיעים בעצמכם.", "No booking needed - just go.", "Pas besoin de réserver - on y va librement."))
+        secs += f'<section class="aitem" id="a{i}"><div class="abody"><h2><span class="anum">{i + 1}</span>{te(a["name"])}</h2><p class="ameta">{te(T("משך", "Time", "Durée"))}: {te(a["time"])}</p><p>{te(a["text"])}</p>{tip}{free}<div class="ctas">{btn}</div></div>{w}</section>'
+    body = f"""{crumb_html([(t(UI['home']), ''), (nm, 'd/%s/' % slug), (t(T('אטרקציות', 'Attractions', 'Activités')), 'd/%s/attractions/' % slug)])}
+<div class="wrap apage">
+<header class="ahero"><div class="eyebrow">{te(d['area'])}</div><h1>{e(h1)}</h1><p class="lead answer">{e(answer)}</p><dl class="afacts">{fhtml}</dl></header>
+<div class="atable"><table><thead><tr><th>{te(T('אטרקציה', 'Attraction', 'Activité'))}</th><th>{te(T('משך', 'Time', 'Durée'))}</th></tr></thead><tbody>{rows}</tbody></table></div>
+{secs}
+<section class="psec" id="more"><h2>{te(T('עוד סיורים ופעילויות ב', 'More tours and activities in ', 'Autres visites et activités à '))}{e(nm)}</h2>{gyg_widget(d['name']['en'] + ' Greece', 6)}<p class="small">{te(UI['sponsored'])}</p></section>
+<p><a class="more" href="{href('d/%s/' % slug)}">{te(T('אוכל כשר, בית חב״ד ומלונות ב', 'Kosher food, Chabad and hotels in ', 'Casher, Beth Habad et hôtels à '))}{e(nm)}</a></p>
+</div>"""
+    ld = [crumbs([(t(UI["home"]), ""), (nm, "d/%s/" % slug), (t(T("אטרקציות", "Attractions", "Activités")), "d/%s/attractions/" % slug)]),
+          {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x} for i, x in enumerate(names)]}]
+    write("d/%s/attractions/" % slug, page("d/%s/attractions/" % slug, title, answer[:155], body, ld))
+
 def heritage_html(slug):
     hs = [h for h in HERITAGE if h["dest"] == slug]
     if not hs: return ""
@@ -590,6 +680,24 @@ def season_note(slug):
     txt, src = SEASON[slug]
     return '<aside class="tipbox warnbox seasonbox"><span class="ic" aria-hidden="true">!</span><p>%s%s</p></aside>' % (te(txt), (' <a href="%s" %s>%s</a>' % (e(src), EXT, te(UI["source"]))) if src else "")
 
+def dest_hero(d, jump):
+    p = hero_photo(d["slug"]); slug = d["slug"]
+    n_food = sum(1 for x in PLACES if x["dest"] == slug and x["cat"] == "food"); n_h = len(HOTELS.get(slug) or []); n_a = len((TRIP.get(slug) or {}).get("list", []))
+    st = []
+    if n_food > 1: st.append(t(T("%d מקומות אוכל", "%d places to eat", "%d adresses pour manger")) % n_food)
+    elif n_food == 1: st.append(t(T("מקום אוכל אחד", "1 place to eat", "1 adresse pour manger")))
+    if n_h: st.append(t(T("%d מלונות ליד חב״ד", "%d hotels near Chabad", "%d hôtels près du Habad")) % n_h)
+    if n_a: st.append(t(T("%d אטרקציות", "%d attractions", "%d activités")) % n_a)
+    stats = "".join('<span>%s</span>' % e(x) for x in st)
+    ctas = ""
+    if n_h: ctas += '<a class="cta pri" href="#hotels">%s</a>' % te(T("מלונות ליד בית חב״ד", "Hotels near Chabad", "Hôtels près du Beth Habad"))
+    if n_a: ctas += '<a class="cta" href="%s">%s</a>' % (href("d/%s/attractions/" % slug), te(T("אטרקציות וסיורים", "Attractions & tours", "Activités et visites")))
+    img = ('<img class="pbg" src="%s" srcset="%s 500w, %s 960w, %s 1280w" sizes="(max-width:1240px) 100vw, 1240px" alt="%s" width="1280" height="853" fetchpriority="high" referrerpolicy="no-referrer">' % (e(wm(p["u"], 1280)), e(wm(p["u"], 500)), e(wm(p["u"], 960)), e(wm(p["u"], 1280)), ta(p["alt"]))) if p else ""
+    cred = ('<small class="pcred">%s: %s</small>' % (te(T("צילום", "Photo", "Photo")), photo_credit(p))) if p else ""
+    return (f'<section class="wrap phero dph"><div class="pinner"><span class="pkick">{te(d["area"])}</span><h1>{te(d["name"])}</h1><p>{te(d["tagline"])}</p>'
+            f'<div class="pstats">{stats}</div><div class="ctas">{ctas}</div></div>{img}{cred}</section>'
+            f'<nav class="wrap jump" aria-label="{te(T("בעמוד", "On this page", "Sur cette page"))}">{jump}</nav>')
+
 def dest_page(d):
     slug = d["slug"]; mine = [p for p in PLACES if p["dest"] == slug]
     secs = ""
@@ -606,7 +714,7 @@ def dest_page(d):
     links = "".join('<a class="pill" href="%s" %s>%s</a>' % (e(u), EXT, te(n)) for n, u in d["links"])
     todo = "".join("<li>%s</li>" % te(x) for x in d["todo"])
     jump = "".join('<a href="#%s">%s</a>' % (c, te(CATS[c])) for c in ["chabad", "food", "shop", "hotel"] if any(p["cat"] == c for p in mine))
-    if HOTELS.get(slug): jump += '<a href="#hotels">%s</a>' % te(T("מלונות", "Hotels", "Hôtels"))
+    if HOTELS.get(slug): jump += '<a href="#hotels">%s</a>' % te(T("מלונות ליד חב״ד", "Hotels near Chabad", "Hôtels près du Habad"))
     if TRIP.get(slug): jump += '<a href="#todo">%s</a>' % te(T("מה עושים", "Things to do", "Que faire"))
     if pes: jump += '<a href="#pesach">%s</a>' % te(T("פסח 2027", "Pesach 2027", "Pessah 2027"))
     others = "".join(dcard(x) for x in DESTS if x["slug"] != slug)[:0]
@@ -619,7 +727,7 @@ def dest_page(d):
     faq_sec = (f'<section class="psec faqs-in" aria-labelledby="s-fq"><h2 id="s-fq">{te(T("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(fq)}</section>') if fq else ""
     desc = d["tagline"][L] + ". " + d["intro"][L][:150].rsplit(" ", 1)[0] + "..."
     body = f"""{crumb_html([(t(UI['home']), ''), (t(d['name']), 'd/%s/' % slug)])}
-<section class="wrap dhero"><div class="intro"><div class="eyebrow">{te(d['area'])}</div><h1>{te(d['name'])}</h1><p class="tagline">{te(d['tagline'])}</p>{chips(d)}<nav class="jump" aria-label="{te(T('בעמוד', 'On this page', 'Sur cette page'))}">{jump}</nav></div>{dest_photo(d, 'photo dphoto', True)}</section>
+{dest_hero(d, jump)}
 <div class="wrap dgrid">
 <div class="dmain">
 <p class="lead">{te(d['intro'])}</p>
@@ -1053,7 +1161,7 @@ def main():
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     for L in LANGS:
         home()
-        for d in DESTS: dest_page(d)
+        for d in DESTS: dest_page(d); attractions_page(d)
         shabbat_page(); blog_pages(); heritage_page(); info_page(); kashrut_page(); products_page(); how_page(); about_page(); join_page(); legal_pages()
     not_found(); llms(); llms_full(); sitemap()
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)

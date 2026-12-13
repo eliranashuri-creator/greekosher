@@ -176,3 +176,16 @@ TRIP = {
         ],
     },
 }
+
+# GetYourGuide לכל אטרקציה, לפי הסדר ב-TRIP: מספר סיור (נבדק באתר GYG) או חיפוש. None = אטרקציה חופשית, בלי הזמנה.
+GYG_LOC = {"athens": "athens-l91"}
+GYG = {
+    "athens": [331161, 450179, 1490225, 1247130, None, "Cape Sounion sunset tour from Athens"],
+    "thessaloniki": ["Thessaloniki walking tour", "Jewish Thessaloniki tour", "Thessaloniki Upper Town tour", None, "Vergina Pella day trip from Thessaloniki"],
+    "rhodes": ["Rhodes Old Town walking tour", None, "Lindos day trip from Rhodes", "Anthony Quinn Bay boat trip", "Symi boat trip from Rhodes"],
+    "crete": ["Knossos Palace ticket", "Spinalonga boat trip", "Chania walking tour", "Samaria Gorge hike", "Balos Gramvousa cruise"],
+    "mykonos": ["Mykonos Town walking tour", None, "Delos guided tour from Mykonos", "Mykonos south coast beach hopping cruise"],
+    "santorini": ["Santorini Oia sunset tour", "Fira to Oia hike", "Santorini caldera cruise", "Akrotiri archaeological site ticket"],
+    "corfu": ["Corfu Old Town walking tour", None, "Paleokastritsa boat tour", "Achilleion Palace Corfu"],
+    "islands": ["Naxos boat tour", "Paros boat tour", "Navagio Blue Caves boat tour", "Melissani Cave tour"],
+}
