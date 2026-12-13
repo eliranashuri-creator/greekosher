@@ -38,6 +38,11 @@ def t(x):
     """מחזיר טקסט בשפה הנוכחית. x הוא dict של T() או מחרוזת."""
     v = x[L] if isinstance(x, dict) else x
     return greek(v) if L == "he" and isinstance(x, dict) else v
+def CL(): return "\u202f: " if L == "fr" else ": "
+def num(x):
+    x = str(x)
+    if L != "fr": return x
+    return x.replace(",", "\u202f").replace(".", ",")
 def e(s): return html.escape(str(s), quote=True)
 def te(x): return e(t(x))
 def ta(x): return e(x[L] if isinstance(x, dict) else x)  # לטקסט alt: בלי תוספת ההגייה
@@ -88,9 +93,8 @@ def flights(dest_code):
     return tp("aviasales", "https://www.aviasales.com/search/TLV%s%s%s2" % (d.strftime("%d%m"), dest_code, r.strftime("%d%m")))
 def yesim():
     return tp("yesim", {"he": "https://yesim.tech/he/country/greece/", "en": "https://yesim.tech/country/greece/", "fr": "https://yesim.tech/fr/country/greece/"}[L])
-def klook(q):
-    lang = {"he": "en-US", "en": "en-US", "fr": "fr"}[L]
-    return tp("klook", "https://www.klook.com/%s/search/result/?query=%s" % (lang, quote_plus(q)))
+def klook(q):  # הוחלף ב-GetYourGuide (שותף ישיר)
+    return gyg_search(q, "greekosher-blog")
 def kiwitaxi(): return tp("kiwitaxi", "https://kiwitaxi.com/%s/greece" % ("fr" if L == "fr" else "en"))
 def booking_near(lat, lon, meters=1500):
     lang = {"he": "he", "en": "en-gb", "fr": "fr"}[L]
@@ -110,15 +114,19 @@ def gyg_search(q, cmp="greekosher"):
     return "https://www.getyourguide.com/%ss/?q=%s&partner_id=%s&cmp=%s" % (GYG_PATH[L], quote_plus(q), GYG_ID, cmp)
 def gyg_tour(loc, tid, cmp="greekosher"):
     return "https://www.getyourguide.com/%s%s/-t%s/?partner_id=%s&cmp=%s" % (GYG_PATH[L], loc, tid, GYG_ID, cmp)
+def GYG_NOTE(): return '<p class="gygnote">%s</p>' % te(T("הצעות של GetYourGuide · קישור שותפים", "Offers from GetYourGuide · affiliate", "Offres GetYourGuide · lien affilié"))
 def gyg_widget(q, n=3):
     """כרטיסי סיורים של GetYourGuide (תמונה, דירוג ומחיר), לפי חיפוש, בשפה ובמטבע של העמוד."""
     return ('<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="%s" data-gyg-currency="%s" data-gyg-widget="activities" '
-            'data-gyg-number-of-items="%d" data-gyg-partner-id="%s" data-gyg-q="%s"></div></div>' % (GYG_LOCALE[L], GYG_CUR[L], n, GYG_ID, e(q)))
+            'data-gyg-number-of-items="%d" data-gyg-partner-id="%s" data-gyg-q="%s"></div>%s</div>' % (GYG_LOCALE[L], GYG_CUR[L], n, GYG_ID, e(q), GYG_NOTE()))
 def gyg_avail(tid):
     """כרטיס של סיור מסוים, עם תאריכים פנויים ומחיר."""
     return ('<div class="gygbox"><div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" data-gyg-tour-id="%s" data-gyg-locale-code="%s" data-gyg-currency="%s" '
-            'data-gyg-widget="availability" data-gyg-variant="horizontal" data-gyg-partner-id="%s"></div></div>' % (tid, GYG_LOCALE[L], GYG_CUR[L], GYG_ID))
-GYG_SCRIPT = '<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="%s"></script>' % GYG_ID
+            'data-gyg-widget="availability" data-gyg-variant="horizontal" data-gyg-partner-id="%s"></div>%s</div>' % (tid, GYG_LOCALE[L], GYG_CUR[L], GYG_ID, GYG_NOTE()))
+# נטען רק כשמתקרבים בגלילה לכרטיס הראשון - חוסך עבודה בטעינה ומונע פנייה ל-GetYourGuide ממי שלא גולל
+GYG_SCRIPT = ("<script>(function(){var b=document.querySelectorAll('[data-gyg-widget]');if(!b.length)return;var done=0;function go(){if(done)return;done=1;var s=document.createElement('script');"
+              "s.src='https://widget.getyourguide.com/dist/pa.umd.production.min.js';s.async=1;s.setAttribute('data-gyg-partner-id','%s');document.body.appendChild(s)}"
+              "if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(x){for(var i=0;i<x.length;i++)if(x[i].isIntersecting){o.disconnect();go();break}},{rootMargin:'900px 0px'});b.forEach(function(n){o.observe(n)})})();</script>") % GYG_ID
 
 # תמונה אמיתית לכל יעד (מ-PHOTOS, ויקימדיה ברישיון חופשי) - איזו מהשלוש מובילה
 HERO_IX = {"athens": 0, "thessaloniki": 0, "rhodes": 1, "crete": 0, "mykonos": 0, "santorini": 0, "corfu": 2, "islands": 2}
@@ -126,9 +134,27 @@ def hero_photo(slug):
     ph = PHOTOS.get(slug) or []
     return ph[min(HERO_IX.get(slug, 0), len(ph) - 1)] if ph else None
 def wm(u, w): return u.replace("/1280px-", "/%dpx-" % w)
+# צילומי ויקימדיה שמאוחסנים אצלנו (src/img/p, הוקטנו ונדחסו ל-WebP) - מהיר יותר ובלי פנייה לשרת חיצוני
+PDIM = json.load(open(os.path.join(ROOT, "src/img/p/dims.json")))
+for _k, _v in PHOTOS.items():
+    for _i, _p in enumerate(_v): _p["key"] = "%s-%d" % (_k, _i)
+def local(p): return p.get("key") in PDIM
+def psrc(p, w):
+    if local(p): return "%s/assets/img/p/%s-%d.webp" % (BASE, p["key"], 500 if w < 500 else w)
+    return wm(p["u"], w)
+def pwh(p):
+    if local(p): return PDIM[p["key"]]
+    return [1280, 853]
+def pimg(p, sizes, cls="", eager=False, ws=(500, 960, 1280), src_w=960):
+    W, H = pwh(p)
+    ref = "" if local(p) else ' referrerpolicy="no-referrer"'
+    return '<img%s src="%s" srcset="%s" sizes="%s" alt="%s" width="%d" height="%d" %s%s>' % (
+        (' class="%s"' % cls) if cls else "", e(psrc(p, src_w)), e(", ".join("%s %dw" % (psrc(p, w), w) for w in ws)), sizes, ta(p["alt"]), W, H,
+        'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"', ref)
+def resized(p): return (" · " + te(T("הוקטנה", "resized", "redimensionnée"))) if local(p) else ""
 def photo_credit(p):
     by = p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))
-    return '<a href="%s" %s>%s</a> · %s' % (e(p["src"]), EXT, e(by), lic_link(p["lic"]))
+    return '<a href="%s" %s>%s</a> · %s%s' % (e(p["src"]), EXT, e(by), lic_link(p["lic"]), resized(p))
 
 BK_AFF = bool(CFG.get("booking_aid"))
 def aff_btn(u, label, af=True):
@@ -376,8 +402,8 @@ def place_card(p, show_dest=False):
     rows = []
     if p.get("who"): rows.append('<p class="who">%s</p>' % te(p["who"]))
     if p.get("level"): rows.append('<p class="lvl">%s</p>' % te(p["level"]))
-    if p.get("sup"): rows.append('<p class="sup"><b>%s:</b> %s</p>' % (te(UI["sup"]), te(p["sup"])))
-    if p.get("hours"): rows.append('<p class="hrs"><b>%s:</b> %s</p>' % (te(UI["hours"]), te(p["hours"])))
+    if p.get("sup"): rows.append('<p class="sup"><b>%s%s</b> %s</p>' % (te(UI["sup"]), CL().rstrip(), te(p["sup"])))
+    if p.get("hours"): rows.append('<p class="hrs"><b>%s%s</b>%s</p>' % (te(UI["hours"]), CL().rstrip(), " " + te(p["hours"])))
     if p.get("info"): rows.append('<p>%s</p>' % te(p["info"]))
     if p.get("addr"): rows.append('<p class="addr" dir="ltr">%s</p>' % e(p["addr"]))
     acts = []
@@ -392,7 +418,7 @@ def place_card(p, show_dest=False):
         d = next(x for x in DESTS if x["slug"] == p["dest"]); dest = '<span class="kind">%s</span>' % te(d["name"])
     return (f'<article class="place" id="{p["id"]}"><div class="phead"><div><div class="pmeta">{dest}{kind}</div><h3>{te(p["name"])}</h3></div>{status_badge(p["status"])}</div>'
             + "".join(rows) + ('<div class="acts">%s</div>' % "".join(acts) if acts else "")
-            + f'<p class="basis"><b>{te(T("על מה זה מבוסס", "Based on", "Sur quoi cela repose"))}:</b> {te(BASIS[p["basis"]])}' + (f'. {te(p["bnote"])}' if p.get("bnote") else "") + '</p>'
+            + f'<p class="basis"><b>{te(T("על מה זה מבוסס", "Based on", "Sur quoi cela repose"))}{CL().rstrip()}</b> {te(BASIS[p["basis"]])}' + (f'. {te(p["bnote"])}' if p.get("bnote") else "") + '</p>'
             + f'<p class="src"><a href="{e(p["src"])}" {EXT}>{te(UI["source"])}</a>' + (f' · <a href="{e(p["src2"][1])}" {EXT}>{te(p["src2"][0])}</a>' if p.get("src2") else "") + f' · {te(UI["checked"])} {fmt_date(p["checked"])}</p></article>')
 
 def place_ld(p, d):
@@ -410,8 +436,7 @@ def chips(d):
 def card_photo(d):
     p = hero_photo(d["slug"])
     if not p: return dest_photo(d)
-    return ('<div class="cphoto"><img src="%s" srcset="%s 330w, %s 500w, %s 960w" sizes="(max-width:650px) 92vw, 300px" alt="%s" width="960" height="640" loading="lazy" referrerpolicy="no-referrer"><span class="cbadge">%s</span></div>'
-            % (e(wm(p["u"], 500)), e(wm(p["u"], 330)), e(wm(p["u"], 500)), e(wm(p["u"], 960)), ta(p["alt"]), te(d["area"])))
+    return '<div class="cphoto">%s<span class="cbadge">%s</span></div>' % (pimg(p, "(max-width:650px) 92vw, 300px", ws=(500, 960), src_w=500), te(d["area"]))
 def dcard(d):
     return (f'<a class="card pc" href="{href("d/%s/" % d["slug"])}" data-type="{d["type"]}" data-names="{e(" ".join([d["name"]["he"], d["name"]["en"], d["name"]["fr"]] + d.get("alt", [])).lower())}">'
             + card_photo(d) + f'<div class="cardinfo"><small>{te(d["area"])}</small><h3>{te(d["name"])}</h3><p>{te(d["card"])}</p>{chips(d)}</div></a>')
@@ -477,7 +502,7 @@ def home():
            t(T("ליד כל מקום מופיעים קישור למקור הרשמי ותאריך הבדיקה האחרון. מקום שיש ספק לגבי ההשגחה שלו לא מופיע באתר.", "Every place shows a link to its official source and the date it was last checked. A place whose supervision is in doubt is not listed.", "Chaque lieu affiche un lien vers sa source officielle et la date de dernière vérification. Un lieu dont la surveillance est douteuse n'est pas publié.")))]
     body = f"""
 <section class="wrap phero" aria-labelledby="h1">
-<img class="pbg" src="{e(wm(HP["u"], 1280))}" srcset="{e(wm(HP["u"], 500))} 500w, {e(wm(HP["u"], 960))} 960w, {e(wm(HP["u"], 1280))} 1280w" sizes="(max-width:1240px) 100vw, 1240px" alt="{ta(HP["alt"])}" width="1280" height="853" fetchpriority="high" referrerpolicy="no-referrer">
+{pimg(HP, "(max-width:1240px) 100vw, 1240px", "pbg", eager=True)}
 <div class="pinner">
 <span class="pkick">{te(T('המדריך למטייל ששומר כשרות', 'The guide for kosher-keeping travellers', 'Le guide du voyageur qui mange casher'))}</span>
 <h1 id="h1">{te(T('יוון כשרה 2027,', 'Kosher Greece 2027,', 'La Grèce casher 2027,'))} <span>{te(T('בלי לחפש איפה לאכול.', 'without hunting for food.', 'sans chercher où manger.'))}</span></h1>
@@ -485,13 +510,13 @@ def home():
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
 <div class="pchips">{"".join('<a href="%s">%s</a>' % (href("d/%s/" % x["slug"]), te(x["name"])) for x in DESTS[:5])}</div>
 </div>
-<small class="pcred">{te(T('צילום', 'Photo', 'Photo'))}: {photo_credit(HP)}</small>
+<small class="pcred">{te(T('צילום', 'Photo', 'Photo'))}{CL()}{photo_credit(HP)}</small>
 </section>
 <div class="wrap stats">
 <div><b>{n_food}</b><span>{te(T('מסעדות ומשלוחים כשרים', 'kosher restaurants & deliveries', 'restaurants et livraisons casher'))}</span></div>
 <div><b>{n_chabad}</b><span>{te(T('בתי חב״ד ובתי כנסת', 'Chabad Houses & synagogues', 'Beth Habad et synagogues'))}</span></div>
 <div><b>{n_hotels}</b><span>{te(T('מלונות ליד חב״ד', 'hotels near Chabad', 'hôtels près du Habad'))}</span></div>
-<div><b>{n_tours}</b><span>{te(T('אטרקציות עם הזמנה מראש', 'attractions to book ahead', 'activités à réserver'))}</span></div>
+<div><b>{n_tours}</b><span>{te(T('אטרקציות וסיורים מומלצים', 'recommended attractions & tours', 'activités et visites conseillées'))}</span></div>
 </div>
 <nav class="wrap quick" aria-label="{te(T('גישה מהירה', 'Quick access', 'Accès rapide'))}">{qhtml}</nav>
 <section class="wrap dest" id="destinations" aria-labelledby="dh">
@@ -551,6 +576,7 @@ LIC_URL = {"CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/", "C
            "CC BY-SA 3.0 de": "https://creativecommons.org/licenses/by-sa/3.0/de/", "CC BY-SA 3.0 gr": "https://creativecommons.org/licenses/by-sa/3.0/gr/"}
 def lic_link(lic):
     u = LIC_URL.get(lic)
+    if lic == "Public domain": return te(T("נחלת הכלל", "Public domain", "Domaine public"))
     return ('<a href="%s" %s>%s</a>' % (u, EXT, e(lic))) if u else e(lic)
 def booking_hotel(slug):
     lang = {"he": "he", "en": "en-gb", "fr": "fr"}[L]
@@ -558,8 +584,8 @@ def booking_hotel(slug):
 def gallery(slug):
     ph = PHOTOS.get(slug) or []
     if not ph: return ""
-    figs = "".join('<figure><img src="%s" srcset="%s 330w, %s 500w, %s 960w" sizes="(max-width:650px) 92vw, 300px" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
-                   % (e(p["u"].replace("/1280px-", "/960px-")), e(p["u"].replace("/1280px-", "/330px-")), e(p["u"].replace("/1280px-", "/500px-")), e(p["u"].replace("/1280px-", "/960px-")), ta(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(p["lic"])) for p in ph)
+    figs = "".join('<figure>%s<figcaption>%s · <a href="%s" %s>%s</a> · %s%s</figcaption></figure>'
+                   % (pimg(p, "(max-width:650px) 92vw, 300px", ws=(500, 960), src_w=500), te(p["alt"]), e(p["src"]), EXT, e(p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(p["lic"]), resized(p)) for p in ph)
     return '<div class="gallery">%s</div>' % figs
 def dist_label(m):
     if m == 0: return t(T("בתוך המלון", "Inside the hotel", "Dans l'hôtel"))
@@ -574,7 +600,7 @@ def hotel_cards(slug):
         stars = ('<span class="stars" aria-label="%d stars">%s</span>' % (h["stars"], "★" * h["stars"])) if h["stars"] else ""
         note = '<p class="hnote">%s</p>' % te(h["note"]) if h["note"] else ""
         cards += (f'<article class="hotel"><div class="hhead"><span class="tier t-{h["tier"]}">{icon({"budget": "budget", "mid": "mid", "lux": "luxury"}[h["tier"]])}{te(TIER[h["tier"]])}</span>{stars}</div>'
-                  f'<h3>{e(h["name"])}</h3><p class="hmeta"><span>{icon("o-distance")}{e(dist_label(h["dist"]))}</span><span>Booking {e(h["score"])} ({e(h["reviews"])})</span></p>{note}' + (f'<div class="acts">{walk}</div>' if walk else "")
+                  f'<h3>{e(h["name"])}</h3><p class="hmeta"><span>{icon("o-distance")}{e(dist_label(h["dist"]))}</span><span>Booking {e(num(h["score"]))} ({e(num(h["reviews"]))})</span></p>{note}' + (f'<div class="acts">{walk}</div>' if walk else "")
                   + f'<div class="hbtn"><a class="solid sm" href="{e(booking_hotel(h["slug"]))}" {SP if BK_AFF else EXT}>{te(T("למחירים וזמינות", "Prices & availability", "Prix et disponibilités"))}</a>' + (f'<span class="aff">{te(T("קישור שותפים", "Affiliate link", "Lien affilié"))}</span>' if BK_AFF else "") + '</div></article>')
     return (f'<section class="psec" id="hotels" aria-labelledby="s-ho"><h2 id="s-ho" class="ich">{icon("o-hotel")}{te(T("מלונות ליד בית חב״ד", "Hotels near the Chabad House", "Hôtels près du Beth Habad"))}</h2>'
             f'<p>{te(T("מלונות במרחק הליכה מבית חב״ד, לפי רמת מחיר. המרחק בקו אווירי לפי Booking. בכל מלון יש קישור למסלול הליכה בפועל עד בית חב״ד, עם זמן הליכה ועליות. בודקים אותו בשני הכיוונים לפני שמזמינים. הציונים נבדקו ב-", "Hotels within walking distance of the Chabad House, by price level. Distances are straight-line per Booking; each hotel links to the actual walking route to Chabad, with walking time and climbs - check it both ways before booking. Scores checked on ", "Hôtels à distance de marche du Beth Habad, par niveau de prix. Distances à vol d’oiseau selon Booking ; chaque hôtel renvoie à l’itinéraire réel à pied jusqu’au Beth Habad, avec durée et montées - vérifiez-le dans les deux sens avant de réserver. Notes relevées le "))}{fmt_date(UPD)}.</p>'
@@ -610,6 +636,10 @@ def attractions_html(d):
     return (f'<section class="psec" id="todo" aria-labelledby="s-do"><h2 id="s-do" class="ich">{icon("o-attraction")}{te(T("מה עושים ב", "Things to do in ", "Que faire à "))}{te(d["name"])}</h2><div class="attrs">{cards}</div>'
             f'<h3 class="gyh">{te(T("סיורים מומלצים ב", "Popular tours in ", "Visites populaires à "))}{te(d["name"])}</h3>{gyg_widget(d["name"]["en"] + " Greece", 3)}{more}</section>')
 
+ATTR_HERO = {"athens": 2, "thessaloniki": 1, "rhodes": 1, "crete": 1, "mykonos": 2, "santorini": 2, "corfu": 0, "islands": 0}
+FREE_PH = {("thessaloniki", 3): 2, ("rhodes", 1): 2, ("mykonos", 1): 1, ("corfu", 1): 1}
+def fig(p, sizes, cls, eager=False):
+    return '<figure class="%s">%s<figcaption>%s%s%s</figcaption></figure>' % (cls, pimg(p, sizes, eager=eager), te(T("צילום", "Photo", "Photo")), CL(), photo_credit(p))
 def attractions_page(d):
     slug = d["slug"]; tr = TRIP.get(slug)
     if not tr: return
@@ -617,7 +647,8 @@ def attractions_page(d):
     title = t(T("אטרקציות ב%s - %d הדברים הכי שווים לעשות (2027)", "Things to do in %s - the %d best attractions (2027)", "Que faire à %s - les %d meilleures activités (2027)")) % (nm, n)
     h1 = t(T("אטרקציות ב%s: %d הדברים הכי שווים לעשות", "Things to do in %s: the %d best attractions", "Que faire à %s : les %d meilleures activités")) % (nm, n)
     names = [t(a["name"]) for a in tr["list"]]
-    answer = t(T("האטרקציות המובילות ב%s הן ", "The top attractions in %s are ", "Les principales activités à %s sont ")) % nm + ", ".join(names[:-1]) + t(T(" ו", " and ", " et ")) + names[-1] + ". " + t(tr["days"])
+    lnames = [re.sub(r"^(The|La|Le|Les|L')\b", lambda m: m.group(1).lower(), x) for x in names]
+    answer = t(T("האטרקציות המובילות ב%s: ", "Top things to do in %s: ", "Les incontournables à %s : ")) % nm + ", ".join(lnames[:-1]) + t(T(" ו", " and ", " et ")) + lnames[-1] + ". " + t(tr["days"])
     facts = [(T("כמה ימים צריך", "How many days", "Combien de jours"), tr["days"]), (T("מתי לבוא", "When to go", "Quand partir"), tr["when"]), (T("איך מתניידים", "Getting around", "Se déplacer"), tr["move"]),
              (T("אוכל כשר בדרך", "Kosher food on the way", "Manger casher en route"), T("הארוחות בסיורים המאורגנים לא כשרות. מצטיידים מראש, ואת המקומות הכשרים ביעד מוצאים בעמוד היעד.", "Meals on organised tours are not kosher. Bring your own; kosher options are on the destination page.", "Les repas des excursions ne sont pas casher. Prévoyez vos repas ; les adresses casher sont sur la page destination."))]
     fhtml = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (te(a), te(b)) for a, b in facts)
@@ -629,10 +660,11 @@ def attractions_page(d):
         w = (gyg_avail(tid) if tid else gyg_widget(gyg_q(slug, i, a, d), 1)) if u else ""
         btn = ('<a class="cta pri" href="%s" %s>%s</a>' % (e(u), SP, te(BOOK_GYG))) if u else ""
         free = "" if u else '<p class="afree">%s</p>' % te(T("אין צורך בהזמנה מראש - מגיעים בעצמכם.", "No booking needed - just go.", "Pas besoin de réserver - on y va librement."))
-        secs += f'<section class="aitem" id="a{i}"><div class="abody"><h2><span class="anum">{i + 1}</span>{te(a["name"])}</h2><p class="ameta">{te(T("משך", "Time", "Durée"))}: {te(a["time"])}</p><p>{te(a["text"])}</p>{tip}{free}<div class="ctas">{btn}</div></div>{w}</section>'
+        if not u and (slug, i) in FREE_PH: w = fig(PHOTOS[slug][FREE_PH[(slug, i)]], "(max-width:860px) 92vw, 460px", "aphoto")
+        secs += f'<section class="aitem" id="a{i}"><div class="abody"><h2><span class="anum">{i + 1}</span>{te(a["name"])}</h2><p class="ameta">{te(T("משך", "Time", "Durée"))}{CL()}{te(a["time"])}</p><p>{te(a["text"])}</p>{tip}{free}<div class="ctas">{btn}</div></div>{w}</section>'
     body = f"""{crumb_html([(t(UI['home']), ''), (nm, 'd/%s/' % slug), (t(T('אטרקציות', 'Attractions', 'Activités')), 'd/%s/attractions/' % slug)])}
 <div class="wrap apage">
-<header class="ahero"><div class="eyebrow">{te(d['area'])}</div><h1>{e(h1)}</h1><p class="lead answer">{e(answer)}</p><dl class="afacts">{fhtml}</dl></header>
+<header class="ahero"><div class="eyebrow">{te(d['area'])}</div><h1>{e(h1)}</h1><p class="lead answer">{e(answer)}</p>{fig(PHOTOS[slug][ATTR_HERO[slug]], "(max-width:1240px) 100vw, 1240px", "abanner", eager=True) if PHOTOS.get(slug) else ""}<dl class="afacts">{fhtml}</dl></header>
 <div class="atable"><table><thead><tr><th>{te(T('אטרקציה', 'Attraction', 'Activité'))}</th><th>{te(T('משך', 'Time', 'Durée'))}</th></tr></thead><tbody>{rows}</tbody></table></div>
 {secs}
 <section class="psec" id="more"><h2>{te(T('עוד סיורים ופעילויות ב', 'More tours and activities in ', 'Autres visites et activités à '))}{e(nm)}</h2>{gyg_widget(d['name']['en'] + ' Greece', 6)}<p class="small">{te(UI['sponsored'])}</p></section>
@@ -645,7 +677,7 @@ def attractions_page(d):
 def heritage_html(slug):
     hs = [h for h in HERITAGE if h["dest"] == slug]
     if not hs: return ""
-    cards = "".join(f'<article class="place"><h3>{te(h["name"])}</h3><p>{te(h["text"])}</p>' + (f'<p class="hrs"><b>{te(UI["hours"])}:</b> {te(h["hours"])}</p>' if h.get("hours") else "") + f'<p class="addr" dir="ltr">{e(h["addr"])}</p><div class="acts"><a class="act" href="{e(gmaps(h["addr"]))}" {EXT}>{te(UI["map"])}</a></div><p class="src"><a href="{e(h["src"])}" {EXT}>{te(UI["source"])}</a></p></article>' for h in hs)
+    cards = "".join(f'<article class="place"><h3>{te(h["name"])}</h3><p>{te(h["text"])}</p>' + (f'<p class="hrs"><b>{te(UI["hours"])}{CL().rstrip()}</b> {te(h["hours"])}</p>' if h.get("hours") else "") + f'<p class="addr" dir="ltr">{e(h["addr"])}</p><div class="acts"><a class="act" href="{e(gmaps(h["addr"]))}" {EXT}>{te(UI["map"])}</a></div><p class="src"><a href="{e(h["src"])}" {EXT}>{te(UI["source"])}</a></p></article>' for h in hs)
     return f'<section class="psec" id="heritage" aria-labelledby="s-he"><h2 id="s-he" class="ich">{icon("synagogue")}{te(T("מורשת יהודית", "Jewish heritage", "Patrimoine juif"))}</h2><div class="plist">{cards}</div><p><a class="more" href="{href("heritage/")}">{te(T("כל אתרי המורשת היהודית ביוון", "All Jewish heritage sites in Greece", "Tous les sites du patrimoine juif en Grèce"))}</a></p></section>'
 ZLOC = {"athens": 29, "thessaloniki": 978, "rhodes": 935, "crete": 936, "mykonos": 1623, "santorini": 1387, "corfu": 1075}
 def zlink(slug):
@@ -692,8 +724,8 @@ def dest_hero(d, jump):
     ctas = ""
     if n_h: ctas += '<a class="cta pri" href="#hotels">%s</a>' % te(T("מלונות ליד בית חב״ד", "Hotels near Chabad", "Hôtels près du Beth Habad"))
     if n_a: ctas += '<a class="cta" href="%s">%s</a>' % (href("d/%s/attractions/" % slug), te(T("אטרקציות וסיורים", "Attractions & tours", "Activités et visites")))
-    img = ('<img class="pbg" src="%s" srcset="%s 500w, %s 960w, %s 1280w" sizes="(max-width:1240px) 100vw, 1240px" alt="%s" width="1280" height="853" fetchpriority="high" referrerpolicy="no-referrer">' % (e(wm(p["u"], 1280)), e(wm(p["u"], 500)), e(wm(p["u"], 960)), e(wm(p["u"], 1280)), ta(p["alt"]))) if p else ""
-    cred = ('<small class="pcred">%s: %s</small>' % (te(T("צילום", "Photo", "Photo")), photo_credit(p))) if p else ""
+    img = pimg(p, "(max-width:1240px) 100vw, 1240px", "pbg", eager=True) if p else ""
+    cred = ('<small class="pcred">%s%s%s</small>' % (te(T("צילום", "Photo", "Photo")), CL(), photo_credit(p))) if p else ""
     return (f'<section class="wrap phero dph"><div class="pinner"><span class="pkick">{te(d["area"])}</span><h1>{te(d["name"])}</h1><p>{te(d["tagline"])}</p>'
             f'<div class="pstats">{stats}</div><div class="ctas">{ctas}</div></div>{img}{cred}</section>'
             f'<nav class="wrap jump" aria-label="{te(T("בעמוד", "On this page", "Sur cette page"))}">{jump}</nav>')
@@ -770,7 +802,7 @@ def heritage_page():
         if not hs: continue
         inner += '<h2><a href="%s">%s</a></h2><div class="plist">' % (href("d/%s/" % d["slug"]), te(d["name"]))
         for h in hs:
-            inner += f'<article class="place"><h3>{te(h["name"])}</h3><p>{te(h["text"])}</p>' + (f'<p class="hrs"><b>{te(UI["hours"])}:</b> {te(h["hours"])}</p>' if h.get("hours") else "") + f'<p class="addr" dir="ltr">{e(h["addr"])}</p><div class="acts"><a class="act" href="{e(gmaps(h["addr"]))}" {EXT}>{te(UI["map"])}</a></div><p class="src"><a href="{e(h["src"])}" {EXT}>{te(UI["source"])}</a> · {te(UI["checked"])} {fmt_date(UPD)}</p></article>'
+            inner += f'<article class="place"><h3>{te(h["name"])}</h3><p>{te(h["text"])}</p>' + (f'<p class="hrs"><b>{te(UI["hours"])}{CL().rstrip()}</b> {te(h["hours"])}</p>' if h.get("hours") else "") + f'<p class="addr" dir="ltr">{e(h["addr"])}</p><div class="acts"><a class="act" href="{e(gmaps(h["addr"]))}" {EXT}>{te(UI["map"])}</a></div><p class="src"><a href="{e(h["src"])}" {EXT}>{te(UI["source"])}</a> · {te(UI["checked"])} {fmt_date(UPD)}</p></article>'
         inner += "</div>"
         row = [aff_btn(klook(d["name"]["en"] + " walking tour"), T("סיורים מודרכים ב%s" % d["name"]["he"], "Guided tours in %s" % d["name"]["en"], "Visites guidées à %s" % d["name"]["fr"]))]
         if chabad_of(d["slug"]):
@@ -829,9 +861,9 @@ def render_blocks(blocks):
                 "".join("<tr>%s</tr>" % "".join(("<th scope=\"row\">%s</th>" if i == 0 else "<td>%s</td>") % te(c) for i, c in enumerate(r)) for r in rows))
         elif kind == "photo":
             ph = BLOG_PHOTOS[v] if isinstance(v, str) else PHOTOS[v[0]][v[1]]
-            h += ('<figure class="pphoto"><img src="%s" srcset="%s 500w, %s 960w, %s 1280w" sizes="(max-width:900px) 92vw, 860px" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
-                  % (e(ph["u"].replace("/1280px-", "/960px-")), e(ph["u"].replace("/1280px-", "/500px-")), e(ph["u"].replace("/1280px-", "/960px-")), e(ph["u"]), ta(ph["alt"]), te(ph["alt"]), e(ph["src"]), EXT,
-                     e(ph["by"] if ph["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(ph["lic"])))
+            h += ('<figure class="pphoto">%s<figcaption>%s · <a href="%s" %s>%s</a> · %s%s</figcaption></figure>'
+                  % (pimg(ph, "(max-width:900px) 92vw, 860px"), te(ph["alt"]), e(ph["src"]), EXT,
+                     e(ph["by"] if ph["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(ph["lic"]), resized(ph)))
         elif kind == "faq":
             n += 1
             qs = [(t(q), t(a)) for q, a in v]
@@ -870,7 +902,7 @@ def post_img(p, big=False):
 def postkit(p):
     d = next((x for x in DESTS if x["slug"] == p.get("dest")), None)
     if not d: return ""
-    return (f'<section class="postkit" aria-labelledby="pk-{p["slug"]}"><h2 id="pk-{p["slug"]}">{te(T("לתכנן את הטיול", "Plan the trip", "Préparer le voyage"))}: {te(d["name"])}</h2>{kit(d)}'
+    return (f'<section class="postkit" aria-labelledby="pk-{p["slug"]}"><h2 id="pk-{p["slug"]}">{te(T("לתכנן את הטיול", "Plan the trip", "Préparer le voyage"))}{CL()}{te(d["name"])}</h2>{kit(d)}'
             f'<p class="small">{te(UI["sponsored"])} <a href="{href("disclosure/")}">{te(T("גילוי נאות", "Disclosure", "Transparence"))}</a></p></section>')
 
 def toc_after_box(h, toc):
@@ -977,10 +1009,10 @@ def credits_page():
     rows = ""
     for d in DESTS:
         for p in PHOTOS.get(d["slug"], []):
-            rows += '<li><strong>%s</strong> - %s: <a href="%s" %s>%s</a> · %s</li>' % (te(d["name"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"]), lic_link(p["lic"]))
+            rows += '<li><strong>%s</strong> - %s%s<a href="%s" %s>%s</a> · %s%s</li>' % (te(d["name"]), te(p["alt"]), CL(), e(p["src"]), EXT, e(p["by"]), lic_link(p["lic"]), resized(p))
     for p in BLOG_PHOTOS.values():
-        rows += '<li><strong>%s</strong> - %s: <a href="%s" %s>%s</a> · %s</li>' % (te(T("בלוג", "Blog", "Blog")), te(p["alt"]), e(p["src"]), EXT, e(p["by"]), lic_link(p["lic"]))
-    inner = ('<h2>%s</h2><p>%s</p><ul class="bylist">%s</ul>' % (te(T("צילומים", "Photos", "Photos")), te(T("הצילומים בעמודי היעדים ובבלוג נלקחו מוויקימדיה קומונס ומוצגים בלי שינוי, לפי הרישיון של כל אחד מהם.", "Photos on destination pages and in the blog come from Wikimedia Commons and are shown unmodified under each one's licence.", "Les photos des pages destinations et du blog proviennent de Wikimedia Commons et sont présentées sans modification, selon leur licence.")), rows)
+        rows += '<li><strong>%s</strong> - %s%s<a href="%s" %s>%s</a> · %s</li>' % (te(T("בלוג", "Blog", "Blog")), te(p["alt"]), CL(), e(p["src"]), EXT, e(p["by"]), lic_link(p["lic"]))
+    inner = ('<h2>%s</h2><p>%s</p><ul class="bylist">%s</ul>' % (te(T("צילומים", "Photos", "Photos")), te(T("הצילומים בעמודי היעדים ובבלוג נלקחו מוויקימדיה קומונס ומוצגים לפי הרישיון של כל אחד מהם. צילומים שמאוחסנים באתר עצמו הוקטנו ונשמרו בפורמט WebP כדי שהעמודים ייטענו מהר, ומסומנים \"הוקטנה\". מעבר לזה לא נעשה בהם שום שינוי. השאר מוצגים בלי שינוי.", "Photos on destination pages and in the blog come from Wikimedia Commons and are used under each one's licence. Photos hosted on this site were resized and saved as WebP so pages load quickly, and are marked \"resized\". No other changes were made. The rest are shown unmodified.", "Les photos des pages destinations et du blog proviennent de Wikimedia Commons et sont utilisées selon leur licence. Celles hébergées sur ce site ont été redimensionnées et enregistrées en WebP pour un chargement rapide, et portent la mention « redimensionnée ». Aucune autre modification n'a été faite. Les autres sont présentées sans modification.")), rows)
              + '<h2>%s</h2><p>%s</p>' % (te(T("איורים ואייקונים", "Illustrations and icons", "Illustrations et icônes")), te(T("האיורים, האייקונים והלוגו נוצרו במיוחד עבור GreeKosher.", "Illustrations, icons and the logo were created for GreeKosher.", "Les illustrations, icônes et le logo ont été créés pour GreeKosher.")))
              + '<h2>%s</h2><p>%s <a href="%s/assets/fonts/OFL.txt">SIL Open Font License 1.1</a>.</p>' % (te(T("גופנים", "Fonts", "Polices")), te(T("Heebo ו-Frank Ruhl Libre, ברישיון", "Heebo and Frank Ruhl Libre, under the", "Heebo et Frank Ruhl Libre, sous")), BASE)
              + '<h2>%s</h2><p>%s</p>' % (te(T("מקורות מידע", "Data sources", "Sources")), te(T("פרטי המקומות נלקחו מאתרי בתי חב״ד ביוון, מהגופים המשגיחים ומאתרי העסקים עצמם. לכל מקום יש קישור למקור שלו.", "Place details come from the Chabad Houses of Greece, supervising bodies and the businesses' own sites. Each place links to its source.", "Les informations proviennent des Beth Habad de Grèce, des organismes de surveillance et des sites des établissements. Chaque lieu renvoie à sa source.")))
@@ -1112,7 +1144,7 @@ def llms_full():
                 hd, rows = v
                 out += ["| " + " | ".join(E(c) for c in hd) + " |", "|" + "---|" * len(hd)] + ["| " + " | ".join(E(c) for c in r) + " |" for r in rows]
             elif kind == "faq": out += ["", "#### FAQ"] + ["Q: %s\nA: %s" % (E(q), E(a)) for q, a in v]
-    out += ["", "## Affiliate disclosure", "Some links on GreeKosher are affiliate links (Travelpayouts network: Aviasales, Yesim, Klook, Kiwitaxi, Localrent). Listings and their order do not depend on commissions. Contact: " + CFG["contact_email"]]
+    out += ["", "## Affiliate disclosure", "Some links on GreeKosher are affiliate links (GetYourGuide partner programme for tours and attractions; Travelpayouts network for Aviasales, Yesim, Kiwitaxi, Localrent). Listings and their order do not depend on commissions. Contact: " + CFG["contact_email"]]
     open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(out))
 
 def page_images(p, l):

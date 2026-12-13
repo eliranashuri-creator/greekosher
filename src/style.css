@@ -464,3 +464,10 @@ nav.wrap.jump{margin-top:14px}
 @media(max-width:960px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.aitem{grid-template-columns:1fr}}
 @media(max-width:650px){.phero{border-radius:20px;min-height:480px;margin-top:12px}.pinner{padding:20px}.phero .search button{padding-inline:12px}.afacts{grid-template-columns:1fr}.stats div{padding:12px 8px}.stats span{font-size:13px}.pcred{font-size:10px}}
 .hotel .solid.sm{background:var(--clay)}.hotel .solid.sm:hover{filter:brightness(1.08);background:var(--clay)}
+.gygnote{margin:.4rem 0 0;font-size:13px;color:var(--ink-2)}
+.abanner,.aphoto{margin:18px 0 6px}
+.abanner img{display:block;width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;border-radius:var(--soft);background:var(--foam)}
+.aphoto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--soft);background:var(--foam)}
+.abanner figcaption,.aphoto figcaption{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.abanner figcaption a,.aphoto figcaption a{text-decoration:underline}
+@media(max-width:650px){.abanner img{aspect-ratio:16/10}}
