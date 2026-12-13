@@ -189,8 +189,8 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}">
 <meta property="og:image" content="{e(og or URL + '/assets/img/greekosher-kosher-travel-greece.jpg')}"><meta property="og:image:width" content="{960 if og and 'kosher-travel-' in og else 1600 if og and '/blog/' in og else 1200}"><meta property="og:image:height" content="{589 if og and 'kosher-travel-' in og else 982 if og and '/blog/' in og else 630}">
 <meta name="twitter:card" content="summary_large_image"><meta name="msvalidate.01" content="AEF3B3418CF99A9C8C7B3C2B02ECC482">
-<link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="icon" href="{BASE}/assets/img/favicon-64.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="{BASE}/assets/img/apple-touch-icon.png">
+<link rel="icon" href="{BASE}/favicon.ico?v=k2" sizes="48x48"><link rel="icon" href="{BASE}/assets/img/favicon-64.png?v=k2" type="image/png" sizes="64x64"><link rel="icon" href="{BASE}/assets/img/icon-512.png?v=k2" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="{BASE}/assets/img/apple-touch-icon.png?v=k2">
 <link rel="preload" href="{BASE}/assets/fonts/heebo-he.woff2" as="font" type="font/woff2" crossorigin>
 <style>{INLINE_CSS}</style>
 <link rel="alternate" type="text/plain" title="LLM summary" href="{URL}/llms.txt">
