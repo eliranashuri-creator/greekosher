@@ -176,9 +176,9 @@ DESTS = [
         "card": T("העיר הלבנה, טחנות הרוח וחופי הדרום", "The white town, the windmills and the south beaches", "La ville blanche, les moulins et les plages du sud"),
         "tagline": T("בית חב״ד עונתי", "A seasonal Chabad House", "Un Beth Habad saisonnier"),
         "intro": T(
-            "במיקונוס פועל בית חב״ד עונתי, שנפתח לקראת פסח ופעיל בקיץ. יש בו תפילות, סעודות שבת ואוכל כשר. מחוץ לעונה אין שירות קבוע, ולכן כדאי לבדוק מול הבית לפני שמתכננים.",
-            "Mykonos has a seasonal Chabad House that opens ahead of Pesach and runs through the summer, with prayers, Shabbat meals and kosher food. Outside the season there is no regular service, so check with them before you plan.",
-            "Mykonos a un Beth Habad saisonnier qui ouvre avant Pessah et fonctionne l'été, avec offices, repas de Chabbat et nourriture casher. Hors saison, il n'y a pas de service régulier : vérifiez avec eux avant de planifier."),
+            "במיקונוס פועל בית חב״ד עונתי, שפתוח בדרך כלל מפסח ועד אחרי סוכות. יש בו תפילות, ארוחות ערב באיסוף או במשלוח ואוכל לשבת בהזמנה. מסעדה כשרה אין באי. מחוץ לעונה אין שירות קבוע, ולכן כדאי לבדוק מול הבית לפני שמתכננים.",
+            "Mykonos has a seasonal Chabad House generally open from Pesach until after Sukkot, with prayers, dinners for pickup or delivery and Shabbat food to order. There is no kosher restaurant on the island. Outside the season there is no regular service, so check with them before you plan.",
+            "Mykonos a un Beth Habad saisonnier généralement ouvert de Pessah à l'après-Souccot, avec offices, dîners à emporter ou livrés et repas de Chabbat sur commande. Il n'y a pas de restaurant casher sur l'île. Hors saison, il n'y a pas de service régulier : vérifiez avec eux avant de planifier."),
         "todo": [
             T("טחנות הרוח של קאטו מילי", "The Kato Mili windmills", "Les moulins de Kato Mili"),
             T("ונציה הקטנה בשקיעה", "Little Venice at sunset", "La Petite Venise au coucher du soleil"),
@@ -423,11 +423,12 @@ place(id="chabad-crete", dest="crete", cat="chabad", status="ok",
       info=T("סעודות שבת וחג בהרשמה, טברנה כשרה, מכולת, שוק אוכל ביום שישי וערכות שבת עם משלוח. בחורף - בתיאום בוואטסאפ.", "Shabbat and holiday meals by registration, kosher taverna, grocery, a Friday food market and Shabbat kits for delivery. In winter, by WhatsApp.", "Repas de Chabbat et fêtes sur inscription, taverne casher, épicerie, marché du vendredi et kits de Chabbat livrés. En hiver, par WhatsApp."),
       addr="Eleftheriou Venizelou 44, Limenas Chersonisou 700 14", wa="+30 695 588 0500", email="info@chabadcrete.com",
       web="https://chabadcrete.com/en/", lat=35.31679, lon=25.39167, src="https://chabadcrete.com/en/")
-place(id="crete-taverna", dest="crete", cat="food", status="ok",
+place(id="crete-taverna", checked="2026-12-13", dest="crete", cat="food", status="ok",
       name=T("הטברנה של בית חב״ד", "Chabad House taverna", "Taverne du Beth Habad"), kind=T("בשרי", "Meat", "Viande"),
       level=T("רמת הכשרות לא פורטה באתר - כדאי לבקש תעודה", "Kashrut level not stated online - ask for the certificate", "Niveau de cacherout non indiqué - demandez le certificat"),
       sup=T("חב״ד כרתים", "Chabad of Crete", "Beth Habad de Crète"),
-      info=T("הזמנת שולחן בוואטסאפ.", "Book a table on WhatsApp.", "Réservation par WhatsApp."),
+      hours=T("א-ה 16:00-22:00. סגור בשבת ובחגים. בחורף בתיאום בוואטסאפ", "Sun-Thu 16:00-22:00. Closed Shabbat and holidays. In winter, by WhatsApp", "Dim-jeu 16h-22h. Fermé Chabbat et fêtes. L'hiver, par WhatsApp"),
+      info=T("בשרים, דגים וסלטים. בקשת שולחן בוואטסאפ. כריכים לטיול בהזמנה, איסוף מ-10:00. בשישי מ-13:00 שוק אוכל לשבת.", "Meat, fish and salads. Table requests on WhatsApp. Sandwiches for trips to order, pickup from 10:00. Friday from 13:00: Shabbat food market.", "Viandes, poissons et salades. Demande de table par WhatsApp. Sandwichs sur commande, retrait dès 10h. Vendredi dès 13h : marché de Chabbat."),
       addr="Eleftheriou Venizelou 44, Limenas Chersonisou 700 14", wa="+30 695 588 0500", lat=35.31679, lon=25.39167,
       src="https://chabadcrete.com/en/")
 place(id="lechaim", dest="crete", cat="food", status="ok",
@@ -445,15 +446,18 @@ place(id="crete-grocery", dest="crete", cat="shop", status="ok",
       src="https://chabadcrete.com/en/")
 
 # מיקונוס
-place(id="chabad-mykonos", dest="mykonos", cat="chabad", status="warn",
+place(id="chabad-mykonos", checked="2026-12-13", dest="mykonos", cat="chabad", status="warn",
       name=T("בית חב״ד מיקונוס", "Chabad of Mykonos", "Beth Habad de Mykonos"),
       who=T("הרב עוזיאל פרידלנד", "Rabbi Uziel Friedland", "Rav Ouziel Friedland"),
-      info=T("פעיל בעונה, נפתח לקראת פסח. תפילות, סעודות שבת ואוכל כשר. נקודת המפגש בתיאום.", "Open in season, from just before Pesach. Prayers, Shabbat meals and kosher food. Meeting point by arrangement.", "Ouvert en saison, à partir de Pessah. Offices, repas de Chabbat et nourriture casher. Point de rendez-vous à convenir."),
+      info=T("פעיל בדרך כלל מפסח ועד אחרי סוכות. תפילות, אוכל כשר ואוכל לשבת בהזמנה. ב-2026 עבר למקום חדש - את המיקום מבקשים מהם.", "Generally open from Pesach until after Sukkot. Prayers, kosher food and Shabbat food to order. Moved to a new location in 2026 - ask them for it.", "Généralement ouvert de Pessah à l'après-Souccot. Offices, repas casher et repas de Chabbat sur commande. Nouvel emplacement en 2026 - demandez-le-leur."),
       wa="+33 7 83 47 53 56", email="chabadmykonos@gmail.com", web="https://chabad-mykonos.com/en/",
       src="https://chabad-mykonos.com/en/about/")
-place(id="mykonos-food", dest="mykonos", cat="food", status="warn",
-      name=T("אוכל כשר בחב״ד מיקונוס", "Kosher food at Chabad Mykonos", "Repas casher au Beth Habad de Mykonos"),
-      info=T("ארוחות ואוכל מהיר בעונה. פרטי ההשגחה משתנים לפי העונה - כדאי לשאול.", "Meals and fast food in season. Supervision details vary by season - ask.", "Repas et restauration rapide en saison. Les détails de supervision varient - renseignez-vous."),
+place(id="mykonos-food", checked="2026-12-13", dest="mykonos", cat="food", status="warn",
+      name=T("אוכל כשר בחב״ד מיקונוס", "Kosher food at Chabad Mykonos", "Repas casher au Beth Habad de Mykonos"), kind=T("בשרי, באיסוף או במשלוח", "Meat, pickup or delivery", "Viande, à emporter ou livré"),
+      level=T("בשר בשחיטת ליובאוויטש", "Lubavitch shechita meat", "Viande de che'hita Loubavitch"),
+      sup=T("הרב עוזיאל משה פרידלנד, רב המקום ושליח חב״ד", "Rabbi Uziel Moshe Friedland, Chabad emissary and island rabbi", "Rav Ouziel Moché Friedland, émissaire Habad et rabbin de l'île"),
+      hours=T("בעונה: איסוף ומשלוח 19:30-21:30. הזמנה עד 20:00 יום לפני", "In season: pickup and delivery 19:30-21:30. Order by 20:00 the day before", "En saison : retrait et livraison 19h30-21h30. Commande avant 20h la veille"),
+      info=T("שתי מנות ערב לבחירה, בלי ישיבה במקום. הזמנות לשבת מיום שני עד רביעי ב-21:00. אין באי מסעדה או מכולת כשרה.", "Two dinner options nightly, no seating on site. Shabbat orders Monday to Wednesday 21:00. The island has no kosher restaurant or grocery.", "Deux plats du soir au choix, sans place sur place. Commandes de Chabbat du lundi au mercredi 21h. Ni restaurant ni épicerie casher sur l'île."),
       wa="+33 7 83 47 53 56", src="https://chabad-mykonos.com/en/food/")
 
 # סנטוריני
