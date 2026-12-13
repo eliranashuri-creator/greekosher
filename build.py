@@ -138,10 +138,15 @@ ILLU = {
 }
 def ill_alt(slug):
     return ta(ILLU[slug]) if slug in ILLU else ""
+INLINE_CSS = open(os.path.join(ROOT, "src/style.css"), encoding="utf-8").read().replace("url(fonts/", "url(" + BASE + "/assets/fonts/")
+INLINE_CSS = re.sub(r"/\*.*?\*/", "", INLINE_CSS, flags=re.S); INLINE_CSS = re.sub(r"\s*\n\s*", "", INLINE_CSS)
 DEST_IMG = {d["slug"]: os.path.exists(os.path.join(ROOT, "src/img/kosher-travel-%s-greece.webp" % d["slug"])) for d in DESTS}
+def small(src): return src.replace("-960.webp", "-480.webp") if src.endswith("-960.webp") else src.replace(".webp", "-480.webp")
 def dest_photo(d, cls="photo", eager=False):
     if DEST_IMG[d["slug"]]:
-        return '<div class="%s"><img src="%s/assets/img/kosher-travel-%s-greece.webp" alt="%s" width="960" height="589"%s></div>' % (cls, BASE, d["slug"], ill_alt(d["slug"]), "" if eager else ' loading="lazy"')
+        src = "%s/assets/img/kosher-travel-%s-greece.webp" % (BASE, d["slug"])
+        sz = "(max-width:900px) 100vw, 960px" if eager else "(max-width:650px) 92vw, 380px"
+        return '<div class="%s"><img src="%s" srcset="%s 480w, %s 960w" sizes="%s" alt="%s" width="960" height="589"%s></div>' % (cls, src, small(src), src, sz, ill_alt(d["slug"]), ' fetchpriority="high"' if eager else ' loading="lazy"')
     return '<div class="%s noimg">%s</div>' % (cls, icon("o-map", "ic big"))
 def asset_hash():
     h = hashlib.md5()
@@ -187,14 +192,14 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 <link rel="icon" href="{BASE}/favicon.ico" sizes="48x48"><link rel="icon" href="{BASE}/assets/img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="{BASE}/assets/img/apple-touch-icon.png">
 <link rel="preload" href="{BASE}/assets/fonts/heebo-he.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{BASE}/assets/style.css?v={AV}">
+<style>{INLINE_CSS}</style>
 <link rel="alternate" type="text/plain" title="LLM summary" href="{URL}/llms.txt">
 {ld}
 </head>
 <body>
 <a class="skip" href="#main">{te(UI['skip'])}</a>
 <header class="wrap top">
-<a class="brand" href="{href('')}" aria-label="GreeKosher - {te(CFG['tagline'])}"><img src="{BASE}/assets/img/greekosher-logo.webp" alt="GreeKosher" width="520" height="167"><span>{te(CFG['tagline'])}</span></a>
+<a class="brand" href="{href('')}" aria-label="GreeKosher - {te(CFG['tagline'])}"><img src="{BASE}/assets/img/greekosher-logo.webp" srcset="{BASE}/assets/img/greekosher-logo-260.webp 260w, {BASE}/assets/img/greekosher-logo.webp 520w" sizes="206px" alt="GreeKosher" width="520" height="167"><span>{te(CFG['tagline'])}</span></a>
 <nav class="mainnav" aria-label="{te(UI['menu'])}">{nav}</nav>
 <div class="lang" role="group" aria-label="Language">{lsw}</div>
 </header>
@@ -203,7 +208,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active=""):
 {body}
 </main>
 <footer class="foot"><div class="wrap fgrid">
-<div><img src="{BASE}/assets/img/greekosher-logo.webp" alt="{ta(T('GreeKosher - מדריך כשר ליוון', 'GreeKosher - kosher guide to Greece', 'GreeKosher - guide casher de la Grèce'))}" width="190" height="61" loading="lazy"><p>{te(UI['disclaimer'])}</p><p class="small">{te(UI['updated'])}{fmt_date(UPD)}</p></div>
+<div><img src="{BASE}/assets/img/greekosher-logo-260.webp" alt="{ta(T('GreeKosher - מדריך כשר ליוון', 'GreeKosher - kosher guide to Greece', 'GreeKosher - guide casher de la Grèce'))}" width="190" height="61" loading="lazy"><p>{te(UI['disclaimer'])}</p><p class="small">{te(UI['updated'])}{fmt_date(UPD)}</p></div>
 <div><h2>{te(UI['dests'])}</h2>{dests_foot}</div>
 <div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a><a href="{href('kashrut/')}">{te(T('מונחי כשרות', 'Kashrut terms', 'Termes de cacherout'))}</a><a href="{href('info/')}">{te(T('מידע למטייל', 'Travel info', 'Infos pratiques'))}</a><a href="{href('heritage/')}">{te(T('מורשת יהודית', 'Jewish heritage', 'Patrimoine juif'))}</a><a href="{href('blog/')}">{te(T('בלוג', 'Blog', 'Blog'))}</a></div>
 <div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a></div>
@@ -441,7 +446,7 @@ def home():
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
 <div class="trustline"><span>{te(T('{n} מקומות ממקור רשמי', '{n} places from official sources', '{n} lieux de source officielle')).replace('{n}', str(n_ok))}</span><span>{te(T('מקור וגוף משגיח לכל מקום', 'Source and supervisor for each place', 'Source et surveillance pour chaque lieu'))}</span><span>{te(UI['updated'])}{fmt_date(UPD)}</span></div>
 </div>
-<figure><img src="{BASE}/assets/img/greek-island-harbour-kosher-travel.webp" alt="{ta(T('איור של נמל דייגים באי יווני - טיול כשר ביוון', 'Illustration of a fishing harbour on a Greek island - kosher travel in Greece', "Illustration d'un port de pêche sur une île grecque - voyage casher en Grèce"))}" width="1000" height="667" fetchpriority="high"></figure>
+<figure><img src="{BASE}/assets/img/greek-island-harbour-kosher-travel.webp" srcset="{BASE}/assets/img/greek-island-harbour-kosher-travel-480.webp 480w, {BASE}/assets/img/greek-island-harbour-kosher-travel.webp 756w" sizes="(max-width:900px) 92vw, 560px" alt="{ta(T('איור של נמל דייגים באי יווני - טיול כשר ביוון', 'Illustration of a fishing harbour on a Greek island - kosher travel in Greece', "Illustration d'un port de pêche sur une île grecque - voyage casher en Grèce"))}" width="1000" height="667" fetchpriority="high"></figure>
 </section>
 <nav class="wrap quick" aria-label="{te(T('גישה מהירה', 'Quick access', 'Accès rapide'))}">{qhtml}</nav>
 <section class="wrap dest" id="destinations" aria-labelledby="dh">
@@ -508,8 +513,8 @@ def booking_hotel(slug):
 def gallery(slug):
     ph = PHOTOS.get(slug) or []
     if not ph: return ""
-    figs = "".join('<figure><img src="%s" srcset="%s 960w, %s 1280w" sizes="(max-width:650px) 92vw, 30vw" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
-                   % (e(p["u"]), e(p["u"].replace("/1280px-", "/960px-")), e(p["u"]), ta(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(p["lic"])) for p in ph)
+    figs = "".join('<figure><img src="%s" srcset="%s 330w, %s 500w, %s 960w" sizes="(max-width:650px) 92vw, 300px" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
+                   % (e(p["u"].replace("/1280px-", "/960px-")), e(p["u"].replace("/1280px-", "/330px-")), e(p["u"].replace("/1280px-", "/500px-")), e(p["u"].replace("/1280px-", "/960px-")), ta(p["alt"]), te(p["alt"]), e(p["src"]), EXT, e(p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(p["lic"])) for p in ph)
     return '<div class="gallery">%s</div>' % figs
 def dist_label(m):
     if m == 0: return t(T("בתוך המלון", "Inside the hotel", "Dans l'hôtel"))
@@ -685,7 +690,7 @@ def kashrut_page():
     article("kashrut/", t(T("מונחי כשרות - מדריך", "Kashrut terms explained", "Les termes de cacherout")), t(T("מהדרין, גלאט, חלק בית יוסף, בישול ישראל, חלב ישראל ופת ישראל, קטניות ושרויה - ומי משגיח על המקומות הכשרים ביוון.", "Mehadrin, glatt, Chalak Beit Yosef, bishul Yisrael, chalav and pat Yisrael, kitniyot and gebrokts - and who supervises kosher places in Greece.", "Mehadrin, glatt, 'Halak Beth Yossef, bichoul Israël, 'halav et pat Israël, kitniyot et chrouya - et qui surveille les lieux casher en Grèce.")), inner)
 
 def post_card(p):
-    return (f'<a class="post" href="{href("blog/%s/" % p["slug"])}"><div class="pimg"><img src="{post_img(p)[0]}" alt="{post_img(p)[1]}" width="960" height="589" loading="lazy"></div>'
+    return (f'<a class="post" href="{href("blog/%s/" % p["slug"])}"><div class="pimg"><img src="{post_img(p)[0]}" srcset="{small(post_img(p)[0])} 480w, {post_img(p)[0]} 960w" sizes="(max-width:650px) 92vw, 380px" alt="{post_img(p)[1]}" width="960" height="589" loading="lazy"></div>'
             f'<div class="pbody"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><h3>{te(p["title"])}</h3><p>{te(p["desc"])}</p></div></a>')
 def render_blocks(blocks):
     h, toc, faqs, words, n = "", "", [], 0, 0
@@ -716,8 +721,8 @@ def render_blocks(blocks):
                 "".join("<tr>%s</tr>" % "".join(("<th scope=\"row\">%s</th>" if i == 0 else "<td>%s</td>") % te(c) for i, c in enumerate(r)) for r in rows))
         elif kind == "photo":
             ph = BLOG_PHOTOS[v] if isinstance(v, str) else PHOTOS[v[0]][v[1]]
-            h += ('<figure class="pphoto"><img src="%s" srcset="%s 960w, %s 1280w" sizes="(max-width:900px) 92vw, 860px" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
-                  % (e(ph["u"]), e(ph["u"].replace("/1280px-", "/960px-")), e(ph["u"]), ta(ph["alt"]), te(ph["alt"]), e(ph["src"]), EXT,
+            h += ('<figure class="pphoto"><img src="%s" srcset="%s 500w, %s 960w, %s 1280w" sizes="(max-width:900px) 92vw, 860px" alt="%s" width="1280" height="853" loading="lazy" referrerpolicy="no-referrer"><figcaption>%s · <a href="%s" %s>%s</a> · %s</figcaption></figure>'
+                  % (e(ph["u"].replace("/1280px-", "/960px-")), e(ph["u"].replace("/1280px-", "/500px-")), e(ph["u"].replace("/1280px-", "/960px-")), e(ph["u"]), ta(ph["alt"]), te(ph["alt"]), e(ph["src"]), EXT,
                      e(ph["by"] if ph["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))), lic_link(ph["lic"])))
         elif kind == "faq":
             n += 1
@@ -774,7 +779,7 @@ def blog_pages():
         body = (crumb_html([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/"), (t(p["title"]), path)])
                 + f'<article class="wrap prose post-art"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><h1>{te(p["title"])}</h1><p class="lead">{te(p["desc"])}</p>'
                 + f'<p class="pmeta">{te(T("זמן קריאה: %d דקות", "%d min read", "Lecture : %d min")) % max(3, round(words / (150 if L == "he" else 220)))} · {te(T("נבדק מול מקורות רשמיים", "Checked against official sources", "Vérifié auprès de sources officielles"))}</p>'
-                + f'<figure class="pfig"><img src="{post_img(p)[0]}" srcset="{post_img(p)[0]} 960w, {post_img(p, True)[0]} 1600w" sizes="(max-width:900px) 100vw, 860px" alt="{post_img(p)[1]}" width="960" height="589" fetchpriority="high"></figure>'
+                + f'<figure class="pfig"><img src="{post_img(p)[0]}" srcset="{small(post_img(p)[0])} 480w, {post_img(p)[0]} 960w" + (f", {post_img(p, True)[0]} 1600w" if p["slug"] in BLOG_IMG else "") + f" sizes="(max-width:900px) 100vw, 860px" alt="{post_img(p)[1]}" width="960" height="589" fetchpriority="high"></figure>'
                 + toc_after_box(html_, (f'<nav class="toc" aria-label="{te(T("בכתבה", "In this article", "Dans cet article"))}"><strong>{te(T("בכתבה", "In this article", "Dans cet article"))}</strong><ol>{toc}</ol></nav>' if toc.count("<li>") >= 4 else ""))
                 + postkit(p) + '</article>'
                 + f'<section class="wrap more-dests"><h2>{te(T("כתבות נוספות", "More articles", "Autres articles"))}</h2><div class="posts">{"".join(post_card(x) for x in others)}</div></section>')
