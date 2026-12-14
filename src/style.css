@@ -485,3 +485,6 @@ nav.wrap.jump{margin-top:14px}
 .phero .search{width:100%}
 .phero .search input{min-width:0}
 @media(max-width:380px){.phero h1{font-size:32px}}
+
+.dguide{margin:0 0 18px}.dguide a{display:inline-block;padding:10px 16px;border-radius:999px;background:#f6ebe2;border:1px solid var(--clay);color:var(--ink);font-weight:600;text-decoration:none}.dguide a::after{content:" \2190"}:lang(en) .dguide a::after,:lang(fr) .dguide a::after{content:" \2192"}
+.hguide{margin-top:14px}.hguide a{border-radius:14px}

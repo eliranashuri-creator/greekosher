@@ -17,9 +17,9 @@ def table(dest): return ("table", (HEAD, _rows(dest)))
 
 POST = {
  "slug": "kosher-restaurants-greece", "date": "2026-12-09", "img": "athens", "dest": "athens",
- "title": T("מסעדות כשרות ביוון: כל המקומות לפי עיר ואי (מעודכן 2026)",
-            "Kosher restaurants in Greece: every place by city and island (updated 2026)",
-            "Restaurants casher en Grèce : toutes les adresses par ville et par île (mis à jour 2026)"),
+ "title": T("אוכל כשר ביוון: כל המסעדות הכשרות לפי עיר ואי (מעודכן 2026)",
+            "Kosher food in Greece: every kosher restaurant by city and island (updated 2026)",
+            "Manger casher en Grèce : tous les restaurants casher par ville et par île (mis à jour 2026)"),
  "desc": T("איפה אוכלים כשר ביוון: מסעדות כשרות באתונה, בסלוניקי, ברודוס ובכרתים, מה יש במיקונוס ובסנטוריני, ומה עושים באיים בלי מסעדה. כל מקום עם רמת הכשרות לפי המקור הרשמי.",
            "Where to eat kosher in Greece: kosher restaurants in Athens, Thessaloniki, Rhodes and Crete, what exists on Mykonos and Santorini, and what to do on islands with no restaurant. Every place with its kashrut level per the official source.",
            "Où manger casher en Grèce : restaurants casher à Athènes, Thessalonique, Rhodes et en Crète, ce qui existe à Mykonos et Santorin, et que faire sur les îles sans restaurant. Chaque adresse avec son niveau de cacherout selon la source officielle."),
@@ -77,6 +77,8 @@ POST = {
              "Every card on our destination pages says what the listing rests on: the Chabad House's site, the supervising body, a local Chabad listing or the business itself. The full explanation is on our how-we-check page.",
              "Chaque fiche de nos pages destinations indique sur quoi elle repose : site du Beth Habad, organisme de surveillance, liste du Beth Habad local ou établissement lui-même. L'explication complète est sur notre page Comment nous vérifions.")),
   ("faq", [
+    (T("איפה יש אוכל כשר ביוון?", "Where can you find kosher food in Greece?", "Où trouver à manger casher en Grèce ?"),
+     T("מסעדות כשרות קבועות יש באתונה, בסלוניקי, ברודוס ובכרתים, ובמיקונוס יש אוכל כשר בעונה דרך בית חב״ד. בשאר האיים מזמינים משלוח מאתונה וקונים מוצרים עם הכשר בסופר.", "There are year-round kosher restaurants in Athens, Thessaloniki, Rhodes and Crete, and seasonal kosher food on Mykonos through Chabad. On the other islands, order delivery from Athens and buy hechshered supermarket products.", "Des restaurants casher à l'année à Athènes, Thessalonique, Rhodes et en Crète, et du casher en saison à Mykonos via le Beth Habad. Sur les autres îles, faites-vous livrer depuis Athènes et achetez des produits avec hechsher au supermarché.")),
     (T("יש מסעדות כשרות באתונה?", "Are there kosher restaurants in Athens?", "Y a-t-il des restaurants casher à Athènes ?"),
      T("כן. Gostijo הבשרית ובית הקפה החלבי Parakalo, שתיהן כשרות למהדרין בהשגחת חב״ד אתונה, וגם הביסטרו החלבי ASPENGR. כולן במרכז העיר, ליד מונסטירקי.", "Yes. Gostijo (meat) and the Parakalo dairy café, both kosher mehadrin under Chabad of Athens, plus the ASPENGR dairy bistro. All are in the centre, near Monastiraki.", "Oui. Gostijo (viande) et le café lacté Parakalo, tous deux casher mehadrin sous le Beth Habad d'Athènes, ainsi que le bistro lacté ASPENGR. Tous au centre, près de Monastiraki.")),
     (T("יש מסעדה כשרה בכרתים?", "Is there a kosher restaurant in Crete?", "Y a-t-il un restaurant casher en Crète ?"),

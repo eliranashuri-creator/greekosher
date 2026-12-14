@@ -567,9 +567,10 @@ def home():
 <div class="pinner">
 <span class="pkick">{te(T('המדריך למטייל ששומר כשרות', 'The guide for kosher-keeping travellers', 'Le guide du voyageur qui mange casher'))}</span>
 <h1 id="h1">{te(T('יוון כשרה 2027,', 'Kosher Greece 2027,', 'La Grèce casher 2027,'))} <span>{te(T('בלי לחפש איפה לאכול.', 'without hunting for food.', 'sans chercher où manger.'))}</span></h1>
-<p>{te(T('בתי חב״ד, מסעדות כשרות, מלונות במרחק הליכה, שבת וסיורים - לכל יעד, במקום אחד.', 'Chabad Houses, kosher restaurants, hotels within walking distance, Shabbat and tours - for every destination, in one place.', 'Beth Habad, restaurants casher, hôtels à distance de marche, Chabbat et visites - pour chaque destination, au même endroit.'))}</p>
+<p>{te(T('כל מה שכשר ביוון במקום אחד: בתי חב״ד, מסעדות כשרות, מלונות במרחק הליכה, שבת וסיורים - לכל יעד.', 'Everything kosher in Greece in one place: Chabad Houses, kosher restaurants, hotels within walking distance, Shabbat and tours - for every destination.', 'Tout le casher en Grèce au même endroit : Beth Habad, restaurants casher, hôtels à distance de marche, Chabbat et visites - pour chaque destination.'))}</p>
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
 <div class="pchips">{"".join('<a href="%s">%s</a>' % (href("d/%s/" % x["slug"]), te(x["name"])) for x in DESTS[:5])}</div>
+<p class="dguide hguide"><a href="{href('blog/kosher-restaurants-greece/')}">{te(T('אוכל כשר ביוון: כל המסעדות הכשרות לפי עיר', 'Kosher food in Greece: every kosher restaurant by city', 'Manger casher en Grèce : tous les restaurants casher par ville'))}</a></p>
 </div>
 <small class="pcred">{te(T('צילום', 'Photo', 'Photo'))}{CL()}{photo_credit(HP)}</small>
 </section>
@@ -791,15 +792,35 @@ def dest_hero(d, jump):
             f'<div class="pstats">{stats}</div><div class="ctas">{ctas}</div></div>{img}{cred}</section>'
             f'<nav class="wrap jump" aria-label="{te(T("בעמוד", "On this page", "Sur cette page"))}">{jump}</nav>')
 
+# מדריך האוכל המלא לכל יעד - קישור עם מילת היעד כטקסט
+DEST_GUIDE = {"athens": "kosher-restaurants-athens", "rhodes": "kosher-restaurants-rhodes", "crete": "kosher-food-crete",
+              "mykonos": "kosher-food-mykonos", "santorini": "kosher-food-santorini", "thessaloniki": "kosher-food-thessaloniki"}
+def in_city(d):
+    n = d["name"]; fr = ("en " if d["slug"] == "crete" else "à ") + n["fr"]
+    return {"he": "ב" + n["he"], "en": "in " + n["en"], "fr": fr}
+def sec_title(c, d, mine):
+    if d["slug"] == "islands": return CATS[c]
+    ic = in_city(d)
+    if c == "chabad":
+        syn = any(p["id"].startswith("syn-") for p in mine)
+        return T(("בית חב״ד ובתי כנסת " if syn else "בית חב״ד ") + ic["he"], ("Chabad House and synagogues " if syn else "Chabad House ") + ic["en"], ("Beth Habad et synagogues " if syn else "Beth Habad ") + ic["fr"])
+    if c == "food":
+        return T("מסעדות ואוכל כשר " + ic["he"], "Kosher restaurants and food " + ic["en"], "Restaurants et repas casher " + ic["fr"])
+    return CATS[c]
+def guide_link(d):
+    g = DEST_GUIDE.get(d["slug"])
+    if not g: return ""
+    ic = in_city(d)
+    return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("המדריך המלא: אוכל כשר " + ic["he"], "The complete guide: kosher food " + ic["en"], "Le guide complet : manger casher " + ic["fr"])))
 def dest_page(d):
     slug = d["slug"]; mine = [p for p in PLACES if p["dest"] == slug]
-    secs = ""
+    secs = guide_link(d)
     for c in ["chabad", "food", "shop", "hotel"]:
         ps = [p for p in mine if p["cat"] == c]
         if not ps: continue
-        secs += f'<section class="psec" id="{c}" aria-labelledby="s-{c}"><h2 id="s-{c}" class="ich">{icon(CAT_ICON[c])}{te(CATS[c])}</h2><div class="plist">{"".join(place_card(p) for p in ps)}</div></section>'
+        secs += f'<section class="psec" id="{c}" aria-labelledby="s-{c}"><h2 id="s-{c}" class="ich">{icon(CAT_ICON[c])}{te(sec_title(c, d, mine))}</h2><div class="plist">{"".join(place_card(p) for p in ps)}</div></section>'
     if not mine:
-        secs = '<p class="empty">%s</p>' % te(d.get("none", T("", "", "")))
+        secs = guide_link(d) + '<p class="empty">%s</p>' % te(d.get("none", T("", "", "")))
     pes = [x for x in PESACH if x[0] == slug]
     pes_html = ""
     if pes:
@@ -1001,7 +1022,9 @@ def blog_pages():
 def shabbat_page():
     rows = "".join(f'<li><a href="{href("d/%s/" % d["slug"])}"><strong>{te(d["name"])}</strong></a> - {te(d["shabbat"])}' + (" " + aff_btn(*book_url("near", d["slug"])[:1], T("מלונות במרחק הליכה מבית חב״ד", "Hotels within walking distance of Chabad", "Hôtels à pied du Beth Habad"), book_url("near", d["slug"])[1]) if chabad_of(d["slug"]) else "") + '</li>' for d in DESTS)
     pes = "".join(pesach_card(x) for x in PESACH)
-    qs = [(t(T("איפה יש סעודות שבת ביוון?", "Where are there Shabbat meals in Greece?", "Où trouver des repas de Chabbat en Grèce ?")),
+    qs = [(t(T("מתי נכנסת ויוצאת שבת ביוון?", "When does Shabbat start and end in Greece?", "Quand commence et finit Chabbat en Grèce ?")),
+           t(T("זה משתנה לפי עיר ולפי עונה. בחורף הדלקת הנרות היא בסביבות 16:30-17:00 וצאת השבת כשעה אחר כך, ובקיץ הדלקת הנרות אחרי 20:00. בטבלה בראש העמוד מופיעים הזמנים של השבת הקרובה לכל יעד.", "It varies by city and season. In winter candle lighting is around 16:30-17:00 with Shabbat ending about an hour later; in summer candle lighting is after 20:00. The table at the top of this page has this coming Shabbat's times for each destination.", "Cela dépend de la ville et de la saison. L'hiver, l'allumage est vers 16h30-17h et la sortie environ une heure après ; l'été, l'allumage est après 20h. Le tableau en haut de page donne les horaires du prochain Chabbat par destination."))),
+          (t(T("איפה יש סעודות שבת ביוון?", "Where are there Shabbat meals in Greece?", "Où trouver des repas de Chabbat en Grèce ?")),
            t(T("סעודות שבת בהרשמה מראש מתקיימות בבתי חב״ד באתונה, בסלוניקי, ברודוס ובכרתים כל השנה, ובמיקונוס בעונה.", "Shabbat meals by advance registration are held at the Chabad Houses in Athens, Thessaloniki, Rhodes and Crete year-round, and in Mykonos in season.", "Des repas de Chabbat sur inscription ont lieu aux Beth Habad d'Athènes, Thessalonique, Rhodes et de Crète toute l'année, et à Mykonos en saison."))),
           (t(T("אילו תוכניות פסח כשרות יש ביוון ב-2027?", "Which kosher Pesach programmes run in Greece in 2027?", "Quels programmes de Pessah casher en Grèce en 2027 ?")),
            t(T("לפסח 2027 פורסמו תוכניות במלונות בכרתים, ברודוס, במיקונוס ובפלופונס. הרשימה המלאה עם המשגיח והתאריכים מופיעה בעמוד.", "Pesach 2027 programmes have been announced at hotels in Crete, Rhodes, Mykonos and the Peloponnese. The full list with supervisors and dates is on this page.", "Des programmes de Pessah 2027 ont été annoncés dans des hôtels en Crète, à Rhodes, à Mykonos et dans le Péloponnèse. La liste complète figure sur cette page.")))]
@@ -1015,7 +1038,7 @@ def shabbat_page():
 <p>{te(T('תוכניות פסח שפורסמו לפסח 2027 (20-30 באפריל). מופיעות רק תוכניות שהמארגן עצמו פרסם. לפני שסוגרים, כדאי לבקש מהמארגן את פרטי ההשגחה בכתב.', 'Programmes announced for Pesach 2027 (20-30 April). Only programmes published by the organiser are listed. Before booking, ask the organiser for supervision details in writing.', 'Programmes annoncés pour Pessah 2027 (20-30 avril). Seuls les programmes publiés par l’organisateur figurent ici. Avant de réserver, demandez les détails de surveillance par écrit.'))}</p>
 <div class="plist">{pes}</div>
 <h2>{te(T('שאלות נפוצות', 'FAQ', 'Questions fréquentes'))}</h2>{faq_html(qs)}"""
-    article("shabbat/", t(UI["shabbat"]) + " " + t(T("ביוון", "in Greece", "en Grèce")), t(T("סעודות שבת בבתי חב״ד ביוון, טיפים ללינה בשבת ורשימת תוכניות פסח 2027 במלונות כשרים בכרתים, ברודוס, במיקונוס ובפלופונס.", "Shabbat meals at Chabad Houses in Greece, tips for staying over Shabbat, and the list of kosher Pesach 2027 hotel programmes in Crete, Rhodes, Mykonos and the Peloponnese.", "Repas de Chabbat dans les Beth Habad de Grèce, conseils de logement et liste des programmes de Pessah 2027 casher en Crète, à Rhodes, à Mykonos et dans le Péloponnèse.")), inner, extra_ld=[faq_ld(qs)])
+    article("shabbat/", t(T("זמני שבת ביוון: כניסת ויציאת שבת, סעודות ופסח", "Shabbat times in Greece: candle lighting, Havdalah, meals and Pesach", "Horaires de Chabbat en Grèce : allumage, sortie, repas et Pessah")), t(T("זמני כניסת ויציאת שבת השבוע באתונה, סלוניקי, רודוס, כרתים ומיקונוס, סעודות שבת בבתי חב״ד ביוון, טיפים ללינה בשבת ורשימת תוכניות פסח 2027 במלונות כשרים בכרתים, ברודוס, במיקונוס ובפלופונס.", "Shabbat meals at Chabad Houses in Greece, tips for staying over Shabbat, and the list of kosher Pesach 2027 hotel programmes in Crete, Rhodes, Mykonos and the Peloponnese.", "Repas de Chabbat dans les Beth Habad de Grèce, conseils de logement et liste des programmes de Pessah 2027 casher en Crète, à Rhodes, à Mykonos et dans le Péloponnèse.")), inner, extra_ld=[faq_ld(qs)])
 
 def products_page():
     sm = "".join('<a class="pill" href="%s" %s>%s</a>' % (e(u), EXT, e(n)) for n, u in SUPERMARKETS)

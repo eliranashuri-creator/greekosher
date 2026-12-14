@@ -111,7 +111,7 @@ POST = {
              "After lunch at Jerusalem, head to the Old Town's Jewish quarter. There you'll find Kahal Shalom, the oldest synagogue still in use in Greece, with the Jewish Museum of Rhodes and the Square of the Jewish Martyrs nearby. Our Jewish Rhodes walking guide has a full route.",
              "Après le déjeuner chez Jérusalem, filez au quartier juif de la vieille ville : la synagogue Kahal Shalom, la plus ancienne encore en activité en Grèce, avec le Musée juif de Rhodes et la place des Martyrs juifs tout près. Notre balade dans la Rhodes juive propose un itinéraire complet.")),
   ("faq", [
-    (T("יש מסעדה כשרה ברודוס?", "Is there a kosher restaurant in Rhodes?", "Y a-t-il un restaurant casher à Rhodes ?"),
+    (T("יש אוכל כשר ומסעדה כשרה ברודוס?", "Is there kosher food and a kosher restaurant in Rhodes?", "Y a-t-il du casher et un restaurant casher à Rhodes ?"),
      T("כן, אחת עם השגחה: מסעדת ירושלים הבשרית, בתוך בית חב״ד באיקסיה, בהשגחת הרב אורי מדינה.", "Yes, one supervised: the Jerusalem Restaurant (meat), inside the Chabad House in Ixia, supervised by Rabbi Uri Medina.", "Oui, un seul sous surveillance : le restaurant Jérusalem (viande), dans le Beth Habad d'Ixia, sous la supervision du Rav Ouri Medina.")),
     (T("איפה נמצא בית חב״ד רודוס?", "Where is Chabad of Rhodes?", "Où se trouve le Beth Habad de Rhodes ?"),
      T("בשדרות איראקלידון 84 באיאליסוס, באזור איקסיה, מעל מלון Villa di Mare. כחמישה קילומטרים מהעיר העתיקה.", "At 84 Leoforos Iraklidon, Ialysos, in the Ixia area, above the Villa di Mare hotel - about five kilometres from the Old Town.", "Au 84 Leoforos Iraklidon à Ialyssos, secteur d'Ixia, au-dessus de l'hôtel Villa di Mare - à environ cinq kilomètres de la vieille ville.")),
