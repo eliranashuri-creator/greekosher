@@ -190,7 +190,7 @@ def book_url(kind, arg=None):
     if kind == "taxi": return kiwitaxi(), True
     if kind == "car": return car_rental(arg), True
     if kind == "near":
-        c = chabad_of(arg); return booking_near(c["lat"], c["lon"]), BK_AFF
+        c = chabad_of(arg) or next(d for d in DESTS if d["slug"] == arg); return booking_near(c["lat"], c["lon"]), BK_AFF
     raise ValueError(kind)
 def gmaps(q): return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(q)
 def gwalk(o, d): return "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=%s&destination=%s" % (quote_plus(o), quote_plus(d))
