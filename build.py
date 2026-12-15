@@ -566,7 +566,7 @@ def home():
 {pimg(HP, "(max-width:1240px) 100vw, 1240px", "pbg", eager=True)}
 <div class="pinner">
 <span class="pkick">{te(T('המדריך למטייל ששומר כשרות', 'The guide for kosher-keeping travellers', 'Le guide du voyageur qui mange casher'))}</span>
-<h1 id="h1">{te(T('אוכל כשר ביוון 2027,', 'Kosher Greece 2027,', 'La Grèce casher 2027,'))} <span>{te(T('הכל במקום אחד.', 'without hunting for food.', 'sans chercher où manger.'))}</span></h1>
+<h1 id="h1">{te(T('אוכל כשר ביוון 2027,', 'Kosher Greece 2027,', 'La Grèce casher 2027,'))} <span>{te(T('הכול במקום אחד.', 'without hunting for food.', 'sans chercher où manger.'))}</span></h1>
 <p>{te(T('כל מה שכשר ביוון במקום אחד: בתי חב״ד, מסעדות כשרות, מלונות במרחק הליכה, שבת וסיורים - לכל יעד.', 'Everything kosher in Greece in one place: Chabad Houses, kosher restaurants, hotels within walking distance, Shabbat and tours - for every destination.', 'Tout le casher en Grèce au même endroit : Beth Habad, restaurants casher, hôtels à distance de marche, Chabbat et visites - pour chaque destination.'))}</p>
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
 <div class="pchips">{"".join('<a href="%s">%s</a>' % (href("d/%s/" % x["slug"]), te(x["name"])) for x in DESTS[:5])}</div>
