@@ -566,7 +566,7 @@ def home():
 {pimg(HP, "(max-width:1240px) 100vw, 1240px", "pbg", eager=True)}
 <div class="pinner">
 <span class="pkick">{te(T('המדריך למטייל ששומר כשרות', 'The guide for kosher-keeping travellers', 'Le guide du voyageur qui mange casher'))}</span>
-<h1 id="h1">{te(T('יוון כשרה 2027,', 'Kosher Greece 2027,', 'La Grèce casher 2027,'))} <span>{te(T('בלי לחפש איפה לאכול.', 'without hunting for food.', 'sans chercher où manger.'))}</span></h1>
+<h1 id="h1">{te(T('אוכל כשר ביוון 2027,', 'Kosher Greece 2027,', 'La Grèce casher 2027,'))} <span>{te(T('בלי לחפש איפה לאכול.', 'without hunting for food.', 'sans chercher où manger.'))}</span></h1>
 <p>{te(T('כל מה שכשר ביוון במקום אחד: בתי חב״ד, מסעדות כשרות, מלונות במרחק הליכה, שבת וסיורים - לכל יעד.', 'Everything kosher in Greece in one place: Chabad Houses, kosher restaurants, hotels within walking distance, Shabbat and tours - for every destination.', 'Tout le casher en Grèce au même endroit : Beth Habad, restaurants casher, hôtels à distance de marche, Chabbat et visites - pour chaque destination.'))}</p>
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
 <div class="pchips">{"".join('<a href="%s">%s</a>' % (href("d/%s/" % x["slug"]), te(x["name"])) for x in DESTS[:5])}</div>
@@ -599,7 +599,7 @@ def home():
 """
     org = {"@context": "https://schema.org", "@type": "WebSite", "name": "GreeKosher", "url": abs_url(""), "inLanguage": L, "description": t(CFG["tagline"]),
            "publisher": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/", "logo": URL + "/assets/img/greekosher-logo.png", "email": CFG["contact_email"]}}
-    write("", page("", "", t(T("המדריך למטייל הכשר ביוון: בתי חב״ד, מסעדות כשרות, מכולות, שבת ופסח 2027 באתונה, סלוניקי, רודוס, כרתים, מיקונוס והאיים - עם מקור ותאריך בדיקה לכל מקום.",
+    write("", page("", t(T("אוכל כשר ביוון 2027: מסעדות כשרות, בתי חב״ד ומלונות", "Kosher Greece 2027: kosher restaurants, Chabad Houses and hotels", "Manger casher en Grèce 2027 : restaurants casher, Beth Habad et hôtels")), t(T("המדריך למטייל הכשר ביוון: בתי חב״ד, מסעדות כשרות, מכולות, שבת ופסח 2027 באתונה, סלוניקי, רודוס, כרתים, מיקונוס והאיים - עם מקור ותאריך בדיקה לכל מקום.",
                                 "The kosher traveller's guide to Greece: Chabad Houses, kosher restaurants, groceries, Shabbat and Pesach 2027 in Athens, Thessaloniki, Rhodes, Crete, Mykonos and the islands - with a source and check date for every place.",
                                 "Le guide du voyageur casher en Grèce : Beth Habad, restaurants casher, épiceries, Chabbat et Pessah 2027 à Athènes, Thessalonique, Rhodes, en Crète, à Mykonos et dans les îles - avec source et date de vérification.")),
                    body, [org, faq_ld(qs)]))
