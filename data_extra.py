@@ -168,6 +168,7 @@ EXTRA = {
                  T("בוואטסאפ או במייל של בית חב״ד, כמה ימים מראש.", "By WhatsApp or email to the Chabad House, a few days ahead.", "Par WhatsApp ou e-mail au Beth Habad, quelques jours avant."))],
     },
     "santorini": {
+        "h1": T("סנטוריני", "Kosher Santorini", "Santorin"),
         "seo": T("אוכל כשר בסנטוריני - איך מתארגנים לשבת ולארוחות", "Kosher Santorini - how to plan meals and Shabbat", "Casher à Santorin - organiser repas et Chabbat"),
         "stay": T("בפירה ובאימרוביגלי (Imerovigli) יש הכי הרבה אפשרויות, ואויה יקרה וצפופה יותר. לשבת עדיף לבחור חדר עם מטבחון ומקרר ולבדוק מראש איך נכנסים לחדר.",
                   "Fira and Imerovigli have the widest choice; Oia is pricier and busier. For Shabbat, pick a room with a kitchenette and fridge, and check how you'll get into the room.",

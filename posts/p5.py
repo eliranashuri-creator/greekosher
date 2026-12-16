@@ -78,6 +78,6 @@ POST = {
     (T("כמה זמן לוקח להגיע ממיקונוס לסנטוריני?", "How long from Mykonos to Santorini?", "Combien de temps de Mykonos à Santorin ?"),
      T("במעבורת מהירה כשעתיים עד שלוש שעות, לפי החברה והעצירות.", "Two to three hours by fast ferry, depending on the company and stops.", "Deux à trois heures en ferry rapide, selon la compagnie et les escales.")),
   ]),
-  ("links", [(T("מיקונוס", "Mykonos", "Mykonos"), "d/mykonos/"), (T("סנטוריני", "Santorini", "Santorin"), "d/santorini/"), (T("שבת באיים", "Shabbat on the islands", "Chabbat dans les îles"), "blog/shabbat-on-greek-islands/")]),
+  ("links", [(T("מיקונוס", "Mykonos", "Mykonos"), "d/mykonos/"), (T("סנטוריני", "Kosher Santorini", "Santorin"), "d/santorini/"), (T("שבת באיים", "Shabbat on the islands", "Chabbat dans les îles"), "blog/shabbat-on-greek-islands/")]),
  ],
 }

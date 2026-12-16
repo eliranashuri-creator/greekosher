@@ -17,7 +17,7 @@ def table(dest): return ("table", (HEAD, _rows(dest)))
 
 POST = {
  "slug": "kosher-restaurants-greece", "date": "2026-12-09", "img": "athens", "dest": "athens",
- "title": T("אוכל כשר ביוון: כל המסעדות הכשרות לפי עיר ואי (מעודכן 2026)",
+ "title": T("מסעדות כשרות ביוון 2027: הרשימה לפי עיר ואי",
             "Kosher food in Greece: every kosher restaurant by city and island (updated 2026)",
             "Manger casher en Grèce : tous les restaurants casher par ville et par île (mis à jour 2026)"),
  "desc": T("איפה אוכלים כשר ביוון: מסעדות כשרות באתונה, בסלוניקי, ברודוס ובכרתים, מה יש במיקונוס ובסנטוריני, ומה עושים באיים בלי מסעדה. כל מקום עם רמת הכשרות לפי המקור הרשמי.",

@@ -244,7 +244,7 @@ def nav_items():
 
 # כותרות קצרות לגוגל (באנגלית ובצרפתית הכותרות המלאות ארוכות מדי לתוצאות החיפוש). הכותרת בעמוד נשארת המלאה
 SEO_T = {
- "kosher-restaurants-athens": ("Kosher restaurants in Athens: full guide (2026)", "Restaurants casher à Athènes : guide complet (2026)"),
+ "kosher-restaurants-athens": ("Kosher food in Athens 2027: kosher restaurants guide", "Restaurants casher à Athènes : guide complet (2026)"),
  "kosher-food-mykonos": ("Kosher food on Mykonos: what's there (2026)", "Manger casher à Mykonos : ce qui existe (2026)"),
  "kosher-food-crete": ("Kosher food in Crete: Chabad taverna & Le Chaim", "Manger casher en Crète : taverne Habad, Le Chaim"),
  "kosher-restaurants-rhodes": ("Kosher restaurants in Rhodes & Shabbat (2026)", "Restaurants casher à Rhodes et Chabbat (2026)"),
@@ -570,7 +570,7 @@ def home():
 <p>{te(T('כל מה שכשר ביוון במקום אחד: בתי חב״ד, מסעדות כשרות, מלונות במרחק הליכה, שבת וסיורים - לכל יעד.', 'Everything kosher in Greece in one place: Chabad Houses, kosher restaurants, hotels within walking distance, Shabbat and tours - for every destination.', 'Tout le casher en Grèce au même endroit : Beth Habad, restaurants casher, hôtels à distance de marche, Chabbat et visites - pour chaque destination.'))}</p>
 <form class="search" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="q" type="search" aria-label="{te(UI['search_label'])}" placeholder="{te(UI['search_ph'])}" autocomplete="off"><button class="solid" type="submit">{te(UI['search'])}</button></form>
 <div class="pchips">{"".join('<a href="%s">%s</a>' % (href("d/%s/" % x["slug"]), te(x["name"])) for x in DESTS[:5])}</div>
-<p class="dguide hguide"><a href="{href('blog/kosher-restaurants-greece/')}">{te(T('אוכל כשר ביוון: כל המסעדות הכשרות לפי עיר', 'Kosher food in Greece: every kosher restaurant by city', 'Manger casher en Grèce : tous les restaurants casher par ville'))}</a></p>
+<p class="dguide hguide"><a href="{href('blog/kosher-restaurants-greece/')}">{te(T('מסעדות כשרות ביוון: הרשימה לפי עיר ואי', 'Kosher food in Greece: every kosher restaurant by city', 'Manger casher en Grèce : tous les restaurants casher par ville'))}</a></p>
 </div>
 <small class="pcred">{te(T('צילום', 'Photo', 'Photo'))}{CL()}{photo_credit(HP)}</small>
 </section>
@@ -788,7 +788,7 @@ def dest_hero(d, jump):
     if n_a: ctas += '<a class="cta" href="%s">%s</a>' % (href("d/%s/attractions/" % slug), te(T("אטרקציות וסיורים", "Attractions & tours", "Activités et visites")))
     img = pimg(p, "(max-width:1240px) 100vw, 1240px", "pbg", eager=True) if p else ""
     cred = ('<small class="pcred">%s%s%s</small>' % (te(T("צילום", "Photo", "Photo")), CL(), photo_credit(p))) if p else ""
-    return (f'<section class="wrap phero dph"><div class="pinner"><span class="pkick">{te(d["area"])}</span><h1>{te(d["name"])}</h1><p>{te(d["tagline"])}</p>'
+    return (f'<section class="wrap phero dph"><div class="pinner"><span class="pkick">{te(d["area"])}</span><h1>{te(EXTRA.get(d["slug"], {}).get("h1") or d["name"])}</h1><p>{te(d["tagline"])}</p>'
             f'<div class="pstats">{stats}</div><div class="ctas">{ctas}</div></div>{img}{cred}</section>'
             f'<nav class="wrap jump" aria-label="{te(T("בעמוד", "On this page", "Sur cette page"))}">{jump}</nav>')
 
@@ -891,7 +891,15 @@ def heritage_page():
             u, af = book_url("near", d["slug"]); row.append(aff_btn(u, T("לינה ליד בית חב״ד", "Stay near Chabad", "Dormir près du Beth Habad"), af))
         inner += '<div class="bookrow"><span class="bk">%s</span>%s</div>' % (te(T("להזמין:", "Book:", "Réserver :")), "".join(row))
     inner += '<h2>%s</h2><p>%s</p>' % (te(T("עוד קהילות", "More communities", "Autres communautés")), te(T("ביואנינה (Ioannina) פועל בית הכנסת הרומניוטי קהל קדוש ישן, מהעתיקים ביוון. בלריסה, בוולוס, בחלקיס ובקוואלה יש קהילות קטנות ובתי כנסת. לפני ביקור יוצרים קשר עם הקהילה.", "Ioannina has the Romaniote Kehila Kedosha Yashan synagogue, one of Greece's oldest. Larissa, Volos, Chalkida and Kavala have small communities and synagogues - contact the community before visiting.", "Ioannina possède la synagogue romaniote Kehila Kedosha Yashan, l'une des plus anciennes de Grèce. Larissa, Volos, Chalcis et Kavala ont de petites communautés et synagogues - contactez la communauté avant de venir.")))
-    article("heritage/", t(T("מורשת יהודית ביוון", "Jewish heritage in Greece", "Patrimoine juif en Grèce")), t(T("בתי כנסת, מוזיאונים ורבעים יהודיים ביוון: סלוניקי, אתונה, רודוס, חאניה וקורפו - כתובות, שעות ביקור ומה לראות.", "Synagogues, museums and Jewish quarters in Greece - Thessaloniki, Athens, Rhodes, Chania and Corfu: addresses, opening hours and what to see.", "Synagogues, musées et quartiers juifs en Grèce - Thessalonique, Athènes, Rhodes, La Canée et Corfou : adresses, horaires et visites.")), inner)
+    hq = [(T("איך מבקרים בבית הכנסת באתונה?", "How do I visit the synagogue in Athens?", "Comment visiter la synagogue d'Athènes ?"),
+           T("בית הכנסת בית שלום, המרכזי בקהילה היהודית של אתונה, נמצא ברחוב Melidoni 5 בשכונת טיסיו (Thissio). לביקור מביאים דרכון, וכדאי ליצור קשר עם הקהילה לפני שמגיעים.", "Beth Shalom, the main synagogue of the Athens Jewish community, is at Melidoni 5 in Thissio. Bring your passport, and contact the community before you go.", "Beth Shalom, la synagogue principale de la communauté juive d'Athènes, se trouve au 5 rue Melidoni, à Thissio. Munissez-vous de votre passeport et contactez la communauté avant la visite.")),
+          (T("מתי פתוח המוזיאון היהודי של סלוניקי?", "When is the Jewish Museum of Thessaloniki open?", "Quand le Musée juif de Thessalonique est-il ouvert ?"),
+           T("בחורף (נובמבר-מרץ): יום ראשון 10:00-14:00, שני עד שישי 9:00-14:00, וברביעי גם 17:00-20:00. בשאר השנה בודקים שעות מול המוזיאון לפני שמגיעים.", "In winter (November-March): Sunday 10:00-14:00, Monday to Friday 9:00-14:00, and Wednesday also 17:00-20:00. The rest of the year, check the hours with the museum before you go.", "En hiver (novembre-mars) : dimanche 10h-14h, du lundi au vendredi 9h-14h, et le mercredi aussi 17h-20h. Le reste de l'année, vérifiez les horaires auprès du musée.")),
+          (T("כמה עולה להיכנס לבית הכנסת קהל שלום ברודוס?", "How much is entry to the Kahal Shalom Synagogue in Rhodes?", "Combien coûte l'entrée à la synagogue Kahal Shalom de Rhodes ?"),
+           T("6 אירו, וילדים עד גיל 12 נכנסים חינם. המוזיאון היהודי של רודוס צמוד לבית הכנסת. סגור בשבת ובחגים.", "€6, and children under 12 enter free. The Jewish Museum of Rhodes adjoins the synagogue. Closed on Shabbat and holidays.", "6 €, gratuit pour les moins de 12 ans. Le Musée juif de Rhodes est attenant à la synagogue. Fermé le Chabbat et les jours de fête."))]
+    hqs = [(t(q), t(a)) for q, a in hq]
+    inner += '<h2>%s</h2>%s' % (te(T("שאלות נפוצות", "FAQ", "Questions fréquentes")), faq_html(hqs))
+    article("heritage/", t(T("מורשת יהודית ביוון: יהדות אתונה, סלוניקי ורודוס", "Jewish heritage in Greece: Athens, Thessaloniki, Rhodes", "Patrimoine juif en Grèce : Athènes, Salonique, Rhodes")), t(T("בתי כנסת, מוזיאונים ורבעים יהודיים ביוון: סלוניקי, אתונה, רודוס, חאניה וקורפו - כתובות, שעות ביקור ומה לראות.", "Synagogues, museums and Jewish quarters in Greece - Thessaloniki, Athens, Rhodes, Chania and Corfu: addresses, opening hours and what to see.", "Synagogues, musées et quartiers juifs en Grèce - Thessalonique, Athènes, Rhodes, La Canée et Corfou : adresses, horaires et visites.")), inner, extra_ld=[faq_ld(hqs)])
 
 def info_page():
     inner = '<p class="lead">%s</p>' % te(T("כל מה שכדאי לדעת לפני שטסים ליוון: כניסה, כסף, חשמל, טיסות ומעבורות, ואיך מסתדרים עם אוכל כשר בדרכים.", "Everything to know before flying to Greece: entry, money, power, flights and ferries, and managing kosher food on the go.", "Tout savoir avant de partir en Grèce : entrée, argent, électricité, vols et ferries, et manger casher en route."))
