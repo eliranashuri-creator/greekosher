@@ -692,8 +692,8 @@ def hotel_cards(slug):
         rl = '<div class="wrnote icm icm-walk">%s</div>' % te(T("כל המלונות ברשימה במרחק של עד 2 דקות הליכה מבית חב״ד.", "Every hotel on this list is within a 2-minute walk of Chabad.", "Tous les hôtels de cette liste sont à 2 minutes à pied du Beth Habad, ou moins."))
     elif len(rows) >= 2:
         mx = max(250, far * 1.12)
-        lv = ruler_levels([h["dist"] / mx * 100 for h in rows])
-        dots = "".join('<span class="wr-dot l%d" data-to="%s-%d" style="inset-inline-start:%.1f%%" title="%s"><span>%d</span></span>' % (lv[k], uid, k + 1, h["dist"] / mx * 100, e(h["name"]), k + 1) for k, h in enumerate(rows))
+        px = [max(4.5, h["dist"] / mx * 100) for h in rows]; lv = ruler_levels(px)
+        dots = "".join('<span class="wr-dot l%d" data-to="%s-%d" style="inset-inline-start:%.1f%%" title="%s"><span>%d</span></span>' % (lv[k], uid, k + 1, px[k], e(h["name"]), k + 1) for k, h in enumerate(rows))
         ticks = "".join('<div class="wr-tick" style="inset-inline-start:%.1f%%">%s</div>' % (m / mx * 100, e(t(T("%d מ׳ · %d דק׳", "%d m · %d min", "%d m · %d min")) % (m, max(1, round(m * 1.3 / 80))))) for m in (100, 200, 300, 400, 600, 800) if m < mx * .95)
         rl = ('<div class="wruler"><div class="wr-head icm icm-walk"><div class="wr-t">%s</div><div class="wr-s">%s</div></div><div class="wr-track" aria-hidden="true"><span class="wr-ch" aria-hidden="true">✡</span><span class="wr-line"></span>%s%s</div></div>'
               % (te(T("סרגל הליכה מבית חב״ד", "Walking scale from Chabad", "Échelle de marche depuis le Beth Habad")), te(T("כל מספר הוא מלון ברשימה שלמטה.", "Each number is a hotel on the list below.", "Chaque numéro correspond à un hôtel de la liste ci-dessous.")), ticks, dots))
