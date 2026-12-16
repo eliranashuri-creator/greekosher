@@ -661,21 +661,81 @@ def gallery(slug):
 def dist_label(m):
     if m == 0: return t(T("בתוך המלון", "Inside the hotel", "Dans l'hôtel"))
     return t(T("כ-%d מ׳ מבית חב״ד", "~%d m from Chabad", "~%d m du Beth Habad")) % m
+def ruler_levels(ps, gap=4.2):
+    """לכל נקודה על הסרגל: גובה (0-2) כך שמספרים קרובים לא יעלו זה על זה."""
+    out, placed = [], []
+    for x in ps:
+        for lv in range(3):
+            if all(abs(x - px) >= gap for px, pl in placed if pl == lv): break
+        out.append(lv); placed.append((x, lv))
+    return out
+
+HC_REC = {"near": T("הכי קרוב לבית חב״ד", "Closest to Chabad", "Le plus proche du Beth Habad"), "score": T("הדירוג הגבוה ביותר", "Top rated", "Le mieux noté"),
+          "budget": T("הכי קרוב במחיר נוח", "Closest budget option", "Le plus proche à petit prix"), "lux": T("הכי קרוב ביוקרה", "Closest luxury option", "Le plus proche en luxe")}
 def hotel_cards(slug):
     hs = HOTELS.get(slug) or []
     if not hs: return ""
-    order = {"budget": 0, "mid": 1, "lux": 2}
-    cards = ""; ch = chabad_of(slug); dn = next(x for x in DESTS if x["slug"] == slug)["name"]["en"]
-    for h in sorted(hs, key=lambda x: (order[x["tier"]], x["dist"])):
-        walk = (f'<a class="act" href="{e(gwalk(h["name"] + ", " + dn + ", Greece", ch["addr"]))}" {EXT}>{te(T("מסלול הליכה לבית חב״ד", "Walking route to Chabad", "Itinéraire à pied vers le Beth Habad"))}</a>') if ch and h["dist"] else ""
-        stars = ('<span class="stars" aria-label="%d stars">%s</span>' % (h["stars"], "★" * h["stars"])) if h["stars"] else ""
-        note = '<p class="hnote">%s</p>' % te(h["note"]) if h["note"] else ""
-        cards += (f'<article class="hotel"><div class="hhead"><span class="tier t-{h["tier"]}">{icon({"budget": "budget", "mid": "mid", "lux": "luxury"}[h["tier"]])}{te(TIER[h["tier"]])}</span>{stars}</div>'
-                  f'<h3>{e(h["name"])}</h3><p class="hmeta"><span>{icon("o-distance")}{e(dist_label(h["dist"]))}</span><span>Booking {e(num(h["score"]))} ({e(num(h["reviews"]))})</span></p>{note}' + (f'<div class="acts">{walk}</div>' if walk else "")
-                  + f'<div class="hbtn"><a class="solid sm" href="{e(booking_hotel(h["slug"]))}" {SP if BK_AFF else EXT}>{te(T("למחירים וזמינות", "Prices & availability", "Prix et disponibilités"))}</a>' + (f'<span class="aff">{te(T("קישור שותפים", "Affiliate link", "Lien affilié"))}</span>' if BK_AFF else "") + '</div></article>')
+    ch = chabad_of(slug); dn = next(x for x in DESTS if x["slug"] == slug)["name"]["en"]
+    rows = sorted(hs, key=lambda x: x["dist"])
+    sc = lambda h: float(str(h["score"]).replace(",", ".") or 0)
+    rec = {rows[0]["name"]: "near"}
+    best = max(rows, key=sc)
+    if best["name"] not in rec: rec[best["name"]] = "score"
+    for tier, key in (("budget", "budget"), ("lux", "lux")):
+        x = next((h for h in rows if h["tier"] == tier), None)
+        if x and x["name"] not in rec: rec[x["name"]] = key
+    TN = {"budget": 1, "mid": 2, "lux": 3}
+    uid = "h-" + slug
+    rl = ""
+    far = max(h["dist"] for h in rows)
+    if len(rows) >= 2 and far < 120:
+        rl = '<div class="wrnote icm icm-walk">%s</div>' % te(T("כל המלונות ברשימה במרחק של עד 2 דקות הליכה מבית חב״ד.", "Every hotel on this list is within a 2-minute walk of Chabad.", "Tous les hôtels de cette liste sont à 2 minutes à pied du Beth Habad, ou moins."))
+    elif len(rows) >= 2:
+        mx = max(250, far * 1.12)
+        lv = ruler_levels([h["dist"] / mx * 100 for h in rows])
+        dots = "".join('<span class="wr-dot l%d" data-to="%s-%d" style="inset-inline-start:%.1f%%" title="%s"><span>%d</span></span>' % (lv[k], uid, k + 1, h["dist"] / mx * 100, e(h["name"]), k + 1) for k, h in enumerate(rows))
+        ticks = "".join('<div class="wr-tick" style="inset-inline-start:%.1f%%">%s</div>' % (m / mx * 100, e(t(T("%d מ׳ · %d דק׳", "%d m · %d min", "%d m · %d min")) % (m, max(1, round(m * 1.3 / 80))))) for m in (100, 200, 300, 400, 600, 800) if m < mx * .95)
+        rl = ('<div class="wruler"><div class="wr-head icm icm-walk"><div class="wr-t">%s</div><div class="wr-s">%s</div></div><div class="wr-track" aria-hidden="true"><span class="wr-ch" aria-hidden="true">✡</span><span class="wr-line"></span>%s%s</div></div>'
+              % (te(T("סרגל הליכה מבית חב״ד", "Walking scale from Chabad", "Échelle de marche depuis le Beth Habad")), te(T("כל מספר הוא מלון ברשימה שלמטה.", "Each number is a hotel on the list below.", "Chaque numéro correspond à un hôtel de la liste ci-dessous.")), ticks, dots))
+    tiers = {h["tier"] for h in rows}
+    chips = [("all", T("הכל", "All", "Tous"))] + [(k, l) for k, l in (("budget", T("תקציבי", "Budget", "Économique")), ("mid", T("ביניים", "Mid-range", "Intermédiaire")), ("lux", T("יוקרה", "Luxury", "Luxe"))) if k in tiers]
+    filt = '<div class="hfilt" role="group" aria-label="%s">' % te(T("סינון מלונות", "Filter hotels", "Filtrer les hôtels")) + "".join(
+        '<button type="button" data-hf="%s" aria-pressed="%s"%s>%s</button>' % (k, "true" if k == "all" else "false", ' class="on"' if k == "all" else "", te(l)) for k, l in chips) + "</div>"
+    lis = ""
+    for k, h in enumerate(rows):
+        n = TN[h["tier"]]; hid = "%s-%d" % (uid, k + 1)
+        mins = max(1, round(h["dist"] * 1.3 / 80))
+        w1 = t(T("בתוך המלון", "Inside", "Dans l'hôtel")) if h["dist"] == 0 else t(T("%d דק׳", "%d min", "%d min")) % mins
+        w2 = "" if h["dist"] == 0 else t(T("%d מ׳", "%d m", "%d m")) % h["dist"]
+        tier = '<span class="tierx" role="img" aria-label="%s"><b>%s</b>%s</span>' % (te(TIER[h["tier"]]), "€" * n, "€" * (3 - n))
+        stars = ('<span class="hc-st" role="img" aria-label="%s">%s</span>' % (e(t(T("%d כוכבים", "%d stars", "%d étoiles")) % h["stars"]), "★" * h["stars"])) if h["stars"] else ""
+        score = '<span class="hc-sc">%s <small>%s</small></span>' % (e(num(h["score"])), e(t(T("Booking · %s ביקורות", "Booking · %s reviews", "Booking · %s avis")) % num(h["reviews"])))
+        ntxt = t(h["note"]) if h["note"] else ""
+        kosher = h["note"] and "כשר" in h["note"]["he"]
+        fe = ('<div class="hc-f"><span class="hc-fi icm icm-kosher">%s</span></div>' % te(T("כשרות בתוך המלון", "Kosher inside the hotel", "Casher dans l'hôtel"))) if kosher else ""
+        r = rec.get(h["name"])
+        walk = (f'<a class="hc-walk" href="{e(gwalk(h["name"] + ", " + dn + ", Greece", ch["addr"]))}" {EXT}>{te(T("מסלול הליכה לבית חב״ד", "Walking route to Chabad", "Itinéraire à pied vers le Beth Habad"))}</a>') if ch and h["dist"] else ""
+        lis += (f'<li class="hc t-{h["tier"]}" id="{hid}">' + (f'<div class="hc-rec icm icm-star">{te(HC_REC[r])}</div>' if r else "") +
+                f'<div class="hc-n" aria-hidden="true">{k + 1}</div><div class="hc-d"><div class="hc-w">{e(w1)}</div><div class="hc-mm">{e(w2)}</div></div>'
+                f'<div class="hc-m"><div class="hc-t"><h3 id="{hid}-n">{e(h["name"])}</h3>{tier}{stars}</div><div class="hc-meta">{score}</div>{fe}' + (f'<p>{e(ntxt)}</p>' if ntxt else "") + walk + '</div>'
+                f'<div class="hc-c"><a class="hc-btn" href="{e(booking_hotel(h["slug"]))}" {SP} aria-describedby="{hid}-n">{te(T("מחירים", "Prices", "Prix"))}</a></div></li>')
+    concept = f'<div class="hconcept">{rl}<div class="hbar">{filt}</div><ol class="hcl">{lis}</ol><p class="hc-empty" hidden>{te(T("אין מלון ברשימה שעונה על הסינון.", "No hotel on the list matches this filter.", "Aucun hôtel de la liste ne correspond à ce filtre."))}</p></div>'
     return (f'<section class="psec" id="hotels" aria-labelledby="s-ho"><h2 id="s-ho" class="ich">{icon("o-hotel")}{te(T("מלונות ליד בית חב״ד", "Hotels near the Chabad House", "Hôtels près du Beth Habad"))}</h2>'
             f'<p>{te(T("מלונות במרחק הליכה מבית חב״ד, לפי רמת מחיר. המרחק בקו אווירי לפי Booking. בכל מלון יש קישור למסלול הליכה בפועל עד בית חב״ד, עם זמן הליכה ועליות. בודקים אותו בשני הכיוונים לפני שמזמינים. הציונים נבדקו ב-", "Hotels within walking distance of the Chabad House, by price level. Distances are straight-line per Booking; each hotel links to the actual walking route to Chabad, with walking time and climbs - check it both ways before booking. Scores checked on ", "Hôtels à distance de marche du Beth Habad, par niveau de prix. Distances à vol d’oiseau selon Booking ; chaque hôtel renvoie à l’itinéraire réel à pied jusqu’au Beth Habad, avec durée et montées - vérifiez-le dans les deux sens avant de réserver. Notes relevées le "))}{fmt_date(UPD)}.</p>'
-            f'<div class="hotels">{cards}</div></section>')
+            f'{concept}{hotel_more(ch)}</section>')
+
+def hotel_more(ch):
+    """בוחרים תאריכים, ורק אז נטענת רשימת המלונות של Stay22."""
+    if not ch: return ""
+    opts = "".join('<option%s>%d</option>' % (" selected" if i == 2 else "", i) for i in range(1, 7))
+    return (f'<div class="hmore" data-hmore data-plat="{ch["lat"]:.6f}" data-plng="{ch["lon"]:.6f}"><h3>{te(T("מלונות נוספים עד קילומטר מבית חב״ד", "More hotels within 1 km of Chabad", "Plus d'hôtels à moins d'1 km du Beth Habad"))}</h3>'
+            f'<p class="hm-sub">{te(T("בוחרים תאריכים ורואים מלונות פנויים, עם תמונות ומחירים לתאריכים שלכם.", "Pick your dates to see available hotels, with photos and prices for your stay.", "Choisissez vos dates pour voir les hôtels disponibles, avec photos et prix pour votre séjour."))}</p>'
+            f'<div class="hm-grid"><label>{te(T("הגעה", "Check-in", "Arrivée"))}<input type="date" name="ci"></label><label>{te(T("עזיבה", "Check-out", "Départ"))}<input type="date" name="co"></label><label>{te(T("מבוגרים", "Adults", "Adultes"))}<select name="ad">{opts}</select></label></div>'
+            f'<p class="dmsg" aria-live="polite" data-msg="{te(T("בחרו תאריך הגעה ותאריך עזיבה, ואז לחצו שוב.", "Choose a check-in and check-out date, then tap again.", "Choisissez une date d’arrivée et de départ, puis touchez à nouveau."))}"></p>'
+            f'<button type="button" class="solid hm-go" data-s22go data-title="{te(T("מלונות פנויים ליד בית חב״ד (Stay22)", "Available hotels near Chabad (Stay22)", "Hôtels disponibles près du Beth Habad (Stay22)"))}" data-again="{te(T("עדכון התוצאות לתאריכים", "Update results for these dates", "Mettre à jour pour ces dates"))}">{te(T("הצגת מלונות פנויים", "Show available hotels", "Voir les hôtels disponibles"))}</button>'
+            f'<div class="hm-res" hidden><div class="s22tabs" role="group" aria-label="{te(T("תצוגת המלונות", "Hotel view", "Affichage des hôtels"))}"><button type="button" class="on" aria-pressed="true" data-v="listview">{te(T("תמונות", "Photos", "Photos"))}</button><button type="button" aria-pressed="false" data-v="map">{te(T("מפה", "Map", "Carte"))}</button></div>'
+            f'<div class="s22box"></div><p class="s22n">{te(T("קישורי שותפים דרך Stay22 · ההזמנה לא עולה לכם יותר", "Affiliate links via Stay22 · booking costs you nothing extra", "Liens affiliés via Stay22 · la réservation ne vous coûte rien de plus"))}</p></div>'
+            f'<a class="hm-alt" href="{e(booking_near(ch["lat"], ch["lon"], 1000))}" {SP}>{te(T("או לחפש ישר ב-Booking", "Or search directly on Booking", "Ou chercher directement sur Booking"))}</a></div>')
 
 def map_xy(lat, lon):
     x = (lon - MAP["LON0"]) * MAP["k"] * MAP["sx"]; y = (MAP["LAT1"] - lat) * MAP["sx"]
