@@ -438,10 +438,19 @@ def autolink(content, self_path):
         out.append(tok)
     return content[:m1] + "".join(out) + content[m2:]
 
+S22_AID = "kosherguides"
+def stay22(content, lang):
+    """קישורי Booking עוברים דרך Stay22 (קישורי שותפים), בשפת העמוד."""
+    def rep(m):
+        u = html.unescape(m.group(1))
+        return 'href="%s"' % html.escape("https://www.stay22.com/allez/booking?aid=%s&campaign=greekosher&lang=%s&link=%s" % (S22_AID, lang, quote_plus(u)), quote=True)
+    return re.sub(r'href="(https://www\.booking\.com/[^"]*)"', rep, content)
+
 def write(path, content):
     SEEN.clear()
     if not path.endswith('.html'): content = autolink(content, path)
     content = localize_links(content, L)
+    content = stay22(content, L)
     fp = os.path.join(OUT, "" if L == "he" else L, path, "index.html") if not path.endswith(".html") else os.path.join(OUT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w", encoding="utf-8").write(content)
