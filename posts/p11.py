@@ -11,9 +11,9 @@ HOTEL = ("מלון", "Hotel", "Hôtel"); APT = ("דירות", "Apartments", "App
 
 POST = {
  "slug": "kosher-restaurants-rhodes", "date": "2026-12-09", "img": "rhodes", "dest": "rhodes",
- "title": T("מסעדות כשרות ברודוס: המדריך המלא לאוכל כשר ולשבת באי (2026)",
-            "Kosher restaurants in Rhodes: the complete guide to kosher food and Shabbat on the island (2026)",
-            "Restaurants casher à Rhodes : le guide complet pour manger casher et passer Chabbat sur l'île (2026)"),
+ "title": T("מסעדות כשרות ברודוס: המדריך המלא לאוכל כשר ולשבת באי (2027)",
+            "Kosher restaurants in Rhodes: the complete guide to kosher food and Shabbat on the island (2027)",
+            "Restaurants casher à Rhodes : le guide complet pour manger casher et passer Chabbat sur l'île (2027)"),
  "desc": T("כל מה שצריך לדעת על אוכל כשר ברודוס: מסעדת ירושלים בבית חב״ד, הכשרות, שעות, סעודות שבת, שבת בקופסה, מלונות במרחק הליכה עם דקות הליכה, הגעה מהעיר העתיקה ומה עושים עם מסעדות שטוענות שהן כשרות.",
            "Everything about kosher food in Rhodes: the Jerusalem Restaurant at Chabad, its kashrut, hours, Shabbat meals, Shabbat in a Box, hotels within walking distance with walking minutes, getting there from the Old Town, and what to do about places claiming to be kosher.",
            "Tout sur le casher à Rhodes : le restaurant Jérusalem du Beth Habad, sa cacherout, ses horaires, les repas de Chabbat, le Chabbat en boîte, les hôtels à distance de marche avec les minutes à pied, l'accès depuis la vieille ville et que faire des établissements qui se disent casher."),

@@ -247,7 +247,7 @@ SEO_T = {
  "kosher-restaurants-athens": ("Kosher food in Athens 2027: kosher restaurants guide", "Restaurants casher à Athènes : guide complet (2026)"),
  "kosher-food-mykonos": ("Kosher food on Mykonos: what's there (2026)", "Manger casher à Mykonos : ce qui existe (2026)"),
  "kosher-food-crete": ("Kosher food in Crete: Chabad taverna & Le Chaim", "Manger casher en Crète : taverne Habad, Le Chaim"),
- "kosher-restaurants-rhodes": ("Kosher restaurants in Rhodes & Shabbat (2026)", "Restaurants casher à Rhodes et Chabbat (2026)"),
+ "kosher-restaurants-rhodes": ("Kosher restaurants in Rhodes & Shabbat (2027)", "Restaurants casher à Rhodes et Chabbat (2027)"),
  "kosher-restaurants-greece": ("Kosher restaurants in Greece by city & island", "Restaurants casher en Grèce par ville et île"),
  "winter-in-greece-kosher": ("Winter in Greece: where to go and eat kosher", "L'hiver en Grèce : où aller et manger casher"),
  "week-in-greece-kosher": ("A week in Greece eating kosher: Athens & Crete", "Une semaine casher en Grèce : Athènes et Crète"),
@@ -811,6 +811,8 @@ def guide_link(d):
     g = DEST_GUIDE.get(d["slug"])
     if not g: return ""
     ic = in_city(d)
+    if d["slug"] == "rhodes":
+        return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("מסעדות כשרות ברודוס: המדריך המלא", "Kosher restaurants in Rhodes: the complete guide", "Restaurants casher à Rhodes : le guide complet")))
     return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("המדריך המלא: אוכל כשר " + ic["he"], "The complete guide: kosher food " + ic["en"], "Le guide complet : manger casher " + ic["fr"])))
 def dest_page(d):
     slug = d["slug"]; mine = [p for p in PLACES if p["dest"] == slug]

@@ -122,6 +122,7 @@ EXTRA = {
                  T("כן: יד לזיכרון ומונסטיריוטס, ובית הכנסת של חב״ד במלון אסטוריה.", "Yes: Yad Lezikaron, Monastiriotes, and the Chabad synagogue at the Astoria Hotel.", "Oui : Yad Lezikaron, Monastiriotes et la synagogue Habad à l'hôtel Astoria."))],
     },
     "rhodes": {
+        "h1": T("אוכל כשר ברודוס", "Kosher Rhodes", "Rhodes casher"),
         "seo": T("אוכל כשר ברודוס - בית חב״ד, מסעדת ירושלים ומלונות קרובים", "Kosher Rhodes - Chabad, Jerusalem restaurant & nearby hotels", "Casher à Rhodes - Beth Habad, restaurant Jérusalem et hôtels proches"),
         "stay": T("בית חב״ד נמצא באזור איקסיה, על הכביש לאורך החוף המערבי, כחמישה קילומטרים מהעיר העתיקה. מי שרוצה ללכת ברגל לסעודת שבת ישן באיקסיה עצמה, שיש בה מלונות חוף רבים. מי שמעדיף את העיר העתיקה צריך להתארגן מראש עם אוכל לשבת לקחת.",
                   "The Chabad House is in the Ixia area, on the west-coast road about 5 km from the Old Town. To walk to the Shabbat meal, stay in Ixia itself, which has plenty of beach hotels. If you prefer the Old Town, arrange Shabbat food to go in advance.",
@@ -139,6 +140,7 @@ EXTRA = {
                  T("כן, לפסח 2027 פורסמו כמה תוכניות במלונות באי. הרשימה המלאה מופיעה בעמוד.", "Yes, several hotel programmes have been announced for Pesach 2027 - see the list on this page.", "Oui, plusieurs programmes ont été annoncés pour Pessah 2027 - voir la liste sur cette page."))],
     },
     "crete": {
+        "h1": T("אוכל כשר ובית חב״ד בכרתים", "Kosher food and Chabad in Crete", "Casher et Beth Habad en Crète"),
         "seo": T("אוכל כשר בכרתים - בית חב״ד בחרסוניסוס, מסעדות כשרות ומלונות", "Kosher Crete - Chabad Hersonissos, kosher restaurants & hotels", "Casher en Crète - Beth Habad d'Hersonissos, restaurants casher et hôtels"),
         "stay": T("מי ששומר כשרות ישן בדרך כלל בחרסוניסוס, ליד בית חב״ד והטברנה. העיר נמצאת על החוף הצפוני, כחצי שעה מנמל התעופה של הרקליון. משם אפשר לצאת לטיולי יום לקנוסוס, לספינלונגה ולאלונדה. מי שמתכנן כמה ימים בחאניה או ברתימנו במערב האי צריך להזמין אוכל מראש.",
                   "Kosher-keeping travellers usually stay in Hersonissos, near the Chabad House and taverna, on the north coast about half an hour from Heraklion airport. It's a good base for day trips to Knossos, Spinalonga and Elounda. If you plan a few days in Chania or Rethymno in the west, order food in advance.",
