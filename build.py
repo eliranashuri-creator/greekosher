@@ -89,7 +89,9 @@ def tp(prog, u):
     pr = TP[prog]
     return "https://tp.media/r?campaign_id=%d&marker=%s&p=%d&trs=%s&u=%s" % (pr["campaign_id"], TP["marker"], pr["p"], TP["trs"], quote_plus(u))
 def flights(dest_code):
-    d = datetime.date.fromisoformat(UPD) + datetime.timedelta(days=30); r = d + datetime.timedelta(days=7)
+    d = datetime.date.fromisoformat(UPD) + datetime.timedelta(days=30)
+    while d.weekday() in (4, 5): d += datetime.timedelta(days=1)  # לא בשישי או בשבת
+    r = d + datetime.timedelta(days=7)  # אותו יום בשבוע, גם הוא לא שישי או שבת
     return tp("aviasales", "https://www.aviasales.com/search/TLV%s%s%s2" % (d.strftime("%d%m"), dest_code, r.strftime("%d%m")))
 def yesim():
     return tp("yesim", {"he": "https://yesim.tech/he/country/greece/", "en": "https://yesim.tech/country/greece/", "fr": "https://yesim.tech/fr/country/greece/"}[L])
@@ -719,7 +721,7 @@ def hotel_cards(slug):
                 f'<div class="hc-n" aria-hidden="true">{k + 1}</div><div class="hc-d"><div class="hc-w">{e(w1)}</div><div class="hc-mm">{e(w2)}</div></div>'
                 f'<div class="hc-m"><div class="hc-t"><h3 id="{hid}-n">{e(h["name"])}</h3>{tier}{stars}</div><div class="hc-meta">{score}</div>{fe}' + (f'<p>{e(ntxt)}</p>' if ntxt else "") + walk + '</div>'
                 f'<div class="hc-c"><a class="hc-btn" href="{e(booking_hotel(h["slug"]))}" {SP} aria-describedby="{hid}-n">{te(T("מחירים", "Prices", "Prix"))}</a></div></li>')
-    concept = f'<div class="hconcept">{rl}<div class="hbar">{filt}</div><ol class="hcl">{lis}</ol><p class="hc-empty" hidden>{te(T("אין מלון ברשימה שעונה על הסינון.", "No hotel on the list matches this filter.", "Aucun hôtel de la liste ne correspond à ce filtre."))}</p></div>'
+    concept = f'<div class="hconcept">{rl}<div class="hbar">{filt}</div><ol class="hcl">{lis}</ol><p class="hc-empty" hidden>{te(T("אין מלון ברשימה שעונה על הסינון.", "No hotel on the list matches this filter.", "Aucun hôtel de la liste ne correspond à ce filtre."))}</p><p class="small hc-aff">{te(T("כפתורי המחירים הם קישורי שותפים דרך Stay22 ל-Booking. ההזמנה לא עולה לכם יותר.", "Price buttons are affiliate links to Booking via Stay22. Booking costs you nothing extra.", "Les boutons de prix sont des liens affiliés vers Booking via Stay22. La réservation ne vous coûte rien de plus."))} <a href="{href('disclosure/')}">{te(T("גילוי נאות", "Disclosure", "Transparence"))}</a></p></div>'
     return (f'<section class="psec" id="hotels" aria-labelledby="s-ho"><h2 id="s-ho" class="ich">{icon("o-hotel")}{te(T("מלונות ליד בית חב״ד", "Hotels near the Chabad House", "Hôtels près du Beth Habad"))}</h2>'
             f'<p>{te(T("מלונות במרחק הליכה מבית חב״ד, לפי רמת מחיר. המרחק בקו אווירי לפי Booking. בכל מלון יש קישור למסלול הליכה בפועל עד בית חב״ד, עם זמן הליכה ועליות. בודקים אותו בשני הכיוונים לפני שמזמינים. הציונים נבדקו ב-", "Hotels within walking distance of the Chabad House, by price level. Distances are straight-line per Booking; each hotel links to the actual walking route to Chabad, with walking time and climbs - check it both ways before booking. Scores checked on ", "Hôtels à distance de marche du Beth Habad, par niveau de prix. Distances à vol d’oiseau selon Booking ; chaque hôtel renvoie à l’itinéraire réel à pied jusqu’au Beth Habad, avec durée et montées - vérifiez-le dans les deux sens avant de réserver. Notes relevées le "))}{fmt_date(UPD)}.</p>'
             f'{concept}{hotel_more(ch)}</section>')

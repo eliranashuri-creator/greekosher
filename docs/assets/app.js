@@ -85,3 +85,8 @@
 })();
 // לחיצה על מספר בסרגל ההליכה קופצת למלון (קיצור דרך לעכבר ולמגע; הרשימה עצמה נגישה רגיל)
 document.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('.wr-dot[data-to]');if(!d)return;var t=document.getElementById(d.getAttribute('data-to'));if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hc-flash');setTimeout(function(){t.classList.remove('hc-flash')},1600)}});
+// תאריכי טיסה מתעדכנים: 30 יום מהיום, לא בשישי או בשבת, חזרה אחרי שבוע
+(function(){var d=new Date();d.setDate(d.getDate()+30);while(d.getDay()==5||d.getDay()==6)d.setDate(d.getDate()+1);var r=new Date(d);r.setDate(r.getDate()+7);
+var f=function(x){return('0'+x.getDate()).slice(-2)+('0'+(x.getMonth()+1)).slice(-2)};var re=/(aviasales\.com\/search\/[A-Z]{3})\d{4}([A-Z]{3})\d{4}/;
+document.querySelectorAll('a[href*="aviasales"]').forEach(function(a){try{var h=a.getAttribute('href');var u=new URL(h,location.href);var inner=u.searchParams.get('u');
+if(inner&&re.test(inner)){u.searchParams.set('u',inner.replace(re,'$1'+f(d)+'$2'+f(r)));a.setAttribute('href',u.toString())}else if(re.test(h)){a.setAttribute('href',h.replace(re,'$1'+f(d)+'$2'+f(r)))}}catch(e){}})})();
