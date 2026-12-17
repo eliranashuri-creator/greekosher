@@ -90,6 +90,7 @@ HOTELS = {
 # אזורי לינה, טיפים ושאלות נפוצות
 EXTRA = {
     "athens": {
+        "h1": T("אוכל כשר ומסעדות כשרות באתונה", "Kosher food and kosher restaurants in Athens", "Casher et restaurants casher à Athènes"),
         "seo": T("אוכל כשר באתונה - בית חב״ד, מסעדות כשרות ומלונות קרובים", "Kosher Athens - Chabad, kosher restaurants & nearby hotels", "Casher à Athènes - Beth Habad, restaurants casher et hôtels proches"),
         "stay": T("הכי נוח לישון בפסירי, ממש סביב בית חב״ד, או במונסטירקי ובטיסיו שבמרחק הליכה קצר. מפלאקה ההליכה לבית חב״ד לוקחת כרבע שעה. בפסירי יש הרבה ברים ומסעדות, ולכן בסופי שבוע יכול להיות רועש בלילה - כדאי לבקש חדר פנימי.",
                   "The easiest place to stay is Psiri, right around the Chabad House, or Monastiraki and Thissio a short walk away. From Plaka the walk takes about 15 minutes. Psiri is full of bars and restaurants, so weekend nights can be noisy - ask for a room at the back.",
@@ -107,6 +108,7 @@ EXTRA = {
                  T("כן. במכולת E-Kosher שבבניין של בית חב״ד, ובסופרמרקטים לפי רשימת המוצרים של חב״ד יוון.", "Yes - at the E-Kosher grocery in the Chabad House building, and in supermarkets using the Chabad of Greece products list.", "Oui - à l'épicerie E-Kosher dans l'immeuble du Beth Habad, et au supermarché avec la liste de Chabad Grèce."))],
     },
     "thessaloniki": {
+        "h1": T("אוכל כשר ובית חב״ד בסלוניקי", "Kosher food and Chabad in Thessaloniki", "Casher et Beth Habad à Thessalonique"),
         "seo": T("אוכל כשר בסלוניקי - בית חב״ד, מסעדה כשרה ומורשת יהודית", "Kosher Thessaloniki - Chabad, kosher restaurant & Jewish heritage", "Casher à Thessalonique - Beth Habad, restaurant casher et patrimoine juif"),
         "stay": T("כדאי לישון ליד מלון אסטוריה, בלדדיקה (Ladadika) שליד הנמל או סביב כיכר אריסטוטלוס. אסטוריה עצמו הוא הבחירה הכי נוחה לשבת, כי בית חב״ד והמסעדה בתוכו. בתי הכנסת יד לזיכרון ומונסטיריוטס נמצאים במרכז, במרחק הליכה.",
                   "Stay near the Astoria Hotel, in Ladadika by the port or around Aristotelous Square. The Astoria itself is the easiest choice for Shabbat, since Chabad and the restaurant are inside. The Yad Lezikaron and Monastiriotes synagogues are in the centre, within walking distance.",

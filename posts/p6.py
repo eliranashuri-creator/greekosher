@@ -4,7 +4,7 @@ from data import T
 POST = {
  "slug": "pesach-2027-greece", "date": "2026-12-07", "img": "crete",
  "title": T("פסח 2027 ביוון: איך בוחרים תוכנית כשרה, ומה פורסם עד עכשיו", "Pesach 2027 in Greece: how to choose a kosher programme, and what's been announced", "Pessah 2027 en Grèce : comment choisir un programme casher, et ce qui est annoncé"),
- "desc": T("התאריכים, התוכניות שפורסמו בכרתים, ברודוס, במיקונוס ובפלופונס, השאלות שצריך לשאול את המארגן לפני ששולמים מקדמה, ואיך עושים פסח ביוון גם בלי מלון כשר.",
+ "desc": T("נופש פסח ביוון 2027: התוכניות שפורסמו בכרתים, ברודוס, במיקונוס ובפלופונס, מה לשאול את המארגן לפני שמשלמים מקדמה, ואיך עושים פסח בלי מלון כשר.",
            "The dates, the programmes announced in Crete, Rhodes, Mykonos and the Peloponnese, the questions to ask an organiser before paying a deposit, and how to do Pesach in Greece without a kosher hotel.",
            "Les dates, les programmes annoncés en Crète, à Rhodes, à Mykonos et dans le Péloponnèse, les questions à poser avant de verser un acompte, et comment vivre Pessah en Grèce sans hôtel casher."),
  "dest": 'crete',
@@ -18,7 +18,7 @@ POST = {
   ("p", T("יוון הפכה בשנים האחרונות לאחד היעדים המבוקשים לפסח. היא קרובה לישראל ולאירופה, בסוף אפריל מזג האוויר בה כבר נעים, והמלונות הגדולים בכרתים וברודוס מתאימים לתוכניות של מאות אורחים. מצד שני, ההבדלים בין התוכניות גדולים מאוד, וזה נכון גם בכשרות, גם במה שהמחיר כולל וגם במי שעומד מאחורי ההבטחות. המדריך הזה יעזור לכם לבחור בעיניים פקוחות.",
              "Greece has become one of the most sought-after Pesach destinations in recent years: it's close to Israel and Europe, the weather in late April is pleasant, and the big hotels in Crete and Rhodes suit programmes of hundreds of guests. But programmes differ enormously - in kashrut, in what's included and in who stands behind the promises. This guide helps you choose with your eyes open.",
              "La Grèce est devenue ces dernières années l'une des destinations les plus prisées pour Pessah : proche d'Israël et de l'Europe, agréable fin avril, avec de grands hôtels en Crète et à Rhodes adaptés à des programmes de centaines de personnes. Mais les programmes diffèrent énormément - en cacherout, en contenu et en fiabilité. Ce guide vous aide à choisir en connaissance de cause.")),
-  ("h2", T("התוכניות שפורסמו לפסח 2027", "Programmes announced for Pesach 2027", "Programmes annoncés pour Pessah 2027")),
+  ("h2", T("נופש פסח ביוון 2027: התוכניות שפורסמו", "Pesach vacation in Greece 2027: announced programmes", "Séjour de Pessah en Grèce 2027 : programmes annoncés")),
   ("p", T("ריכזנו כאן תוכניות שהמארגנים עצמם פרסמו, עם פרטי ההשגחה כפי שהופיעו אצלם.",
              "Here are programmes published by the organisers themselves, with supervision details as they state them.",
              "Voici les programmes publiés par les organisateurs eux-mêmes, avec les détails de supervision tels qu'ils les indiquent.")),

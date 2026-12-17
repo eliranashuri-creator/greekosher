@@ -674,6 +674,11 @@ def ruler_levels(ps, gap=4.2):
 
 HC_REC = {"near": T("הכי קרוב לבית חב״ד", "Closest to Chabad", "Le plus proche du Beth Habad"), "score": T("הדירוג הגבוה ביותר", "Top rated", "Le mieux noté"),
           "budget": T("הכי קרוב במחיר נוח", "Closest budget option", "Le plus proche à petit prix"), "lux": T("הכי קרוב ביוקרה", "Closest luxury option", "Le plus proche en luxe")}
+def _hotels_h(slug):
+    n = next(d for d in DESTS if d["slug"] == slug)["name"]
+    return T("מלונות ליד בית חב״ד ב%s" % n["he"], "Hotels near the Chabad House in %s" % n["en"], "Hôtels près du Beth Habad à %s" % n["fr"])
+
+
 def hotel_cards(slug):
     hs = HOTELS.get(slug) or []
     if not hs: return ""
@@ -722,7 +727,7 @@ def hotel_cards(slug):
                 f'<div class="hc-m"><div class="hc-t"><h3 id="{hid}-n">{e(h["name"])}</h3>{tier}{stars}</div><div class="hc-meta">{score}</div>{fe}' + (f'<p>{e(ntxt)}</p>' if ntxt else "") + walk + '</div>'
                 f'<div class="hc-c"><a class="hc-btn" href="{e(booking_hotel(h["slug"]))}" {SP} aria-describedby="{hid}-n">{te(T("מחירים", "Prices", "Prix"))}</a></div></li>')
     concept = f'<div class="hconcept">{rl}<div class="hbar">{filt}</div><ol class="hcl">{lis}</ol><p class="hc-empty" hidden>{te(T("אין מלון ברשימה שעונה על הסינון.", "No hotel on the list matches this filter.", "Aucun hôtel de la liste ne correspond à ce filtre."))}</p><p class="small hc-aff">{te(T("כפתורי המחירים הם קישורי שותפים דרך Stay22 ל-Booking. ההזמנה לא עולה לכם יותר.", "Price buttons are affiliate links to Booking via Stay22. Booking costs you nothing extra.", "Les boutons de prix sont des liens affiliés vers Booking via Stay22. La réservation ne vous coûte rien de plus."))} <a href="{href('disclosure/')}">{te(T("גילוי נאות", "Disclosure", "Transparence"))}</a></p></div>'
-    return (f'<section class="psec" id="hotels" aria-labelledby="s-ho"><h2 id="s-ho" class="ich">{icon("o-hotel")}{te(T("מלונות ליד בית חב״ד", "Hotels near the Chabad House", "Hôtels près du Beth Habad"))}</h2>'
+    return (f'<section class="psec" id="hotels" aria-labelledby="s-ho"><h2 id="s-ho" class="ich">{icon("o-hotel")}{te(_hotels_h(slug))}</h2>'
             f'<p>{te(T("מלונות במרחק הליכה מבית חב״ד, לפי רמת מחיר. המרחק בקו אווירי לפי Booking. בכל מלון יש קישור למסלול הליכה בפועל עד בית חב״ד, עם זמן הליכה ועליות. בודקים אותו בשני הכיוונים לפני שמזמינים. הציונים נבדקו ב-", "Hotels within walking distance of the Chabad House, by price level. Distances are straight-line per Booking; each hotel links to the actual walking route to Chabad, with walking time and climbs - check it both ways before booking. Scores checked on ", "Hôtels à distance de marche du Beth Habad, par niveau de prix. Distances à vol d’oiseau selon Booking ; chaque hôtel renvoie à l’itinéraire réel à pied jusqu’au Beth Habad, avec durée et montées - vérifiez-le dans les deux sens avant de réserver. Notes relevées le "))}{fmt_date(UPD)}.</p>'
             f'{concept}{hotel_more(ch)}</section>')
 
@@ -1105,6 +1110,8 @@ def shabbat_page():
     pes = "".join(pesach_card(x) for x in PESACH)
     qs = [(t(T("מתי נכנסת ויוצאת שבת ביוון?", "When does Shabbat start and end in Greece?", "Quand commence et finit Chabbat en Grèce ?")),
            t(T("זה משתנה לפי עיר ולפי עונה. בחורף הדלקת הנרות היא בסביבות 16:30-17:00 וצאת השבת כשעה אחר כך, ובקיץ הדלקת הנרות אחרי 20:00. בטבלה בראש העמוד מופיעים הזמנים של השבת הקרובה לכל יעד.", "It varies by city and season. In winter candle lighting is around 16:30-17:00 with Shabbat ending about an hour later; in summer candle lighting is after 20:00. The table at the top of this page has this coming Shabbat's times for each destination.", "Cela dépend de la ville et de la saison. L'hiver, l'allumage est vers 16h30-17h et la sortie environ une heure après ; l'été, l'allumage est après 20h. Le tableau en haut de page donne les horaires du prochain Chabbat par destination."))),
+          (t(T("מתי יוצאת השבת ביוון השבוע?", "What time does Shabbat end in Greece this week?", "À quelle heure finit Chabbat en Grèce cette semaine ?")),
+           t(T("צאת השבת של השבוע הקרוב מופיעה בטבלה בראש העמוד, לכל יעד בנפרד: אתונה, סלוניקי, רודוס, כרתים ומיקונוס. בחורף השבת יוצאת בערך בין 17:30 ל-18:00, ובקיץ אחרי 21:00.", "This week's Shabbat end time is in the table at the top of the page, for each destination: Athens, Thessaloniki, Rhodes, Crete and Mykonos. In winter Shabbat ends roughly between 17:30 and 18:00, and in summer after 21:00.", "L'heure de sortie de Chabbat de cette semaine figure dans le tableau en haut de la page, pour chaque destination : Athènes, Thessalonique, Rhodes, la Crète et Mykonos. En hiver, Chabbat se termine vers 17h30-18h, et en été après 21h."))),
           (t(T("איפה יש סעודות שבת ביוון?", "Where are there Shabbat meals in Greece?", "Où trouver des repas de Chabbat en Grèce ?")),
            t(T("סעודות שבת בהרשמה מראש מתקיימות בבתי חב״ד באתונה, בסלוניקי, ברודוס ובכרתים כל השנה, ובמיקונוס בעונה.", "Shabbat meals by advance registration are held at the Chabad Houses in Athens, Thessaloniki, Rhodes and Crete year-round, and in Mykonos in season.", "Des repas de Chabbat sur inscription ont lieu aux Beth Habad d'Athènes, Thessalonique, Rhodes et de Crète toute l'année, et à Mykonos en saison."))),
           (t(T("אילו תוכניות פסח כשרות יש ביוון ב-2027?", "Which kosher Pesach programmes run in Greece in 2027?", "Quels programmes de Pessah casher en Grèce en 2027 ?")),
