@@ -557,3 +557,25 @@ nav.wrap.jump{margin-top:14px}
 .wr-dot span{position:relative;z-index:1}
 .hc.hc-flash{outline:3px solid #9fd3c3;outline-offset:2px}
 .hc-aff{margin:12px 2px 0;line-height:1.6}
+/* attraction detail + airport transfer pages */
+.adet .dpic{margin:14px 0 0;border-radius:18px;overflow:hidden}
+.adet .dpic img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;max-height:480px}
+.adet .dpic figcaption{font-size:12px;padding:6px 4px;opacity:.75}.adet .dpic figcaption a{color:inherit}
+.dethead h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:16px 0 8px}.dethead h1 small{display:block;font-size:.42em;font-weight:500;opacity:.7;margin-top:6px}
+.dfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.dfacts div{border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:10px 12px;min-width:0}
+.dfacts dt{font-size:12.5px;opacity:.7}.dfacts dd{margin:2px 0 0;font-weight:700}
+.dsee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcard{border:1px solid rgba(0,0,0,.1);border-radius:16px;padding:14px 16px;min-width:0}.dcard h3{margin:0 0 6px;font-size:17px}.dcard p{margin:0;line-height:1.7}
+.dtips li{margin:6px 0;line-height:1.7}
+.dsib{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dsib a{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid rgba(0,0,0,.1);border-radius:14px;text-decoration:none}
+.dsib span{font-size:13.5px;opacity:.75}
+.amore2{margin:4px 0 8px;font-weight:700}
+.landblk{margin:18px 0;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#fff4dc,#e3f1fb);border:1px solid #f1c97a;color:#13263a}
+.landblk .lk{margin:0;color:#9a5b00;font-weight:800;font-size:14px}.landblk h2{margin:4px 0 6px;font-size:22px}.landblk p{margin:0 0 8px;line-height:1.7}
+.stickcta{display:none}
+@media(max-width:760px){.dfacts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dsee{grid-template-columns:minmax(0,1fr)}
+.stickcta{display:block;position:fixed;inset-inline:0;bottom:64px;z-index:30;padding:8px 14px}
+.stickcta a{display:block;text-align:center;background:#0d5c8f;color:#fff;font-weight:800;padding:12px;border-radius:99px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+body:has(.stickcta){padding-bottom:70px}}

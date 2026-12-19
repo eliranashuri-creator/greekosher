@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """GreeKosher - מחולל אתר סטטי קל. python3 build.py  →  docs/ (GitHub Pages)."""
 import os, json, re, shutil, hashlib, datetime, html
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, quote
 from data import T, CONFIG as CFG, DESTS, P as PLACES, CATS, CAT_ICON, STATUS, CHIP, PESACH, SUPERMARKETS, KOSHER_LIST, BASIS
 from data_extra import PHOTOS, BLOG_PHOTOS, HOTELS, EXTRA, TIER, GREEK_NAMES
 import legal
@@ -279,12 +279,13 @@ def seo_desc(d, lim=158):
     i = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
     if i >= 90: return cut[:i + 1]
     return cut.rsplit(" ", 1)[0].rstrip(",;:-") + "…"
-def page(path, title, desc, body, jsonld=None, og=None, active=""):
+def page(path, title, desc, body, jsonld=None, og=None, active="", langs=None):
     canon = abs_url(path)
     full = "GreeKosher | " + t(CFG["tagline"]) if not title else seo_title(title)
     desc = seo_desc(desc)
-    alts = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, e(abs_url(path, l))) for l in LANGS) + '<link rel="alternate" hreflang="x-default" href="%s">' % e(abs_url(path, "he"))
-    lsw = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (e(href(path, l)), l, l, ' aria-current="true"' if l == L else "", LANG_LABEL[l]) for l in LANGS)
+    LL = langs or LANGS
+    alts = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (l, e(abs_url(path, l))) for l in LL) + '<link rel="alternate" hreflang="x-default" href="%s">' % e(abs_url(path, "he"))
+    lsw = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (e(href(path, l)), l, l, ' aria-current="true"' if l == L else "", LANG_LABEL[l]) for l in LL)
     nav = '<a href="%s#destinations">%s</a>' % (href(""), te(UI["dests"])) + "".join('<a href="%s"%s>%s</a>' % (href(p), ' aria-current="page"' if active == p else "", te(x)) for p, x in nav_items()[1:])
     ld = "".join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False) for o in (jsonld or []))
     bn = [("", "o-map", UI["dests"], "#destinations"), ("shabbat/", "o-shabbat", T("שבת", "Shabbat", "Chabbat"), ""),
@@ -799,7 +800,7 @@ def attractions_page(d):
         btn = ('<a class="cta pri" href="%s" %s>%s</a>' % (e(u), SP, te(BOOK_GYG))) if u else ""
         free = "" if u else '<p class="afree">%s</p>' % te(T("אין צורך בהזמנה מראש - מגיעים בעצמכם.", "No booking needed - just go.", "Pas besoin de réserver - on y va librement."))
         if not u and (slug, i) in FREE_PH: w = fig(PHOTOS[slug][FREE_PH[(slug, i)]], "(max-width:860px) 92vw, 460px", "aphoto")
-        secs += f'<section class="aitem" id="a{i}"><div class="abody"><h2><span class="anum">{i + 1}</span>{te(a["name"])}</h2><p class="ameta">{te(T("משך", "Time", "Durée"))}{CL()}{te(a["time"])}</p><p>{te(a["text"])}</p>{tip}{free}<div class="ctas">{btn}</div></div>{w}</section>'
+        secs += f'<section class="aitem" id="a{i}"><div class="abody"><h2><span class="anum">{i + 1}</span>{('<a href="%s">%s</a>' % (adx_url(slug, i), te(a["name"]))) if adx_url(slug, i) else te(a["name"])}</h2>{('<p class="amore2"><a href="%s">למדריך המלא ←</a></p>' % adx_url(slug, i)) if adx_url(slug, i) else ""}<p class="ameta">{te(T("משך", "Time", "Durée"))}{CL()}{te(a["time"])}</p><p>{te(a["text"])}</p>{tip}{free}<div class="ctas">{btn}</div></div>{w}</section>'
     body = f"""{crumb_html([(t(UI['home']), ''), (nm, 'd/%s/' % slug), (t(T('אטרקציות', 'Attractions', 'Activités')), 'd/%s/attractions/' % slug)])}
 <div class="wrap apage">
 <header class="ahero"><div class="eyebrow">{te(d['area'])}</div><h1>{e(h1)}</h1><p class="lead answer">{e(answer)}</p>{fig(PHOTOS[slug][ATTR_HERO[slug]], "(max-width:1240px) 100vw, 1240px", "abanner", eager=True) if PHOTOS.get(slug) else ""}<dl class="afacts">{fhtml}</dl></header>
@@ -890,6 +891,84 @@ def guide_link(d):
     if d["slug"] == "rhodes":
         return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("מסעדות כשרות ברודוס: המדריך המלא", "Kosher restaurants in Rhodes: the complete guide", "Restaurants casher à Rhodes : le guide complet")))
     return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("המדריך המלא: אוכל כשר " + ic["he"], "The complete guide: kosher food " + ic["en"], "Le guide complet : manger casher " + ic["fr"])))
+# ---------- attraction detail pages + airport transfer pages (Hebrew only) ----------
+ADX = json.load(open(os.path.join(ROOT, "attr_detail.json"), encoding="utf-8"))
+def _wm_thumb(fn, w):
+    import hashlib as _h
+    n = fn.replace(" ", "_"); m = _h.md5(n.encode("utf-8")).hexdigest()
+    q = quote(n)
+    return "https://upload.wikimedia.org/wikipedia/commons/thumb/%s/%s/%s/%dpx-%s" % (m[0], m[:2], q, w, q)
+def adx_url(slug, i):
+    P = ADX["pages"].get(slug) or []
+    return href("d/%s/attractions/%s/" % (slug, P[i]["s"])) if (L == "he" and i < len(P)) else ""
+def land_html(slug):
+    a = ADX["airports"].get(slug)
+    if not a or L != "he": return ""
+    return (f'<aside class="landblk"><p class="lk">נוחתים ב{te(next(x for x in DESTS if x["slug"] == slug)["name"])}?</p><h2>מהשדה למלון, בלי לחץ</h2>'
+            f'<p>נהג מחכה לכם באולם הנוסעים עם שלט בשמכם, עוקב אחרי הטיסה אם היא מתעכבת, ומביא אתכם עד דלת המלון במחיר קבוע מראש.</p>'
+            f'<div class="ctas"><a class="cta pri" href="{href("d/%s/airport-transfer/" % slug)}">כל האפשרויות מ{e(a["ap"])}</a><a class="cta" href="{e(kiwitaxi())}" {SP}>להזמנת הסעה במחיר קבוע</a></div></aside>')
+def detail_pages():
+    if L != "he": return
+    for slug, P in ADX["pages"].items():
+        d = next(x for x in DESTS if x["slug"] == slug); tr = TRIP[slug]; nm = t(d["name"])
+        for i, x in enumerate(P):
+            a = tr["list"][i]; path = "d/%s/attractions/%s/" % (slug, x["s"]); name = t(a["name"])
+            im = ADX["img"].get("%s-%d" % (slug, i))
+            if im:
+                src = _wm_thumb(im[0], 1280); og = src
+                figh = f'<figure class="dpic"><img src="{e(src)}" srcset="{e(_wm_thumb(im[0], 640))} 640w, {e(_wm_thumb(im[0], 960))} 960w, {e(src)} 1280w" sizes="(max-width:900px) 100vw, 900px" alt="{e(name)}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"><figcaption>צילום: <a href="https://commons.wikimedia.org/wiki/File:{e(quote(im[0].replace(" ", "_")))}" {EXT}>{e(im[2])}</a> · {lic_link(im[1])} · Wikimedia Commons</figcaption></figure>'
+            elif slug == "crete" and i == 0 and PHOTOS.get("crete"):
+                p = PHOTOS["crete"][1]; og = p["u"]
+                figh = fig(p, "(max-width:900px) 100vw, 900px", "dpic", eager=True)
+            else:
+                figh = ""; og = None
+            u, tid = gyg_of(slug, i)
+            if not u: u = gyg_search(a["name"]["en"] + " " + d["name"]["en"], "greekosher-attr-detail")
+            w = gyg_avail(tid) if tid else gyg_widget(gyg_q(slug, i, a, d), 2)
+            btn = f'<a class="cta pri" href="{e(u)}" {SP}>לבדוק מחיר וזמינות ב-<bdi>GetYourGuide</bdi></a>'
+            sib = "".join(f'<li><a href="{href("d/%s/attractions/%s/" % (slug, y["s"]))}"><b>{te(tr["list"][j]["name"])}</b><span>{te(tr["list"][j]["time"])}</span></a></li>' for j, y in enumerate(P) if j != i)
+            tip = f'<p class="atip">{icon("o-attraction")} {te(a["tip"])}</p>' if a.get("tip") else ""
+            body = f"""{crumb_html([(t(UI['home']), ''), (nm, 'd/%s/' % slug), ('אטרקציות', 'd/%s/attractions/' % slug), (name, path)])}
+<div class="wrap adet">
+{figh}
+<header class="dethead"><h1>{e(name)} <small lang="en" dir="ltr">{e(a['name']['en'])}</small></h1><p class="lead">{te(a['text'])}</p>
+<dl class="dfacts"><div><dt>יעד</dt><dd>{e(nm)}</dd></div><div><dt>משך</dt><dd>{te(a['time'])}</dd></div><div><dt>מתי לבוא</dt><dd>{e(x['when'].split('.')[0])}</dd></div></dl>
+<div class="ctas">{btn}<a class="cta" href="{e(gmaps(a['name']['en'] + ' ' + d['name']['en'] + ' Greece'))}" {EXT}>ניווט במפה</a></div></header>
+<section class="psec"><h2>מה רואים</h2><div class="dsee">{"".join(f'<div class="dcard"><h3>{e(h)}</h3><p>{e(p_)}</p></div>' for h, p_ in x['see'])}</div></section>
+<section class="psec"><h2>איך מגיעים</h2><p>{e(x['how'])}</p><h3>מתי הכי כדאי</h3><p>{e(x['when'])}</p></section>
+<section class="psec" id="book"><h2>כרטיסים וסיורים</h2><p>{e(x['tix'])}</p>{w}<div class="ctas">{btn}</div><p class="small">{te(UI['sponsored'])}</p></section>
+<section class="psec"><h2>טיפים</h2><ul class="dtips">{"".join('<li>%s</li>' % e(z) for z in x['tips'])}</ul>{tip}
+<p class="atip">הארוחות בסיורים המאורגנים לא כשרות. מי ששומר כשרות מצטייד מראש - את המקומות הכשרים ב{e(nm)} תמצאו <a href="{href('d/%s/' % slug)}">בעמוד היעד</a>.</p></section>
+{land_html(slug)}
+<section class="psec"><h2>שאלות נפוצות על {e(name)}</h2>{faq_html(x['faq'])}</section>
+<section class="psec"><h2>עוד אטרקציות ב{e(nm)}</h2><ul class="dsib">{sib}<li><a href="{href('d/%s/attractions/' % slug)}"><b>כל האטרקציות ב{e(nm)}</b><span>טבלה וסיורים מומלצים</span></a></li></ul></section>
+<p class="small">דמי כניסה, שעות ותנאים משתנים, ולכן בודקים אותם מול המפעיל או האתר הרשמי לפני היציאה.</p>
+<div class="stickcta"><a href="{e(u)}" {SP}>מחיר וזמינות: {e(name)}</a></div>
+</div>"""
+            ld = [crumbs([(t(UI["home"]), ""), (nm, "d/%s/" % slug), ("אטרקציות", "d/%s/attractions/" % slug), (name, path)]),
+                  {"@context": "https://schema.org", "@type": "TouristAttraction", "name": name, "alternateName": a["name"]["en"], "description": x["d"], "url": abs_url(path), **({"image": og} if og else {}), "containedInPlace": {"@type": "City", "name": nm}},
+                  faq_ld(x["faq"])]
+            write(path, page(path, x["t"], x["d"], body, ld, og=og, langs=["he"]))
+    for slug, a in ADX["airports"].items():
+        d = next(x for x in DESTS if x["slug"] == slug); nm = t(d["name"]); path = "d/%s/airport-transfer/" % slug; u = kiwitaxi()
+        ttl = "הסעה משדה התעופה ב%s למלון: אפשרויות, זמנים וטיפים" % nm
+        dsc = "איך מגיעים מ%s למלון: הסעה פרטית עם נהג שמחכה עם שלט, מונית ותחבורה ציבורית. זמני נסיעה וטיפים לנחיתה מישראל." % a["ap"]
+        P = ADX["pages"].get(slug) or []
+        body = f"""{crumb_html([(t(UI['home']), ''), (nm, 'd/%s/' % slug), ('הסעה משדה התעופה', path)])}
+<div class="wrap adet">
+{fig(PHOTOS[slug][0], "(max-width:900px) 100vw, 900px", "dpic", eager=True) if PHOTOS.get(slug) else ""}
+<header class="dethead"><p class="eyebrow">{e(a['ap'])} · {a['code']}</p><h1>הסעה משדה התעופה ב{e(nm)} למלון</h1><p class="lead">{e(a['lead'])}</p>
+<dl class="dfacts"><div><dt>מרחק ל{e(a['area'])}</dt><dd>{e(a['dist'])}</dd></div><div><dt>זמן נסיעה</dt><dd>{e(a['time'])}</dd></div><div><dt>מחיר</dt><dd>קבוע מראש</dd></div></dl>
+<div class="ctas"><a class="cta pri" href="{e(u)}" {SP}>להזמנת הסעה במחיר קבוע</a></div></header>
+<section class="psec"><h2>איך זה עובד</h2><div class="dsee"><div class="dcard"><h3>1. מזמינים מראש</h3><p>בוחרים רכב לפי מספר הנוסעים והמזוודות, ומוסרים מספר טיסה וכתובת מלון.</p></div><div class="dcard"><h3>2. הנהג עוקב אחרי הטיסה</h3><p>אם הטיסה מתעכבת, שעת האיסוף מתעדכנת.</p></div><div class="dcard"><h3>3. מחכים לכם עם שלט</h3><p>ביציאה מאולם הנוסעים מחכה נהג עם שלט בשמכם.</p></div><div class="dcard"><h3>4. עד דלת המלון</h3><p>בלי מיקוח ובלי לחפש מונית אחרי הטיסה.</p></div></div></section>
+<section class="psec"><h2>כל הדרכים להגיע מ{e(a['ap'])}</h2><div class="dsee">{"".join(f'<div class="dcard"><h3>{e(h)}</h3><p>{e(p_)}</p></div>' for h, p_ in a['opts'])}</div><div class="ctas"><a class="cta pri" href="{e(u)}" {SP}>לבדוק מחיר להסעה פרטית</a><a class="cta" href="{e(yesim())}" {SP}>eSIM ליוון</a><a class="cta" href="{href('d/%s/' % slug)}#stay">איפה לישון</a></div><p class="small">{te(UI['sponsored'])}</p></section>
+<section class="psec"><h2>שאלות נפוצות</h2>{faq_html(a['faq'])}</section>
+{('<section class="psec"><h2>מה עושים ב%s</h2><ul class="dsib">%s</ul></section>' % (e(nm), "".join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (href("d/%s/attractions/%s/" % (slug, y["s"])), te(TRIP[slug]["list"][j]["name"]), te(TRIP[slug]["list"][j]["time"])) for j, y in enumerate(P)))) if P else ""}
+<div class="stickcta"><a href="{e(u)}" {SP}>הסעה מהשדה במחיר קבוע</a></div>
+</div>"""
+        ld = [crumbs([(t(UI["home"]), ""), (nm, "d/%s/" % slug), ("הסעה משדה התעופה", path)]), {"@context": "https://schema.org", "@type": "Airport", "iataCode": a["code"]}, faq_ld(a["faq"])]
+        write(path, page(path, ttl, dsc, body, ld, langs=["he"]))
+
 def dest_page(d):
     slug = d["slug"]; mine = [p for p in PLACES if p["dest"] == slug]
     secs = guide_link(d)
@@ -920,6 +999,7 @@ def dest_page(d):
     desc = d["tagline"][L] + ". " + d["intro"][L][:150].rsplit(" ", 1)[0] + "..."
     body = f"""{crumb_html([(t(UI['home']), ''), (t(d['name']), 'd/%s/' % slug)])}
 {dest_hero(d, jump)}
+<div class="wrap">{land_html(slug)}</div>
 <div class="wrap dgrid">
 <div class="dmain">
 <p class="lead">{te(d['intro'])}</p>
@@ -1368,6 +1448,7 @@ def main():
     for L in LANGS:
         home()
         for d in DESTS: dest_page(d); attractions_page(d)
+        detail_pages()
         shabbat_page(); blog_pages(); heritage_page(); info_page(); kashrut_page(); products_page(); how_page(); about_page(); join_page(); legal_pages()
     not_found(); llms(); llms_full(); sitemap()
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
