@@ -1222,7 +1222,10 @@ def products_page():
 <li>{te(T('רכיבים משתנים - בודקים את האריזה בכל פעם.', 'Ingredients change - check the packaging every time.', 'Les ingrédients changent - vérifiez l’emballage à chaque fois.'))}</li>
 </ul>
 <h2>{te(T('מכולות כשרות', 'Kosher groceries', 'Épiceries casher'))}</h2>
-<div class="plist">{"".join(place_card(p, True) for p in PLACES if p["cat"] == "shop")}</div>"""
+<div class="plist">{"".join(place_card(p, True) for p in PLACES if p["cat"] == "shop")}</div>
+<h2>{te(T('מתכננים טיול לאתונה?', 'Planning a trip to Athens?', 'Vous préparez un voyage à Athènes ?'))}</h2>
+<p>{te(T('הכול במקום אחד: טיסה, לינה במרחק הליכה מבית חב״ד, הסעה מהשדה ו-eSIM. חלק מהקישורים הם קישורי שותפים, בלי תוספת מחיר עבורכם.', 'Everything in one place: flights, a stay within walking distance of Chabad, an airport transfer and an eSIM. Some links are affiliate links, at no extra cost to you.', 'Tout au même endroit : vols, hébergement à distance de marche du Beth Habad, transfert aéroport et eSIM. Certains liens sont affiliés, sans surcoût pour vous.'))}</p>
+{kit(next(d for d in DESTS if d["slug"] == "athens"))}"""
     article("products/", t(T("מוצרים כשרים בסופר ביוון", "Kosher products in Greek supermarkets", "Produits casher dans les supermarchés grecs")),
             t(T("איך קונים כשר בסופרמרקט ביוון: רשימת המוצרים של חב״ד יוון, רשתות AB ו-Sklavenitis, ומכולות כשרות באתונה, בסלוניקי ובכרתים.", "How to buy kosher in Greek supermarkets: the Chabad of Greece products list, AB and Sklavenitis, and kosher groceries in Athens, Thessaloniki and Crete.", "Acheter casher au supermarché en Grèce : la liste de Chabad Grèce, AB et Sklavenitis, et les épiceries casher d’Athènes, Thessalonique et de Crète.")), inner)
 
