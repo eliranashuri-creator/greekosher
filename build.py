@@ -888,9 +888,10 @@ def guide_link(d):
     g = DEST_GUIDE.get(d["slug"])
     if not g: return ""
     ic = in_city(d)
+    allgr = ('<p class="dguide">%s <a href="%s">%s</a></p>' % (te(T("משווים בין יעדים? כל הערים והאיים במקום אחד:", "Comparing destinations? Every city and island in one place:", "Vous comparez les destinations ? Toutes les villes et îles au même endroit :")), href("blog/kosher-restaurants-greece/"), te(T("מסעדות כשרות ביוון", "kosher restaurants in Greece", "restaurants casher en Grèce")))) if d["slug"] in ("athens", "rhodes", "crete") and g != "kosher-restaurants-greece" else ""
     if d["slug"] == "rhodes":
-        return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("מסעדות כשרות ברודוס: המדריך המלא", "Kosher restaurants in Rhodes: the complete guide", "Restaurants casher à Rhodes : le guide complet")))
-    return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("המדריך המלא: אוכל כשר " + ic["he"], "The complete guide: kosher food " + ic["en"], "Le guide complet : manger casher " + ic["fr"])))
+        return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("מסעדות כשרות ברודוס: המדריך המלא", "Kosher restaurants in Rhodes: the complete guide", "Restaurants casher à Rhodes : le guide complet"))) + allgr
+    return '<p class="dguide"><a href="%s">%s</a></p>' % (href("blog/%s/" % g), te(T("המדריך המלא: אוכל כשר " + ic["he"], "The complete guide: kosher food " + ic["en"], "Le guide complet : manger casher " + ic["fr"]))) + allgr
 # ---------- attraction detail pages + airport transfer pages (Hebrew only) ----------
 ADX = json.load(open(os.path.join(ROOT, "attr_detail.json"), encoding="utf-8"))
 def _wm_thumb(fn, w):
