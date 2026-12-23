@@ -2,6 +2,15 @@
 
 > Independent guide for kosher-keeping travellers in Greece and the Greek islands: Chabad Houses, kosher restaurants, groceries, Shabbat meals and Pesach programmes. Every place lists an official source and the date it was last checked. Available in Hebrew (https://greekosher.com/), English (https://greekosher.com/en/) and French (https://greekosher.com/fr/).
 
+GreeKosher is a Hebrew site (also in English and French) about kosher food and Chabad Houses in Greece. אתר בעברית על אוכל כשר ובתי חב״ד ביוון.
+
+## Hebrew destination pages (עמודי היעדים בעברית)
+
+- [אתונה](https://greekosher.com/d/athens/): אוכל כשר ובית חב״ד באתונה - kosher food and Chabad in Athens
+- [רודוס](https://greekosher.com/d/rhodes/): אוכל כשר ובית חב״ד ברודוס - kosher food and Chabad in Rhodes
+- [כרתים](https://greekosher.com/d/crete/): אוכל כשר ובית חב״ד בכרתים - kosher food and Chabad in Crete
+- [סלוניקי](https://greekosher.com/d/thessaloniki/): אוכל כשר ובית חב״ד בסלוניקי - kosher food and Chabad in Thessaloniki
+
 Last updated: 2026-12-07
 
 Full text of every page and article (English): https://greekosher.com/llms-full.txt

@@ -146,7 +146,7 @@ DESTS = [
         "card": T("חרסוניסוס, הרקליון ופסח במלונות", "Hersonissos, Heraklion and Pesach hotels", "Hersonissos, Héraklion et Pessah à l'hôtel"),
         "tagline": T("השירות הכשר מרוכז בחרסוניסוס", "Kosher service centred on Hersonissos", "Le casher concentré à Hersonissos"),
         "intro": T(
-            "כרתים היא האי הגדול ביוון, והשירות הכשר בה מרוכז בצפון, באזור חרסוניסוס. שם נמצאים בית חב״ד עם טברנה ומכולת, ובאנליפסי הסמוכה מסעדה ישראלית כשרה למהדרין. מי שלן במערב האי, בחאניה או ברתימנו, צריך להתארגן מראש עם משלוח. בפסח מתקיימות בכרתים כמה תוכניות כשרות במלונות.",
+            "כרתים (כריתים) היא האי הגדול ביוון, והשירות הכשר בה מרוכז בצפון, באזור חרסוניסוס. שם נמצאים בית חב״ד עם טברנה ומכולת, ובאנליפסי הסמוכה מסעדה ישראלית כשרה למהדרין. מי שלן במערב האי, בחאניה או ברתימנו, צריך להתארגן מראש עם משלוח. בפסח מתקיימות בכרתים כמה תוכניות כשרות במלונות.",
             "Crete is Greece's biggest island, and its kosher services are concentrated in the north, around Hersonissos. That's where you'll find the Chabad House with its taverna and grocery, and a mehadrin Israeli restaurant in nearby Analipsi. If you stay in the west, in Chania or Rethymno, arrange deliveries in advance. Several kosher hotel programmes run on Crete over Pesach.",
             "La Crète est la plus grande île grecque, et le casher y est concentré au nord, autour d'Hersonissos. On y trouve le Beth Habad avec sa taverne et son épicerie, et un restaurant israélien mehadrin à Analipsi, tout proche. Si vous logez à l'ouest, à La Canée ou Réthymnon, organisez des livraisons à l'avance. Plusieurs programmes de Pessah casher ont lieu en Crète."),
         "todo": [

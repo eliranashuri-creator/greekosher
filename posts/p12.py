@@ -8,7 +8,7 @@ POST = {
  "title": T("מסעדות כשרות באתונה: המדריך המלא לאוכל כשר בעיר (2026)",
             "Kosher food in Athens 2027: the complete guide to the city's kosher restaurants",
             "Restaurants casher à Athènes : le guide complet pour manger casher en ville (2026)"),
- "desc": T("שלוש מסעדות כשרות בהשגחה, מכולת עם משלוחים לאיים ובית חב״ד אחד במרכז העיר. Gostijo, Parakalo ו-ASPENGR: כשרות, שעות, מה מזמינים, איפה ישנים במרחק הליכה ואיך מתארגנים לשבת.",
+ "desc": T("מסעדות כשרות באתונה: Gostijo, Parakalo ו-ASPENGR בהשגחה, מכולת עם משלוחים לאיים ובית חב״ד במרכז העיר. כשרות, שעות, מה מזמינים ואיך מתארגנים לשבת.",
            "Three supervised kosher restaurants, a grocery that ships to the islands and one Chabad House right in the centre. Gostijo, Parakalo and ASPENGR: kashrut, hours, what to order, where to stay within walking distance and how to plan Shabbat.",
            "Trois restaurants casher sous surveillance, une épicerie qui livre les îles et un Beth Habad en plein centre. Gostijo, Parakalo et ASPENGR : cacherout, horaires, que commander, où loger à pied et comment organiser Chabbat."),
  "blocks": [

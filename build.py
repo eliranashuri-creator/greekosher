@@ -1180,7 +1180,7 @@ def blog_pages():
                 + postkit(p) + '</article>'
                 + f'<section class="wrap more-dests"><h2>{te(T("כתבות נוספות", "More articles", "Autres articles"))}</h2><div class="posts">{"".join(post_card(x) for x in others)}</div></section>')
         ld = [crumbs([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/"), (t(p["title"]), path)]),
-              {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t(p["title"]), "description": t(p["desc"]), "inLanguage": L, "datePublished": p["date"], "dateModified": UPD,
+              {"@context": "https://schema.org", "@type": "BlogPosting", "headline": t(p["title"]), "description": t(p["desc"]), "inLanguage": L, "datePublished": p["date"], "dateModified": max(UPD, p["date"]),
                "image": URL + post_img(p, True)[0][len(BASE):], "mainEntityOfPage": abs_url(path), "author": {"@type": "Organization", "name": "GreeKosher", "url": URL + "/"},
                "publisher": {"@type": "Organization", "name": "GreeKosher", "logo": {"@type": "ImageObject", "url": URL + "/assets/img/greekosher-logo.png"}}, "wordCount": words}]
         if faqs: ld.append(faq_ld(faqs))
@@ -1321,6 +1321,8 @@ def llms():
     L = "en"
     out = ["# GreeKosher - Everything kosher in Greece", "",
            "> Independent guide for kosher-keeping travellers in Greece and the Greek islands: Chabad Houses, kosher restaurants, groceries, Shabbat meals and Pesach programmes. Every place lists an official source and the date it was last checked. Available in Hebrew (" + URL + "/), English (" + URL + "/en/) and French (" + URL + "/fr/).", "",
+           "GreeKosher is a Hebrew site (also in English and French) about kosher food and Chabad Houses in Greece. אתר בעברית על אוכל כשר ובתי חב״ד ביוון.", "",
+           "## Hebrew destination pages (עמודי היעדים בעברית)", ""] + ["- [%s](%s): %s - %s" % (n, abs_url("d/%s/" % s_, "he"), "אוכל כשר ובית חב״ד ב" + n, en) for s_, n, en in (("athens", "אתונה", "kosher food and Chabad in Athens"), ("rhodes", "רודוס", "kosher food and Chabad in Rhodes"), ("crete", "כרתים", "kosher food and Chabad in Crete"), ("thessaloniki", "סלוניקי", "kosher food and Chabad in Thessaloniki"))] + ["",
            "Last updated: " + UPD, "", "Full text of every page and article (English): " + URL + "/llms-full.txt", "", "## Key facts", "",
            "- Regular, year-round kosher service in Greece is concentrated in Athens, Thessaloniki, Rhodes (Ialysos) and Crete (Hersonissos).",
            "- Mykonos has a seasonal Chabad House (from before Pesach through the summer).",
@@ -1421,7 +1423,10 @@ def sitemap():
     xs = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p, ls in sorted(groups.items()):
         for l in sorted(ls):
-            xs.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s%s</url>" % (e(abs_url(p, l)), UPD, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, e(abs_url(p, x))) for x in sorted(ls)), page_images(p, l)))
+            lm = max([UPD] + [x["date"] for x in POSTS if p == "blog/%s/" % x["slug"]])
+            alt = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, e(abs_url(p, x))) for x in sorted(ls))
+            if len(ls) > 1 and "he" in ls: alt += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % e(abs_url(p, "he"))
+            xs.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s%s</url>" % (e(abs_url(p, l)), lm, alt, page_images(p, l)))
     xs.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xs))
     ai = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "PerplexityBot", "Perplexity-User",
