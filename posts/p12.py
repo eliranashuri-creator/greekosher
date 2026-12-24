@@ -9,8 +9,8 @@ POST = {
             "Kosher food in Athens 2027: the complete guide to the city's kosher restaurants",
             "Restaurants casher à Athènes : le guide complet pour manger casher en ville (2026)"),
  "desc": T("מסעדות כשרות באתונה: Gostijo, Parakalo ו-ASPENGR בהשגחה, מכולת עם משלוחים לאיים ובית חב״ד במרכז העיר. כשרות, שעות, מה מזמינים ואיך מתארגנים לשבת.",
-           "Three supervised kosher restaurants, a grocery that ships to the islands and one Chabad House right in the centre. Gostijo, Parakalo and ASPENGR: kashrut, hours, what to order, where to stay within walking distance and how to plan Shabbat.",
-           "Trois restaurants casher sous surveillance, une épicerie qui livre les îles et un Beth Habad en plein centre. Gostijo, Parakalo et ASPENGR : cacherout, horaires, que commander, où loger à pied et comment organiser Chabbat."),
+           "Kosher restaurants in Athens: Gostijo, Parakalo and ASPENGR, a grocery that ships to the islands and the Chabad House in the centre. Kashrut, hours and Shabbat.",
+           "Restaurants casher à Athènes : Gostijo, Parakalo et ASPENGR, une épicerie qui livre les îles et le Beth Habad du centre. Cacherout, horaires et Chabbat."),
  "blocks": [
   ("box", (T("בקצרה", "At a glance", "En bref"), [
     T("באתונה שלוש מסעדות כשרות: Gostijo הבשרית, Parakalo החלבית והביסטרו החלבי ASPENGR. כולן כמה דקות הליכה מכיכר מונסטירקי.", "Athens has three kosher restaurants: Gostijo (meat), Parakalo (dairy) and the ASPENGR dairy bistro - all a few minutes' walk from Monastiraki Square.", "Athènes compte trois restaurants casher : Gostijo (viande), Parakalo (lacté) et le bistro lacté ASPENGR - tous à quelques minutes à pied de la place Monastiraki."),

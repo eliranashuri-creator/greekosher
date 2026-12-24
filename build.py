@@ -929,13 +929,14 @@ def detail_pages():
             btn = f'<a class="cta pri" href="{e(u)}" {SP}>לבדוק מחיר וזמינות ב-<bdi>GetYourGuide</bdi></a>'
             sib = "".join(f'<li><a href="{href("d/%s/attractions/%s/" % (slug, y["s"]))}"><b>{te(tr["list"][j]["name"])}</b><span>{te(tr["list"][j]["time"])}</span></a></li>' for j, y in enumerate(P) if j != i)
             tip = f'<p class="atip">{icon("o-attraction")} {te(a["tip"])}</p>' if a.get("tip") else ""
+            x_more = f'<p>הסיפור המלא של יהודי סלוניקי, מגירוש ספרד ב-1492 ועד השואה, נמצא בכתבה <a href="{href("blog/thessaloniki-jerusalem-of-the-balkans/")}">יהודי סלוניקי: ירושלים של הבלקן</a>.</p>' if x["s"] == "jewish-heritage-trail" else ""
             body = f"""{crumb_html([(t(UI['home']), ''), (nm, 'd/%s/' % slug), ('אטרקציות', 'd/%s/attractions/' % slug), (name, path)])}
 <div class="wrap adet">
 {figh}
 <header class="dethead"><h1>{e(name)} <small lang="en" dir="ltr">{e(a['name']['en'])}</small></h1><p class="lead">{te(a['text'])}</p>
 <dl class="dfacts"><div><dt>יעד</dt><dd>{e(nm)}</dd></div><div><dt>משך</dt><dd>{te(a['time'])}</dd></div><div><dt>מתי לבוא</dt><dd>{e(x['when'].split('.')[0])}</dd></div></dl>
 <div class="ctas">{btn}<a class="cta" href="{e(gmaps(a['name']['en'] + ' ' + d['name']['en'] + ' Greece'))}" {EXT}>ניווט במפה</a></div></header>
-<section class="psec"><h2>מה רואים</h2><div class="dsee">{"".join(f'<div class="dcard"><h3>{e(h)}</h3><p>{e(p_)}</p></div>' for h, p_ in x['see'])}</div></section>
+<section class="psec"><h2>מה רואים</h2><div class="dsee">{"".join(f'<div class="dcard"><h3>{e(h)}</h3><p>{e(p_)}</p></div>' for h, p_ in x['see'])}</div>{x_more}</section>
 <section class="psec"><h2>איך מגיעים</h2><p>{e(x['how'])}</p><h3>מתי הכי כדאי</h3><p>{e(x['when'])}</p></section>
 <section class="psec" id="book"><h2>כרטיסים וסיורים</h2><p>{e(x['tix'])}</p>{w}<div class="ctas">{btn}</div><p class="small">{te(UI['sponsored'])}</p></section>
 <section class="psec"><h2>טיפים</h2><ul class="dtips">{"".join('<li>%s</li>' % e(z) for z in x['tips'])}</ul>{tip}
