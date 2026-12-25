@@ -3,7 +3,7 @@ from data import T
 
 POST = {
  "slug": "pesach-2027-greece", "date": "2026-12-07", "img": "crete",
- "title": T("פסח 2027 ביוון: איך בוחרים תוכנית כשרה, ומה פורסם עד עכשיו", "Pesach 2027 in Greece: how to choose a kosher programme, and what's been announced", "Pessah 2027 en Grèce : comment choisir un programme casher, et ce qui est annoncé"),
+ "title": T("פסח ביוון 2027: המלונות הכשרים שפורסמו ואיך בוחרים", "Pesach 2027 in Greece: kosher hotels announced and how to choose", "Pessah 2027 en Grèce : hôtels casher annoncés et comment choisir"),
  "desc": T("נופש פסח ביוון 2027: התוכניות שפורסמו בכרתים, ברודוס, במיקונוס ובפלופונס, מה לשאול את המארגן לפני שמשלמים מקדמה, ואיך עושים פסח בלי מלון כשר.",
            "The dates, the programmes announced in Crete, Rhodes, Mykonos and the Peloponnese, the questions to ask an organiser before paying a deposit, and how to do Pesach in Greece without a kosher hotel.",
            "Les dates, les programmes annoncés en Crète, à Rhodes, à Mykonos et dans le Péloponnèse, les questions à poser avant de verser un acompte, et comment vivre Pessah en Grèce sans hôtel casher."),

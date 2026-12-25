@@ -191,6 +191,8 @@ def chabad_of(slug):
 def book_url(kind, arg=None):
     if kind == "klook": return klook(arg), True
     if kind == "flights": return flights(arg), True
+    if kind == "bsearch": return "https://www.booking.com/searchresults.html?ss=" + quote_plus(arg), BK_AFF
+    if kind == "gyg": return gyg_search(arg), True
     if kind == "yesim": return yesim(), True
     if kind == "taxi": return kiwitaxi(), True
     if kind == "car": return car_rental(arg), True
@@ -259,6 +261,11 @@ SEO_T = {
  "mykonos-or-santorini-kosher": ("Mykonos or Santorini for kosher travellers?", "Mykonos ou Santorin pour le voyageur casher ?"),
  "pesach-2027-greece": ("Pesach 2027 in Greece: kosher hotel programmes", "Pessah 2027 en Grèce : programmes casher"),
  "kosher-crete-5-days": ("Crete in 5 days with kosher food: full itinerary", "La Crète en 5 jours en mangeant casher"),
+ "pesach-2027-crete": ("Pesach 2027 in Crete: kosher hotels and areas", "Pessah 2027 en Crète : hôtels casher et régions"),
+ "shabbat-in-athens": ("Shabbat in Athens: meals, prayers, hotels with a key", "Chabbat à Athènes : repas, offices et hôtels"),
+ "kosher-hotels-greece": ("Kosher hotels in Greece: what really exists", "Hôtel casher en Grèce : ce qui existe vraiment"),
+ "kosher-cheese-milk-greece": ("Kosher cheese and milk in Greece: is feta kosher?", "Fromage et lait casher en Grèce : et la feta ?"),
+ "athens-3-days-kosher": ("3 days in Athens: itinerary with kosher food", "3 jours à Athènes : itinéraire casher"),
  "kosher-supermarket-greece": ("Kosher shopping in Greek supermarkets", "Courses casher dans les supermarchés grecs"),
 }
 def post_seo_title(p):
@@ -1249,10 +1256,14 @@ def render_blocks(blocks):
         elif kind == "book":
             h += '<div class="bookrow"><span class="bk">%s</span>%s</div>' % (te(T("להזמין:", "Book:", "Réserver :")), "".join(aff_btn(*book_url(k, a)[:1], lbl, book_url(k, a)[1]) for lbl, k, a in v))
         elif kind == "src": h += '<p class="src">%s <a href="%s" %s>%s</a></p>' % (te(v[0]), e(v[2]), EXT, te(v[1]))
-        elif kind == "links": h += '<nav class="pills related" aria-label="%s">%s</nav>' % (te(T("קישורים", "Links", "Liens")), "".join('<a class="pill" href="%s">%s</a>' % (href(u), te(n_)) for n_, u in v))
+        elif kind == "links": h += '<nav class="pills related" aria-label="%s">%s</nav>' % (te(T("קישורים", "Links", "Liens")), "".join('<a class="pill" href="%s"%s>%s</a>' % (e(u) if u.startswith("http") else href(u), " " + EXT if u.startswith("http") else "", te(n_)) for n_, u in v))
     return h, toc, faqs, words
 
 BLOG_IMG = {  # איור ייחודי לכל כתבה: (קובץ, alt)
+    "shabbat-in-athens": ("shabbat-on-greek-islands-candles-challah", T("איור: נרות שבת, חלות ויין במרפסת באי יווני בשקיעה", "Illustration: Shabbat candles, challah and wine on a Greek island balcony at sunset", "Illustration : bougies de Chabbat, 'hallot et vin sur un balcon d'une île grecque au coucher du soleil")),
+    "kosher-hotels-greece": ("kosher-food-santorini-caldera-terrace", T("איור: מרפסת עם מטבחון מול הקלדרה בסנטוריני, עם סל מצרכים ופירות", "Illustration: a terrace with a kitchenette facing the Santorini caldera, with a basket of groceries and fruit", "Illustration : une terrasse avec kitchenette face à la caldeira de Santorin, avec un panier de courses et de fruits")),
+    "kosher-cheese-milk-greece": ("greek-market-kosher-shopping", T("איור: דוכן פירות וירקות בשכונה יוונית עם סל קניות", "Illustration: a fruit and vegetable stall in a Greek neighbourhood with a shopping basket", "Illustration : étal de fruits et légumes dans un quartier grec avec un panier")),
+    "athens-3-days-kosher": ("kosher-restaurants-athens-psiri-acropolis", T("איור: סמטה בשכונת פסירי באתונה עם שולחנות של מסעדה והאקרופוליס ברקע", "Illustration: a lane in Athens' Psiri neighbourhood with restaurant tables and the Acropolis behind", "Illustration : une ruelle du quartier de Psiri à Athènes avec des tables de restaurant et l'Acropole en arrière-plan")),
     "week-in-greece-kosher": ("kosher-week-in-greece-athens-crete", T("איור: מבט מאתונה והאקרופוליס אל הנמל של חאניה בכרתים, עם מפת יוון וקפה", "Illustration: from Athens and the Acropolis to Chania harbour in Crete, with a map of Greece and coffee", "Illustration : d'Athènes et l'Acropole au port de La Canée en Crète, avec une carte de la Grèce et un café")),
     "shabbat-on-greek-islands": ("shabbat-on-greek-islands-candles-challah", T("איור: נרות שבת, חלות ויין במרפסת באי יווני בשקיעה", "Illustration: Shabbat candles, challah and wine on a Greek island balcony at sunset", "Illustration : bougies de Chabbat, 'hallot et vin sur un balcon d'une île grecque au coucher du soleil")),
     "jewish-rhodes-walk": ("jewish-quarter-rhodes-old-town", T("איור: סמטה ברובע היהודי בעיר העתיקה של רודוס ומזרקת סוסוני הים", "Illustration: a lane in the Jewish quarter of Rhodes Old Town and the seahorse fountain", "Illustration : ruelle du quartier juif de la vieille ville de Rhodes et la fontaine aux hippocampes")),
@@ -1567,7 +1578,7 @@ def sitemap():
     xs = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p, ls in sorted(groups.items()):
         for l in sorted(ls):
-            lm = max([UPD] + (["2026-12-25"] if p.startswith("chabad/") or p in ["blog/%s/" % x["slug"] for x in POSTS if x.get("dest") in CHB and HOTELS.get(x["dest"])] else []) + [x["date"] for x in POSTS if p == "blog/%s/" % x["slug"]])
+            lm = max([UPD] + (["2026-12-25"] if p.startswith("chabad/") or p in ["blog/%s/" % x["slug"] for x in POSTS if x.get("dest") in CHB and HOTELS.get(x["dest"])] else []) + [x["date"] for x in POSTS if p == "blog/%s/" % x["slug"]] + (["2026-12-27"] if p in ("", "blog/", "blog/pesach-2027-greece/", "blog/kosher-food-crete/") else []))
             alt = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, e(abs_url(p, x))) for x in sorted(ls))
             if len(ls) > 1 and "he" in ls: alt += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % e(abs_url(p, "he"))
             xs.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s%s</url>" % (e(abs_url(p, l)), lm, alt, page_images(p, l)))

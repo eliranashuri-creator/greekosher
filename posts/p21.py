@@ -1,0 +1,50 @@
+# -*- coding: utf-8 -*-
+"""פסח 2027 בכרתים. מקור: PESACH ב-data.py (אתרי המארגנים, דצמבר 2026), chabadcrete.com."""
+from data import T, PESACH
+_C = [x for x in PESACH if x[0] == "crete"]
+_D = lambda s: T(s or "לא פורסם", s or "Not published", s or "Non publié")
+POST = {
+ "slug": "pesach-2027-crete", "date": "2026-12-27", "img": "crete", "dest": "crete",
+ "title": T("פסח 2027 בכרתים: המלונות הכשרים, האזורים וחול המועד", "Pesach 2027 in Crete: kosher hotels, areas and Chol Hamoed", "Pessah 2027 en Crète : hôtels casher, régions et 'Hol Hamoèd"),
+ "desc": T("חמש תוכניות פסח בכרתים שפורסמו ל-2027: איפה כל מלון, מה פרסם המארגן על הכשרות, לאיזה שדה טסים ומה עושים עם המשפחה בחול המועד.",
+           "Five Pesach programmes in Crete published for 2027: where each hotel is, what the organiser says about kashrut, which airport to use and what to do over Chol Hamoed.",
+           "Cinq programmes de Pessah en Crète publiés pour 2027 : où se trouve chaque hôtel, la cacherout selon l'organisateur, l'aéroport et les sorties de 'Hol Hamoèd."),
+ "blocks": [
+  ("box", (T("בקצרה", "At a glance", "En bref"), [
+    T("ליל הסדר: יום רביעי, 21 באפריל 2027.", "Seder night: Wednesday, 21 April 2027.", "Soir du Séder : mercredi 21 avril 2027."),
+    T("מצאנו חמש תוכניות בכרתים: ברתימנו, ליד חאניה, באגיוס ניקולאוס ושתיים בחרסוניסוס.", "We found five programmes in Crete: Rethymno, near Chania, Agios Nikolaos and two in Hersonissos.", "Nous avons trouvé cinq programmes : Réthymnon, près de La Canée, Agios Nikolaos et deux à Hersonissos."),
+    T("למערב האי טסים לחאניה, למרכז ולמזרח להרקליון.", "Fly to Chania for the west, to Heraklion for the centre and east.", "Volez vers La Canée pour l'ouest, vers Héraklion pour le centre et l'est."),
+    T("את פרטי ההשגחה מבקשים מהמארגן בכתב לפני שמשלמים.", "Ask the organiser for the supervision details in writing before you pay.", "Demandez à l'organisateur les détails de la surveillance par écrit avant de payer.")])),
+  ("p", T("כרתים היא יעד הפסח המרכזי ביוון. יש בה מלונות גדולים על הים, שני שדות תעופה בינלאומיים, ומספיק מה לעשות בכל ימי חול המועד. באפריל האי ירוק ופורח, אפשר לטייל בלי חום כבד, והים עדיין קריר. ההבדל בין התוכניות הוא לא רק במלון, אלא גם באזור, ולכן מתחילים מהמפה.",
+             "Crete is the main Pesach destination in Greece. It has large seaside hotels, two international airports and plenty to fill Chol Hamoed. In April the island is green and in bloom, good for touring without heavy heat, though the sea is still cool. Programmes differ not only in the hotel but in the area, so start with the map.",
+             "La Crète est la première destination de Pessah en Grèce : grands hôtels en bord de mer, deux aéroports internationaux et de quoi remplir 'Hol Hamoèd. En avril, l'île est verte et fleurie, sans grosse chaleur, mais la mer reste fraîche. Les programmes diffèrent aussi par la région : commencez par la carte.")),
+  ("h2", T("מלונות כשרים לפסח 2027 בכרתים", "Kosher hotels for Pesach 2027 in Crete", "Hôtels casher pour Pessah 2027 en Crète")),
+  ("table", ([T("מלון", "Hotel", "Hôtel"), T("אזור", "Area", "Région"), T("מארגן", "Organiser", "Organisateur"), T("תאריכים", "Dates", "Dates"), T("כשרות לפי המארגן", "Kashrut per organiser", "Cacherout selon l'organisateur")],
+    [[T(h, h, h), w, T(o, o, o), _D(dt), s] for _, h, o, w, s, dt, st, u in _C])),
+  ("links", [(T("לפרסום של %s: %s" % (o, h), "%s listing: %s" % (o, h), "Annonce de %s : %s" % (o, h)), u) for _, h, o, w, s, dt, st, u in _C]),
+  ("warn", T("הטבלה מציגה מה שהמארגנים פרסמו באתרים שלהם בדצמבר 2026. אנחנו לא ממליצים על תוכנית אחת על פני אחרת ולא קובעים רמת כשרות.", "The table shows what organisers published on their own sites in December 2026. We don't recommend one programme over another or determine kashrut levels.", "Le tableau reprend ce que les organisateurs ont publié sur leurs sites en décembre 2026. Nous ne recommandons aucun programme et ne déterminons pas le niveau de cacherout.")),
+  ("h2", T("איזה אזור מתאים לכם?", "Which area suits you?", "Quelle région vous convient ?")),
+  ("ul", [
+    T("חרסוניסוס: מרכז האי, קרוב להרקליון ולארמון קנוסוס. כאן נמצא גם בית חב״ד כרתים.", "Hersonissos: central, near Heraklion and the palace of Knossos. Chabad of Crete is here too.", "Hersonissos : au centre, près d'Héraklion et de Knossos. Le Beth Habad de Crète s'y trouve aussi."),
+    T("אגיוס ניקולאוס: מזרח רגוע, מול מפרץ מיראבלו, קרוב לספינלונגה.", "Agios Nikolaos: the quiet east, on Mirabello Bay, close to Spinalonga.", "Agios Nikolaos : l'est tranquille, sur la baie de Mirabello, près de Spinalonga."),
+    T("רתימנו: עיר עתיקה ונציאנית וחוף חול ארוך, באמצע הדרך בין הרקליון לחאניה.", "Rethymno: a Venetian old town and a long sandy beach, halfway between Heraklion and Chania.", "Réthymnon : vieille ville vénitienne et longue plage de sable, entre Héraklion et La Canée."),
+    T("קולימברי וחאניה: המערב, הכי קרוב ללגונת באלוס ולבית הכנסת עץ חיים.", "Kolymbari and Chania: the west, closest to the Balos lagoon and Etz Hayyim synagogue.", "Kolymbari et La Canée : l'ouest, au plus près de la lagune de Balos et de la synagogue Etz Hayyim.")]),
+  ("photo", "rethymno"),
+  ("h2", T("חול המועד בכרתים: רעיונות לפי אזור", "Chol Hamoed in Crete: ideas by area", "'Hol Hamoèd en Crète : idées par région")),
+  ("ul", [
+    T("ארמון קנוסוס והמוזיאון הארכאולוגי בהרקליון: חצי יום טוב מכל מלון במרכז האי.", "The palace of Knossos and Heraklion's archaeological museum: a good half day from any central hotel.", "Le palais de Knossos et le musée archéologique d'Héraklion : une bonne demi-journée depuis le centre."),
+    T("ספינלונגה: אי-מבצר קטן שמגיעים אליו בסירה מאלונדה או מאגיוס ניקולאוס.", "Spinalonga: a small fortress island reached by boat from Elounda or Agios Nikolaos.", "Spinalonga : petite île-forteresse, en bateau depuis Elounda ou Agios Nikolaos."),
+    T("הנמל הוונציאני של חאניה ובית הכנסת עץ חיים. את שעות הפתיחה בחול המועד בודקים מראש מול בית הכנסת.", "Chania's Venetian harbour and Etz Hayyim synagogue. Check Chol Hamoed opening hours with the synagogue in advance.", "Le port vénitien de La Canée et la synagogue Etz Hayyim. Vérifiez à l'avance ses horaires pendant 'Hol Hamoèd."),
+    T("ערוץ סמריה נפתח בדרך כלל רק בתחילת מאי, אז לא בונים עליו בפסח.", "The Samaria Gorge usually opens only in early May, so don't count on it for Pesach.", "Les gorges de Samaria n'ouvrent en général que début mai : n'y comptez pas pour Pessah.")]),
+  ("book", [(T("סיורים בכרתים", "Tours in Crete", "Excursions en Crète"), "gyg", "Crete"), (T("השכרת רכב בכרתים", "Car rental in Crete", "Location de voiture en Crète"), "car", "crete"), (T("טיסות להרקליון", "Flights to Heraklion", "Vols pour Héraklion"), "flights", "HER"), (T("טיסות לחאניה", "Flights to Chania", "Vols pour La Canée"), "flights", "CHQ")]),
+  ("tip", T("יוצאים ליום טיול? מבקשים מהמלון ארוחה ארוזה ערב קודם. מחוץ לתוכניות הפסח אל תבנו על אוכל כשר לפסח בדרך.", "Going out for the day? Ask the hotel for a packed lunch the evening before. Outside the Pesach programmes, don't count on kosher-for-Pesach food on the road.", "Une sortie à la journée ? Demandez un panier-repas à l'hôtel la veille. Hors des programmes, ne comptez pas trouver de nourriture casher lePessah en route.".replace("lePessah", "pour Pessah"))),
+  ("h2", T("פסח בכרתים בלי תוכנית מאורגנת", "Pesach in Crete without a programme", "Pessah en Crète sans programme organisé")),
+  ("p", T("אפשר לשכור דירה או וילה באזור חרסוניסוס ולהיות קרובים לבית חב״ד. בית חב״ד מפרסם באתר שלו את ההרשמה לחגים כשהיא נפתחת, אז בודקים שם כמה שבועות לפני החג אם יש סדר ציבורי ואיך נרשמים. מוצרים לפסח מזמינים מוקדם, כי לפני החג העומס גדול.",
+             "You can rent an apartment or villa around Hersonissos and stay close to Chabad. Chabad publishes holiday registration on its website when it opens, so check there some weeks ahead for a public Seder and how to sign up. Order Pesach groceries early; the run-up to the festival is busy.",
+             "Vous pouvez louer un appartement ou une villa près d'Hersonissos, à côté du Beth Habad. Celui-ci publie sur son site l'inscription aux fêtes à l'ouverture : vérifiez quelques semaines avant s'il y a un Séder public. Commandez tôt les produits de Pessah.")),
+  ("faq", [
+    (T("אילו מלונות בכרתים כשרים לפסח 2027?", "Which hotels in Crete are kosher for Pesach 2027?", "Quels hôtels de Crète sont casher pour Pessah 2027 ?"), T("לפי פרסומי המארגנים מדצמבר 2026: Aquila Rithymna Beach, Avra Imperial, Zeus Eleva Mirabello Bay, Nana Royal ו-Nana Princess, ו-Creta Maris.", "According to organisers' listings in December 2026: Aquila Rithymna Beach, Avra Imperial, Zeus Eleva Mirabello Bay, Nana Royal and Nana Princess, and Creta Maris.", "Selon les annonces de décembre 2026 : Aquila Rithymna Beach, Avra Imperial, Zeus Eleva Mirabello Bay, Nana Royal et Nana Princess, et Creta Maris.")),
+    (T("לאן טסים לפסח בכרתים?", "Which airport should I use for Pesach in Crete?", "Quel aéroport pour Pessah en Crète ?"), T("לחרסוניסוס ולאגיוס ניקולאוס טסים להרקליון (HER). לקולימברי טסים לחאניה (CHQ). לרתימנו מתאימים שניהם.", "Heraklion (HER) for Hersonissos and Agios Nikolaos, Chania (CHQ) for Kolymbari. Either works for Rethymno.", "Héraklion (HER) pour Hersonissos et Agios Nikolaos, La Canée (CHQ) pour Kolymbari. Les deux conviennent pour Réthymnon.")),
+    (T("אפשר להתרחץ בים בכרתים בפסח?", "Can you swim in Crete over Pesach?", "Peut-on se baigner en Crète à Pessah ?"), T("הים עדיין קריר בסוף אפריל. לילדים שואלים את המארגן אם יש בריכה מחוממת.", "The sea is still cool in late April. With children, ask the organiser whether there's a heated pool.", "La mer est encore fraîche fin avril. Avec des enfants, demandez s'il y a une piscine chauffée."))]),
+  ("links", [(T("כל תוכניות פסח 2027 ביוון", "All Pesach 2027 programmes in Greece", "Tous les programmes de Pessah 2027 en Grèce"), "blog/pesach-2027-greece/"), (T("כרתים", "Crete", "Crète"), "d/crete/"), (T("בית חב״ד כרתים", "Chabad of Crete", "Beth Habad de Crète"), "chabad/crete/"), (T("אוכל כשר בכרתים", "Kosher food in Crete", "Manger casher en Crète"), "blog/kosher-food-crete/")]),
+ ]}
