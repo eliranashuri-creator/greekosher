@@ -329,7 +329,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active="", langs=None):
 <footer class="foot"><div class="wrap fgrid">
 <div><img src="{BASE}/assets/img/greekosher-logo-260.webp" alt="{ta(T('GreeKosher - מדריך כשר ליוון', 'GreeKosher - kosher guide to Greece', 'GreeKosher - guide casher de la Grèce'))}" width="190" height="61" loading="lazy"><p>{te(UI['disclaimer'])}</p><p class="small">{te(UI['updated'])}{fmt_date(UPD)}</p></div>
 <div><h2>{te(UI['dests'])}</h2>{dests_foot}</div>
-<div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a><a href="{href('kashrut/')}">{te(T('מונחי כשרות', 'Kashrut terms', 'Termes de cacherout'))}</a><a href="{href('info/')}">{te(T('מידע למטייל', 'Travel info', 'Infos pratiques'))}</a><a href="{href('heritage/')}">{te(T('מורשת יהודית', 'Jewish heritage', 'Patrimoine juif'))}</a><a href="{href('blog/')}">{te(T('בלוג', 'Blog', 'Blog'))}</a></div>
+<div><h2>{te(T('מידע', 'Info', 'Infos'))}</h2><a href="{href('chabad/')}">{te(T('בתי חב״ד ביוון', 'Chabad Houses in Greece', 'Beth Habad en Grèce'))}</a><a href="{href('shabbat/')}">{te(UI['shabbat'])}</a><a href="{href('products/')}">{te(UI['products'])}</a><a href="{href('how-we-check/')}">{te(UI['howcheck'])}</a><a href="{href('kashrut/')}">{te(T('מונחי כשרות', 'Kashrut terms', 'Termes de cacherout'))}</a><a href="{href('info/')}">{te(T('מידע למטייל', 'Travel info', 'Infos pratiques'))}</a><a href="{href('heritage/')}">{te(T('מורשת יהודית', 'Jewish heritage', 'Patrimoine juif'))}</a><a href="{href('blog/')}">{te(T('בלוג', 'Blog', 'Blog'))}</a></div>
 <div><h2>GreeKosher</h2><a href="{href('about/')}">{te(UI['about'])}</a><a href="{href('join/')}">{te(UI['join'])}</a><a href="{href('disclosure/')}">{te(T('גילוי נאות', 'Disclosure', 'Transparence'))}</a><a href="https://www.facebook.com/profile.php?id=61597480798581" rel="me noopener">{te(T('עקבו אחרינו בפייסבוק', 'Follow us on Facebook', 'Suivez-nous sur Facebook'))}</a></div>
 <div><h2>{te(T('אתרים נוספים שלנו', 'More of our sites', 'Nos autres sites'))}</h2><a href="https://kohsher.com/{'' if L == 'he' else L + '/'}">{te(T('KohSher - כשר בתאילנד', 'KohSher - kosher in Thailand', 'KohSher - casher en Thaïlande'))}</a><a href="https://linotrip.com/" hreflang="he">{te(T('LinoTrip - מתכנן טיול לווייטנאם', 'LinoTrip - Vietnam trip planner (Hebrew)', 'LinoTrip - voyage au Vietnam (en hébreu)'))}</a></div>
 </div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><a href="{href('site-info/')}" rel="nofollow">{te(T('פרטי מפעיל', 'Legal notice', 'Mentions légales'))}</a>{"" if L == "he" else '<button type="button" class="cklink" data-ckreset>' + te(T('הגדרות עוגיות', 'Cookie settings', 'Paramètres des cookies')) + '</button>'}<span>© 2026 GreeKosher</span></nav></div></footer>
@@ -386,6 +386,8 @@ def link_terms():
     terms = []
     for d in DESTS:
         if d["slug"] != "islands": terms.append((d["name"][L], "d/%s/" % d["slug"]))
+    terms += [(chb_name(s_)[L], "chabad/%s/" % s_) for s_ in CHB]
+    terms += [(t(T("בתי חב״ד ביוון", "Chabad Houses in Greece", "Beth Habad en Grèce")), "chabad/")]
     terms += [("Gostijo", "d/athens/#gostijo"), ("Parakalo", "d/athens/#parakalo"), ("E-Kosher", "d/athens/#ekosher"), ("ASPENGR", "d/athens/#aspengr"),
               ("Hashalom", "d/thessaloniki/#hashalom"), ("Le Chaim", "d/crete/#lechaim")]
     terms += [(t(x), u) for x, u in [
@@ -489,7 +491,7 @@ def place_card(p, show_dest=False):
     dest = ""
     if show_dest:
         d = next(x for x in DESTS if x["slug"] == p["dest"]); dest = '<span class="kind">%s</span>' % te(d["name"])
-    return (f'<article class="place" id="{p["id"]}"><div class="phead"><div><div class="pmeta">{dest}{kind}</div><h3>{te(p["name"])}</h3></div>{status_badge(p["status"])}</div>'
+    return (f'<article class="place" id="{p["id"]}"><div class="phead"><div><div class="pmeta">{dest}{kind}</div><h3>{('<a href="%s">%s</a>' % (href("chabad/%s/" % p["dest"]), te(p["name"]))) if p["id"] == "chabad-" + p["dest"] else te(p["name"])}</h3></div>{status_badge(p["status"])}</div>'
             + "".join(rows) + ('<div class="acts">%s</div>' % "".join(acts) if acts else "")
             + f'<p class="basis"><b>{te(T("על מה זה מבוסס", "Based on", "Sur quoi cela repose"))}{CL().rstrip()}</b> {te(BASIS[p["basis"]])}' + (f'. {te(p["bnote"])}' if p.get("bnote") else "") + '</p>'
             + f'<p class="src"><a href="{e(p["src"])}" {EXT}>{te(UI["source"])}</a>' + (f' · <a href="{e(p["src2"][1])}" {EXT}>{te(p["src2"][0])}</a>' if p.get("src2") else "") + f' · {te(UI["checked"])} {fmt_date(p["checked"])}</p></article>')
@@ -548,7 +550,7 @@ def kit(d):
 # ---------------------------------------------------------------- עמודים
 def home():
     cards = "".join(dcard(d) for d in DESTS)
-    quick = [("chabad", T("בתי חב״ד", "Chabad Houses", "Beth Habad"), "#destinations"), ("o-restaurant", T("מסעדות", "Restaurants", "Restaurants"), "#destinations"),
+    quick = [("chabad", T("בתי חב״ד", "Chabad Houses", "Beth Habad"), "chabad/"), ("o-restaurant", T("מסעדות", "Restaurants", "Restaurants"), "#destinations"),
              ("o-market", T("מוצרים בסופר", "Supermarkets", "Supermarchés"), "products/"), ("o-shabbat", T("שבת וחגים", "Shabbat & holidays", "Chabbat et fêtes"), "shabbat/"),
              ("seasonal", T("פסח 2027", "Pesach 2027", "Pessah 2027"), "shabbat/#pesach")]
     qhtml = "".join('<a href="%s">%s<span>%s</span></a>' % (h if h.startswith("#") else href(h), icon(ic), te(x)) for ic, x, h in quick)
@@ -1023,6 +1025,129 @@ def dest_page(d):
     if fq: ld.append(faq_ld(fq))
     write("d/%s/" % slug, page("d/%s/" % slug, title, desc, body, ld))
 
+# ---------- a page of its own for every Chabad House (he/en/fr) ----------
+CHB = ["athens", "thessaloniki", "rhodes", "crete", "mykonos"]
+def chb_place(slug): return next(p for p in PLACES if p["id"] == "chabad-" + slug)
+CHB_WHERE = {
+    "athens": T("בשכונת פסירי במרכז אתונה, כמה דקות הליכה מכיכר מונסטירקי", "in the Psiri neighbourhood in central Athens, a few minutes' walk from Monastiraki Square", "dans le quartier de Psiri, au centre d'Athènes, à quelques minutes à pied de la place Monastiraki"),
+    "thessaloniki": T("בתוך מלון אסטוריה, ליד הנמל של סלוניקי", "inside the Astoria Hotel, near the port of Thessaloniki", "dans l'hôtel Astoria, près du port de Thessalonique"),
+    "rhodes": T("באזור איקסיה שבאיאליסוס, על החוף המערבי, כחמישה קילומטרים מהעיר העתיקה", "in the Ixia area of Ialysos, on the west coast, about 5 km from the Old Town", "dans le secteur d'Ixia à Ialyssos, sur la côte ouest, à environ 5 km de la vieille ville"),
+    "crete": T("בלימנס חרסוניסו, עיירת החוף של חרסוניסוס, כחצי שעה נסיעה מהרקליון", "in Limenas Chersonisou, the seaside town of Hersonissos, about half an hour's drive from Heraklion", "à Limenas Chersonisou, la station balnéaire d'Hersonissos, à environ une demi-heure de route d'Héraklion"),
+    "mykonos": T("באי מיקונוס. המקום התחלף ב-2026, ואת המיקום המדויק מקבלים מהם בהודעה", "on the island of Mykonos. It moved in 2026, and they send the exact location by message", "sur l'île de Mykonos. Il a déménagé en 2026 et l'adresse exacte est donnée par message")}
+CHB_SIGN = {  # איך נרשמים לשבת - לפי מה שכתוב באתר של כל בית חב״ד
+    "athens": T("נרשמים מראש בטופס באתר של חב״ד יוון.", "Sign up in advance with the form on the Chabad of Greece site.", "Inscrivez-vous à l'avance avec le formulaire du site de Chabad Grèce."),
+    "thessaloniki": T("נרשמים מראש באתר של חב״ד סלוניקי. הסעודות מתקיימות במלון אסטוריה.", "Sign up in advance on the Chabad of Thessaloniki site. Meals are held at the Astoria Hotel.", "Inscrivez-vous à l'avance sur le site de Chabad Thessalonique. Les repas ont lieu à l'hôtel Astoria."),
+    "rhodes": T("נרשמים מראש באתר של חב״ד רודוס. אפשר גם להזמין אוכל לשבת לקחת.", "Sign up in advance on the Chabad of Rhodes site. You can also order Shabbat food to go.", "Inscrivez-vous à l'avance sur le site de Chabad Rhodes. On peut aussi commander des plats de Chabbat à emporter."),
+    "crete": T("בעונה נרשמים מראש באתר של חב״ד כרתים, ובחורף מתאמים בוואטסאפ.", "In season, sign up in advance on the Chabad of Crete site; in winter, arrange it on WhatsApp.", "En saison, inscrivez-vous à l'avance sur le site de Chabad Crète ; en hiver, organisez-vous par WhatsApp."),
+    "mykonos": T("מתאמים מראש בוואטסאפ או במייל, כמה ימים לפני שבת.", "Arrange it by WhatsApp or email a few days before Shabbat.", "Organisez-vous par WhatsApp ou e-mail quelques jours avant Chabbat.")}
+CHB_ALT = {"crete": T("בית חב״ד בכרתים (יש שכותבים כריתים) נקרא גם בית חב״ד חרסוניסוס.", "Chabad of Crete is also known as Chabad of Hersonissos.", "Le Beth Habad de Crète est aussi appelé Beth Habad d'Hersonissos."),
+           "thessaloniki": T("יש שמחפשים אותו גם בשם חב״ד סלוניקה או חב״ד תסלוניקי.", "The city is also spelled Saloniki or Salonica.", "La ville s'écrit aussi Salonique.")}
+def chb_name(slug): return chb_place(slug)["name"]
+def chb_in(slug): return in_city(next(d for d in DESTS if d["slug"] == slug))
+def chabad_page(slug):
+    d = next(x for x in DESTS if x["slug"] == slug); p = chb_place(slug); n = d["name"]; ic = in_city(d); path = "chabad/%s/" % slug
+    nm = {"he": "בית חב״ד " + n["he"], "en": "Chabad of " + n["en"], "fr": "Beth Habad " + ("de Crète" if slug == "crete" else "de " + n["fr"] if slug != "athens" else "d'Athènes")}
+    food = [x for x in PLACES if x["dest"] == slug and x["cat"] in ("food", "shop")]; hs = HOTELS.get(slug) or []
+    seasonal = slug == "mykonos"
+    title = T("%s 2027: סעודות שבת, אוכל כשר%s" % (nm["he"], " ומלונות קרובים" if hs else ""), ("%s 2027: Shabbat, kosher food%s" if slug == "thessaloniki" else "%s 2027: Shabbat meals, kosher food%s") % (nm["en"], ", hotels" if hs else ""), "%s 2027 : Chabbat, casher%s" % (nm["fr"], ", hôtels" if hs else ""))
+    lead = T("%s נמצא %s." % (nm["he"], CHB_WHERE[slug]["he"]), "%s is %s." % (nm["en"], CHB_WHERE[slug]["en"]), "Le %s se trouve %s." % (nm["fr"], CHB_WHERE[slug]["fr"]))
+    lead = {l: lead[l] + " " + p["info"][l] for l in LANGS} if not seasonal else {l: lead[l] + " " + T("הוא פעיל בדרך כלל מפסח ועד אחרי סוכות.", "It is generally open from Pesach until after Sukkot.", "Il est généralement ouvert de Pessah à l'après-Souccot.")[l] for l in LANGS}
+    rows = []
+    if p.get("addr"): rows.append((T("כתובת", "Address", "Adresse"), '<a href="%s" %s><bdi dir="ltr">%s</bdi></a>' % (e(gmaps(p["addr"])), EXT, e(p["addr"]))))
+    if p.get("phone"): rows.append((T("טלפון", "Phone", "Téléphone"), '<a href="%s"><bdi dir="ltr">%s</bdi></a>' % (tel(p["phone"]), e(p["phone"]))))
+    if p.get("wa"): rows.append((T("וואטסאפ", "WhatsApp", "WhatsApp"), '<a href="%s" %s><bdi dir="ltr">%s</bdi></a>' % (e(wa(p["wa"])), EXT, e(p["wa"]))))
+    if p.get("email"): rows.append((T("מייל", "Email", "E-mail"), '<a href="mailto:%s"><bdi dir="ltr">%s</bdi></a>' % (e(p["email"]), e(p["email"]))))
+    if p.get("who"): rows.append((T("בהנהלת", "Run by", "Dirigé par"), te(p["who"])))
+    rows.append((T("סעודות שבת", "Shabbat meals", "Repas de Chabbat"), te(CHB_SIGN[slug])))
+    if p.get("web"): rows.append((T("האתר הרשמי", "Official site", "Site officiel"), '<a href="%s" %s><bdi dir="ltr">%s</bdi></a>' % (e(p["web"]), EXT, e(re.sub(r"^https?://(www\.)?|/.*$", "", p["web"])))))
+    table = '<dl class="chfacts">' + "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (te(a), b) for a, b in rows) + '</dl><p class="src"><a href="%s" %s>%s</a> · %s %s</p>' % (e(p["src"]), EXT, te(UI["source"]), te(UI["checked"]), fmt_date(p["checked"]))
+    def fli(x):
+        same = p.get("lat") and x.get("lat") == p["lat"]
+        bits = [t(x["kind"])] if x.get("kind") else []
+        if same: bits.append(t(T("באותו מבנה", "same building", "même bâtiment")))
+        if x.get("hours"): bits.append(t(x["hours"]))
+        return '<li><a href="%s"><strong>%s</strong></a><br>%s</li>' % (href("d/%s/#%s" % (slug, x["id"])), te(x["name"]), e(" · ".join(bits) or t(x.get("info") or T("", "", ""))))
+    fsec = ""
+    if food:
+        fsec = f'<section class="psec" aria-labelledby="c-fo"><h2 id="c-fo" class="ich">{icon("o-restaurant")}{te(T("אוכל כשר ליד " + nm["he"], "Kosher food near " + nm["en"], "Manger casher près du " + nm["fr"]))}</h2><ul class="todo">{"".join(fli(x) for x in food)}</ul>{guide_link(d)}</section>'
+    elif seasonal:
+        fsec = f'<section class="psec" aria-labelledby="c-fo"><h2 id="c-fo" class="ich">{icon("o-restaurant")}{te(T("אוכל כשר במיקונוס", "Kosher food on Mykonos", "Manger casher à Mykonos"))}</h2><p>{te(d["intro"])}</p>{guide_link(d)}</section>'
+    X = EXTRA.get(slug, {}); links = "".join('<a class="pill" href="%s" %s>%s</a>' % (e(u), EXT, te(x)) for x, u in d["links"])
+    near = sorted([h for h in hs], key=lambda h: h["dist"])[:1]
+    qs = [(T("איפה נמצא %s?" % nm["he"], "Where is %s?" % nm["en"], "Où se trouve le %s ?" % nm["fr"]),
+           {l: (p["addr"] + ", " if False else "") + (CHB_WHERE[slug][l][0].upper() + CHB_WHERE[slug][l][1:]) + "." + ((" " + T("הכתובת: ", "Address: ", "Adresse : ")[l] + p["addr"] + ".") if p.get("addr") else "") for l in LANGS}),
+          (T("איך נרשמים לסעודת שבת ב%s?" % nm["he"], "How do you sign up for a Shabbat meal at %s?" % nm["en"], "Comment s'inscrire au repas de Chabbat au %s ?" % nm["fr"]), CHB_SIGN[slug])]
+    if near:
+        h = near[0]
+        qs.append((T("איזה מלון הכי קרוב ל%s?" % nm["he"], "Which hotel is closest to %s?" % nm["en"], "Quel hôtel est le plus proche du %s ?" % nm["fr"]),
+                   T("%s, שבו נמצא בית חב״ד עצמו." % h["name"], "%s - the Chabad House is inside it." % h["name"], "%s - le Beth Habad est à l'intérieur." % h["name"]) if h["dist"] == 0 else
+                   T("%s, כ-%d מטר בקו אווירי. בעמוד יש עוד %d מלונות במרחק הליכה, לפי רמת מחיר." % (h["name"], h["dist"], len(hs) - 1), "%s, about %d metres in a straight line. This page lists %d more hotels within walking distance, by price level." % (h["name"], h["dist"], len(hs) - 1), "%s, à environ %d mètres à vol d'oiseau. La page propose %d autres hôtels à distance de marche, par niveau de prix." % (h["name"], h["dist"], len(hs) - 1))))
+    r = [x for x in food if x["cat"] == "food" and p.get("lat") and x.get("lat") == p["lat"]]
+    if r:
+        qs.append((T("יש מסעדה כשרה ב%s?" % nm["he"], "Is there a kosher restaurant at %s?" % nm["en"], "Y a-t-il un restaurant casher au %s ?" % nm["fr"]),
+                   {l: T("כן, %s (%s) נמצאת באותו מבנה.", "Yes, %s (%s) is in the same building.", "Oui, %s (%s) est dans le même bâtiment.")[l] % (r[0]["name"][l], r[0]["kind"][l]) for l in LANGS}))
+    if seasonal:
+        qs.append((T("%s פתוח בחורף?" % nm["he"], "Is %s open in winter?" % nm["en"], "Le %s est-il ouvert en hiver ?" % nm["fr"]), T("לא. הוא פעיל בעונה, בדרך כלל מפסח ועד אחרי סוכות.", "No. It runs in season, generally from Pesach until after Sukkot.", "Non. Il fonctionne en saison, généralement de Pessah à l'après-Souccot.")))
+    fq = [(t(a), t(b)) for a, b in qs]
+    ch = chabad_of(slug)
+    cta = ""
+    if hs: cta += '<a class="cta pri" href="#hotels">%s</a>' % te(T("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"))
+    if d["links"]: cta += '<a class="cta" href="%s" %s>%s</a>' % (e(d["links"][0][1]), EXT, te(T("הרשמה לשבת באתר הרשמי", "Shabbat sign-up on the official site", "Inscription Chabbat, site officiel") if slug != "mykonos" else T("לאתר הרשמי", "Official site", "Site officiel")))
+    ph = hero_photo(slug)
+    img = pimg(ph, "(max-width:1240px) 100vw, 1240px", "pbg", eager=True) if ph else ""
+    cred = '<small class="pcred">%s%s%s</small>' % (te(T("צילום", "Photo", "Photo")), CL(), photo_credit(ph)) if ph else ""
+    oth = "".join('<a class="pill" href="%s">%s</a>' % (href("chabad/%s/" % s), te(chb_name(s))) for s in CHB if s != slug)
+    more = [x for x in PLACES if x["dest"] == slug and x["cat"] == "chabad" and x["id"] != p["id"]]
+    msec = (f'<section class="psec" aria-labelledby="c-sy"><h2 id="c-sy" class="ich">{icon("chabad")}{te(T("עוד " + ("בתי כנסת " if slug == "thessaloniki" else "מרכזי חב״ד ") + ic["he"], "More " + ("synagogues " if slug == "thessaloniki" else "Chabad centres ") + ic["en"], ("Autres synagogues " if slug == "thessaloniki" else "Autres centres Habad ") + ic["fr"]))}</h2><div class="plist">{"".join(place_card(x) for x in more)}</div></section>') if more else ""
+    alt = '<p>%s</p>' % te(CHB_ALT[slug]) if slug in CHB_ALT else ""
+    stay = f'<section class="psec" aria-labelledby="c-st"><h2 id="c-st" class="ich">{icon("shabbat-key")}{te(T("איפה לישון כדי ללכת ברגל בשבת", "Where to stay to walk on Shabbat", "Où loger pour aller à pied le Chabbat"))}</h2><p>{te(X["stay"])}</p></section>' if X.get("stay") else ""
+    body = f"""{crumb_html([(t(UI['home']), ''), (t(CHB_HUB), 'chabad/'), (t(nm), path)])}
+<section class="wrap phero dph"><div class="pinner"><span class="pkick">{te(d["name"])}</span><h1>{te(nm)} 2027</h1><p>{te(T("כתובת, הרשמה לשבת, אוכל כשר ומלונות קרובים" if hs else "קשר, הרשמה לשבת ואוכל כשר", "Address, Shabbat sign-up, kosher food and nearby hotels" if hs else "Contact, Shabbat sign-up and kosher food", "Adresse, inscription au Chabbat, casher et hôtels proches" if hs else "Contact, inscription au Chabbat et repas casher"))}</p><div class="ctas">{cta}</div></div>{img}{cred}</section>
+<div class="wrap dgrid">
+<div class="dmain">
+<p class="lead">{te(lead)}</p>{alt}
+{season_note(slug)}
+<section class="psec" id="details" aria-labelledby="c-de"><h2 id="c-de" class="ich">{icon("chabad")}{te(T("פרטים והרשמה", "Details and sign-up", "Coordonnées et inscription"))}</h2>{table}</section>
+{hotel_cards(slug)}{stay}{fsec}
+<section class="psec" aria-labelledby="c-sh"><h2 id="c-sh" class="ich">{icon('o-shabbat')}{te(T('שבת ' + ic['he'], 'Shabbat ' + ic['en'], 'Chabbat ' + ic['fr']))}</h2><p>{te(d['shabbat'])}</p><div class="pills">{links}</div></section>
+{msec}
+<section class="psec" aria-labelledby="c-go"><h2 id="c-go" class="ich">{icon('o-flight')}{te(T('איך מגיעים', 'Getting there', 'Comment y aller'))}</h2><p>{te(d['getting'])}</p></section>
+<section class="psec faqs-in" aria-labelledby="c-fq"><h2 id="c-fq">{te(T("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(fq)}</section>
+<section class="psec" aria-labelledby="c-ot"><h2 id="c-ot">{te(T("בתי חב״ד נוספים ביוון", "More Chabad Houses in Greece", "Autres Beth Habad en Grèce"))}</h2><div class="pills">{oth}<a class="pill" href="{href('d/%s/' % slug)}">{te(T("המדריך המלא ל" + n["he"], "Full guide to kosher " + n["en"], "Guide complet : " + n["fr"]))}</a></div></section>
+</div>
+<aside class="dside" aria-labelledby="s-kit">{zmanim_html(d)}<h2 id="s-kit">{te(T('להזמין כבר', 'Book ahead', 'Réserver'))}</h2>{kit(d)}<p class="small">{te(UI['sponsored'])}</p></aside>
+</div>"""
+    pl = place_ld(p, d); pl["@type"] = ["PlaceOfWorship", "Synagogue"]; pl["url"] = abs_url(path)
+    if p.get("web"): pl["sameAs"] = p["web"]
+    desc = T("%s: %sהרשמה לסעודות שבת, אוכל כשר בסביבה, זמני שבת%s." % (nm["he"], "כתובת, טלפון, " if p.get("addr") else "וואטסאפ, ", " ומלונות במרחק הליכה" if hs else " ומה פתוח בכל עונה"),
+             "%s: %sShabbat meal sign-up, kosher food nearby, Shabbat times%s." % (nm["en"], "address, contact, " if p.get("addr") else "WhatsApp, ", " and hotels within walking distance" if hs else " and what's open each season"),
+             "%s : %sinscription au Chabbat, repas casher, horaires%s." % (nm["fr"], "adresse, contact, " if p.get("addr") else "WhatsApp, ", " et hôtels à distance de marche" if hs else " et ouverture selon la saison"))
+    write(path, page(path, t(title), t(desc), body, [crumbs([(t(UI["home"]), ""), (t(CHB_HUB), "chabad/"), (t(nm), path)]), pl, faq_ld(fq)]))
+CHB_HUB = T("בתי חב״ד ביוון", "Chabad Houses in Greece", "Beth Habad en Grèce")
+def chabad_hub():
+    items = ""
+    for s in CHB:
+        p = chb_place(s); d = next(x for x in DESTS if x["slug"] == s); hs = HOTELS.get(s) or []
+        items += (f'<article class="place"><div class="phead"><div><div class="pmeta"><span class="kind">{te(d["name"])}</span></div><h2 class="chh"><a href="{href("chabad/%s/" % s)}">{te(p["name"])}</a></h2></div>{status_badge(p["status"])}</div>'
+                  + f'<p>{te(T(p["name"]["he"] + " נמצא " + CHB_WHERE[s]["he"] + ".", p["name"]["en"] + " is " + CHB_WHERE[s]["en"] + ".", p["name"]["fr"] + " se trouve " + CHB_WHERE[s]["fr"] + "."))}</p><p>{te(CHB_SIGN[s])}</p>'
+                  + (f'<p class="addr" dir="ltr">{e(p["addr"])}</p>' if p.get("addr") else "")
+                  + f'<div class="acts"><a class="act" href="{href("chabad/%s/" % s)}">{te(T("כל הפרטים", "Full details", "Tous les détails"))}</a>' + (f'<a class="act" href="{href("chabad/%s/" % s)}#hotels">{te(T("מלונות במרחק הליכה", "Hotels within walking distance", "Hôtels à distance de marche"))}</a>' if hs else "") + '</div></article>')
+    qs = [(T("כמה בתי חב״ד יש ביוון?", "How many Chabad Houses are there in Greece?", "Combien y a-t-il de Beth Habad en Grèce ?"),
+           T("בתי חב״ד שפעילים כל השנה נמצאים באתונה, בסלוניקי, ברודוס ובכרתים. במיקונוס יש בית חב״ד עונתי, ובמרוסי שבצפון אתונה יש מרכז חב״ד לנוער ולפרברים.", "Year-round Chabad Houses are in Athens, Thessaloniki, Rhodes and Crete. Mykonos has a seasonal one, and there is a Chabad youth and suburbs centre in Marousi, north Athens.", "Des Beth Habad fonctionnent toute l'année à Athènes, Thessalonique, Rhodes et en Crète. Celui de Mykonos est saisonnier, et un centre Habad pour les jeunes et la banlieue existe à Maroussi, au nord d'Athènes.")),
+          (T("יש בית חב״ד בסנטוריני או בקורפו?", "Is there a Chabad House on Santorini or Corfu?", "Y a-t-il un Beth Habad à Santorin ou à Corfou ?"),
+           T("לא אותר בית חב״ד קבוע בסנטוריני או בקורפו. מזמינים מראש אוכל כשר במשלוח מאתונה.", "No permanent Chabad House was found on Santorini or Corfu. Order kosher food ahead for delivery from Athens.", "Aucun Beth Habad permanent n'a été trouvé à Santorin ni à Corfou. Commandez à l'avance une livraison casher depuis Athènes.")),
+          (T("צריך להירשם מראש לסעודת שבת?", "Do you need to sign up in advance for a Shabbat meal?", "Faut-il s'inscrire à l'avance au repas de Chabbat ?"),
+           T("כן, בכל בתי חב״ד ביוון נרשמים או מתאמים מראש. בעמוד של כל בית חב״ד מופיעה הדרך להירשם.", "Yes, at every Chabad House in Greece you sign up or arrange it in advance. Each page shows how.", "Oui, dans tous les Beth Habad de Grèce on s'inscrit ou on s'organise à l'avance. Chaque page explique comment."))]
+    fq = [(t(a), t(b)) for a, b in qs]
+    body = f"""{crumb_html([(t(UI['home']), ''), (t(CHB_HUB), 'chabad/')])}
+<div class="wrap article"><h1>{te(CHB_HUB)} 2027</h1><p class="lead">{te(T("ביוון יש בתי חב״ד באתונה, בסלוניקי, ברודוס ובכרתים, ובית חב״ד עונתי במיקונוס. כאן נמצאים הכתובות, הדרך להירשם לסעודת שבת והמלונות שבמרחק הליכה.", "Greece has Chabad Houses in Athens, Thessaloniki, Rhodes and Crete, and a seasonal one on Mykonos. Here are the addresses, how to sign up for a Shabbat meal, and hotels within walking distance.", "La Grèce compte des Beth Habad à Athènes, Thessalonique, Rhodes et en Crète, et un Beth Habad saisonnier à Mykonos. Voici les adresses, l'inscription au repas de Chabbat et les hôtels à distance de marche."))}</p>
+<div class="plist">{items}</div>
+<section class="psec faqs-in" aria-labelledby="hb-fq"><h2 id="hb-fq">{te(T("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(fq)}</section></div>"""
+    il = {"@context": "https://schema.org", "@type": "ItemList", "name": t(CHB_HUB), "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t(chb_name(s)), "url": abs_url("chabad/%s/" % s)} for i, s in enumerate(CHB)]}
+    write("chabad/", page("chabad/", t(T("בתי חב״ד ביוון 2027: כתובות, שבת ומלונות", "Chabad Houses in Greece 2027: addresses, Shabbat, hotels", "Beth Habad en Grèce 2027 : adresses, Chabbat, hôtels")),
+        t(T("כל בתי חב״ד ביוון: אתונה, סלוניקי, רודוס, כרתים ומיקונוס. כתובות, הרשמה לסעודות שבת ומלונות במרחק הליכה.", "Every Chabad House in Greece: Athens, Thessaloniki, Rhodes, Crete and Mykonos. Addresses, Shabbat meal sign-up and hotels within walking distance.", "Tous les Beth Habad de Grèce : Athènes, Thessalonique, Rhodes, Crète et Mykonos. Adresses, inscription au Chabbat et hôtels à distance de marche.")), body,
+        [crumbs([(t(UI["home"]), ""), (t(CHB_HUB), "chabad/")]), il, faq_ld(fq)]))
+
 def pesach_card(x):
     dest, hotel, org, where, sup, dates, st, url = x
     return (f'<article class="place"><div class="phead"><div><div class="pmeta"><span class="kind">{te(where)}</span><span class="kind">{e(org)}</span></div><h3>{e(hotel)}</h3></div>'
@@ -1157,6 +1282,24 @@ def postkit(p):
     return (f'<section class="postkit" aria-labelledby="pk-{p["slug"]}"><h2 id="pk-{p["slug"]}">{te(T("לתכנן את הטיול", "Plan the trip", "Préparer le voyage"))}{CL()}{te(d["name"])}</h2>{kit(d)}'
             f'<p class="small">{te(UI["sponsored"])} <a href="{href("disclosure/")}">{te(T("גילוי נאות", "Disclosure", "Transparence"))}</a></p></section>')
 
+def hotel_strip(p):
+    """שלושת המלונות הקרובים לבית חב״ד, באמצע כתבה על יעד: מי שקורא איפה אוכלים מחפש גם איפה ישנים."""
+    slug = p.get("dest"); hs = sorted(HOTELS.get(slug) or [], key=lambda h: h["dist"])
+    if not hs or slug not in CHB: return ""
+    d = next(x for x in DESTS if x["slug"] == slug); ic = in_city(d); pick = []
+    for tier in ("budget", "mid", "lux"):
+        h = next((x for x in hs if x["tier"] == tier), None)
+        if h: pick.append(h)
+    lis = "".join('<li><span><strong><bdi dir="ltr">%s</bdi></strong><small>%s · %s · Booking %s</small></span><a class="hc-btn" href="%s" %s aria-label="%s">%s</a></li>' % (
+        e(h["name"]), te(TIER[h["tier"]]), e(dist_label(h["dist"])), e(num(h["score"])), e(booking_hotel(h["slug"])), SP, e(t(T("מחירים ל-", "Prices for ", "Prix : ")) + h["name"]), te(T("מחירים", "Prices", "Prix"))) for h in sorted(pick, key=lambda h: h["dist"]))
+    return (f'<section class="hstrip" aria-labelledby="hs-{slug}"><h2 id="hs-{slug}">{te(T("איפה לישון ליד האוכל הכשר " + ic["he"], "Where to stay near the kosher food " + ic["en"], "Où dormir près du casher " + ic["fr"]))}</h2><ul>{lis}</ul>'
+            f'<p><a class="hs-more" href="{href("chabad/%s/" % slug)}#hotels">{te(T("כל המלונות ליד " + chb_name(slug)["he"], "All hotels near " + chb_name(slug)["en"], "Tous les hôtels près du " + chb_name(slug)["fr"]))}</a></p>'
+            f'<p class="small">{te(T("קישורי שותפים דרך Stay22 ל-Booking. ההזמנה לא עולה לכם יותר.", "Affiliate links to Booking via Stay22. Booking costs you nothing extra.", "Liens affiliés vers Booking via Stay22. La réservation ne vous coûte rien de plus."))}</p></section>')
+def mid_article(h, extra):
+    """לפני הכותרת השלישית, כשהקורא כבר קיבל את התשובה."""
+    if not extra: return h
+    pos = [m.start() for m in re.finditer(r"<h2", h)]
+    return h[:pos[2]] + extra + h[pos[2]:] if len(pos) > 2 else h + extra
 def toc_after_box(h, toc):
     if h.startswith('<aside class="glance">'):
         i = h.index("</aside>") + len("</aside>")
@@ -1177,7 +1320,7 @@ def blog_pages():
                 + f'<article class="wrap prose post-art"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><h1>{te(p["title"])}</h1><p class="lead">{te(p["desc"])}</p>'
                 + f'<p class="pmeta">{te(T("זמן קריאה: %d דקות", "%d min read", "Lecture : %d min")) % max(3, round(words / (150 if L == "he" else 220)))} · {te(T("נבדק מול מקורות רשמיים", "Checked against official sources", "Vérifié auprès de sources officielles"))}</p>'
                 + f'<figure class="pfig"><img src="{post_img(p)[0]}" srcset="{small(post_img(p)[0])} 480w, {small(post_img(p)[0], 720)} 720w, {post_img(p)[0]} 960w" + (f", {post_img(p, True)[0]} 1600w" if "/blog/" in post_img(p)[0] else "") + f" sizes="(max-width:900px) 100vw, 860px" alt="{post_img(p)[1]}" width="960" height="589" fetchpriority="high"></figure>'
-                + toc_after_box(html_, (f'<nav class="toc" aria-label="{te(T("בכתבה", "In this article", "Dans cet article"))}"><strong>{te(T("בכתבה", "In this article", "Dans cet article"))}</strong><ol>{toc}</ol></nav>' if toc.count("<li>") >= 4 else ""))
+                + toc_after_box(mid_article(html_, hotel_strip(p)), (f'<nav class="toc" aria-label="{te(T("בכתבה", "In this article", "Dans cet article"))}"><strong>{te(T("בכתבה", "In this article", "Dans cet article"))}</strong><ol>{toc}</ol></nav>' if toc.count("<li>") >= 4 else ""))
                 + postkit(p) + '</article>'
                 + f'<section class="wrap more-dests"><h2>{te(T("כתבות נוספות", "More articles", "Autres articles"))}</h2><div class="posts">{"".join(post_card(x) for x in others)}</div></section>')
         ld = [crumbs([(t(UI["home"]), ""), (t(T("בלוג", "Blog", "Blog")), "blog/"), (t(p["title"]), path)]),
@@ -1330,7 +1473,7 @@ def llms():
            "- No Chabad House or certified kosher business was found on Santorini, Corfu, Paros, Naxos, Kos, Zakynthos or Kefalonia; travellers order deliveries from Athens (E-Kosher, which ships to the islands).",
            "- Greece has no kosher supermarket; Chabad of Greece publishes a kosher products list for chains such as AB Vassilopoulos and Sklavenitis: " + KOSHER_LIST,
            "- GreeKosher is not a kashrut agency. Labels: Official source, Seasonal. Places with doubtful or unconfirmed supervision are not listed. Each place also states what its source is: the Chabad House's own site, the supervising body, a local Chabad listing, or the business itself.", "",
-           "## Destinations", ""]
+           "## Chabad Houses", ""] + ["- [%s / %s](%s): %s" % (chb_name(s_)["en"], chb_name(s_)["he"], abs_url("chabad/%s/" % s_, "he"), chb_place(s_).get("addr") or "seasonal, location by message") for s_ in CHB] + ["", "## Destinations", ""]
     for d in DESTS:
         out.append("- [%s](%s): %s" % (d["name"]["en"], abs_url("d/%s/" % d["slug"]), d["tagline"]["en"]))
     out += ["", "## Places", ""]
@@ -1424,7 +1567,7 @@ def sitemap():
     xs = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for p, ls in sorted(groups.items()):
         for l in sorted(ls):
-            lm = max([UPD] + [x["date"] for x in POSTS if p == "blog/%s/" % x["slug"]])
+            lm = max([UPD] + (["2026-12-25"] if p.startswith("chabad/") or p in ["blog/%s/" % x["slug"] for x in POSTS if x.get("dest") in CHB and HOTELS.get(x["dest"])] else []) + [x["date"] for x in POSTS if p == "blog/%s/" % x["slug"]])
             alt = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (x, e(abs_url(p, x))) for x in sorted(ls))
             if len(ls) > 1 and "he" in ls: alt += '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % e(abs_url(p, "he"))
             xs.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s%s</url>" % (e(abs_url(p, l)), lm, alt, page_images(p, l)))
@@ -1458,7 +1601,8 @@ def main():
     for L in LANGS:
         home()
         for d in DESTS: dest_page(d); attractions_page(d)
-        detail_pages()
+        detail_pages(); chabad_hub()
+        for s_ in CHB: chabad_page(s_)
         shabbat_page(); blog_pages(); heritage_page(); info_page(); kashrut_page(); products_page(); how_page(); about_page(); join_page(); legal_pages()
     not_found(); llms(); llms_full(); sitemap()
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)

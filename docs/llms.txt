@@ -23,6 +23,14 @@ Full text of every page and article (English): https://greekosher.com/llms-full.
 - Greece has no kosher supermarket; Chabad of Greece publishes a kosher products list for chains such as AB Vassilopoulos and Sklavenitis: https://www.chabad.gr/templates/articlecco_cdo/aid/6789327/jewish/Kosher-Products-list.htm
 - GreeKosher is not a kashrut agency. Labels: Official source, Seasonal. Places with doubtful or unconfirmed supervision are not listed. Each place also states what its source is: the Chabad House's own site, the supervising body, a local Chabad listing, or the business itself.
 
+## Chabad Houses
+
+- [Chabad of Athens / בית חב״ד אתונה](https://greekosher.com/chabad/athens/): Aisopou 10, Psiri, Athens 105 54
+- [Chabad of Thessaloniki / בית חב״ד סלוניקי](https://greekosher.com/chabad/thessaloniki/): Salaminos 9, Thessaloniki 546 26
+- [Chabad of Rhodes / בית חב״ד רודוס](https://greekosher.com/chabad/rhodes/): Leoforos Iraklidon 84, Ialysos 851 00
+- [Chabad of Crete / בית חב״ד כרתים](https://greekosher.com/chabad/crete/): Eleftheriou Venizelou 44, Limenas Chersonisou 700 14
+- [Chabad of Mykonos / בית חב״ד מיקונוס](https://greekosher.com/chabad/mykonos/): seasonal, location by message
+
 ## Destinations
 
 - [Athens](https://greekosher.com/en/d/athens/): The biggest kosher base in Greece
