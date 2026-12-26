@@ -462,11 +462,20 @@ def stay22(content, lang):
         return 'href="%s"' % html.escape("https://www.stay22.com/allez/booking?aid=%s&campaign=greekosher&lang=%s&link=%s" % (S22_AID, lang, quote_plus(u)), quote=True)
     return re.sub(r'href="(https://www\.booking\.com/[^"]*)"', rep, content)
 
+def page_mark(p):
+    """סימון עמוד לקישורי שותפים: d/athens -> d_athens, מקף הופך לשני קווים תחתונים"""
+    return re.sub(r"[^A-Za-z0-9_]", "", p.strip("/").replace("-", "__").replace("/", "_"))[:60] or "home"
+def mark_page(content, pid):
+    """כל קישור שותפים נושא את העמוד שממנו לחצו, כדי לדעת איזה עמוד מכניס (בלי שום מידע על הגולש)."""
+    content = re.sub(r"(marker=815182)(?=&)", r"\1.gk_" + pid, content)
+    return re.sub(r"(campaign=greekosher(?:-[a-z]+)*|[&;]cmp=greekosher(?:-[a-z]+)*)(?=[&\"'])", r"\1-p_" + pid, content)
+
 def write(path, content):
     SEEN.clear()
     if not path.endswith('.html'): content = autolink(content, path)
     content = localize_links(content, L)
     content = stay22(content, L)
+    if not path.endswith('.html'): content = mark_page(content, page_mark(("" if L == "he" else L + "/") + path))
     fp = os.path.join(OUT, "" if L == "he" else L, path, "index.html") if not path.endswith(".html") else os.path.join(OUT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w", encoding="utf-8").write(content)
