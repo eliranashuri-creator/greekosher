@@ -1603,6 +1603,7 @@ def main():
     not_found(); llms(); llms_full(); sitemap()
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
     open(os.path.join(OUT, "googlea182893e81681d32.html"), "w").write("google-site-verification: googlea182893e81681d32.html")
+    import newtab; newtab.run(OUT)  # קישור לאתר אחר נפתח בלשונית חדשה. תמיד אחרון
     print("built %d pages" % len(PAGES))
 
 if __name__ == "__main__":
