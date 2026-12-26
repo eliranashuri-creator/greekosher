@@ -1,0 +1,10 @@
+// ספירה אנונימית: צפיות, לחיצות ויציאה לשותפים. לא שומר כלום במכשיר, חוץ מבקשה מפורשת לא להיספר (?notrack)
+(()=>{let off=location.hostname!=='greekosher.com'&&location.hostname!=='www.greekosher.com';try{if(/[?&]notrack\b/.test(location.search))localStorage.setItem('gk_notrack','1');if(/[?&]track\b/.test(location.search))localStorage.removeItem('gk_notrack');off=off||!!localStorage.getItem('gk_notrack')}catch(e){}if(off||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+const U='https://sites-hub.eliranashuri.workers.dev/e',Q=[],P=decodeURIComponent(location.pathname).slice(0,60)||'/',dev=matchMedia('(pointer:coarse)').matches?'m':'d';
+let h='',q='';try{h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';q=new URLSearchParams(location.search).get('utm_source')||''}catch(e){}
+const C=[[/gemini\.google/,'Gemini'],[/google\./,'גוגל'],[/bing\.com/,'בינג'],[/chatgpt\.com|openai\.com/,'ChatGPT'],[/perplexity/,'Perplexity'],[/claude\.ai/,'Claude'],[/copilot/,'Copilot'],[/facebook\.com|fb\.com|fb\.me/,'פייסבוק'],[/instagram/,'אינסטגרם'],[/whatsapp|wa\.me/,'וואטסאפ'],[/kohsher\.com|linotrip\.com/,'אתר אחות']],src=q?'utm: '+q:!h||h==='greekosher.com'?'ישיר':(C.find(c=>c[0].test(h))||[0,h])[1];
+const flush=()=>{if(!Q.length)return;const b=JSON.stringify({dev,src,land:P,e:Q.splice(0,40)});try{if(!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}))))fetch(U,{method:'POST',body:b,keepalive:true,headers:{'content-type':'text/plain'}}).catch(()=>{})}catch(e){}};
+const push=(k,l,v)=>{Q.push({k,l:String(l||'').replace(/\s+/g,' ').trim().slice(0,80),v:v||'',p:P});if(Q.length>=30)flush()};
+setTimeout(()=>{push('view',document.title.split('|')[0]);flush()},1200);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!/^https?:/.test(a.href)||a.href.startsWith(location.origin))return;let v=a.href;try{const u=new URL(v);if(u.hostname==='tp.media')v=u.searchParams.get('u')||v}catch(x){}push('out',a.getAttribute('aria-label')||a.textContent,v.split('?')[0].slice(0,120));flush()},true);
+addEventListener('pagehide',flush)})();

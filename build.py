@@ -98,6 +98,10 @@ def yesim():
 def klook(q):  # הוחלף ב-GetYourGuide (שותף ישיר)
     return gyg_search(q, "greekosher-blog")
 def kiwitaxi(): return tp("kiwitaxi", "https://kiwitaxi.com/%s/greece" % ("fr" if L == "fr" else "en"))
+def map_near(lat, lon):
+    """מפת Stay22 (קישור שותפים) סביב בית חב״ד. חיפוש Booking דרך Stay22 מאבד את הסינון לפי מרחק, המפה לא."""
+    return "https://www.stay22.com/embed/gm?aid=kosherguides&campaign=greekosher-map&lat=%.5f&lng=%.5f&zoom=15&showhotels=true&maincolor=197466&hidelanguage=true&viewmode=map&ljs=%s%s" % (lat, lon, "fr" if L == "fr" else "en", "&currency=ILS" if L == "he" else "")
+
 def booking_near(lat, lon, meters=1500):
     lang = {"he": "he", "en": "en-gb", "fr": "fr"}[L]
     u = ("https://www.booking.com/searchresults.%s.html?dest_type=latlong&latitude=%.5f&longitude=%.5f&order=distance_from_search&nflt=distance%%3D%d" % (lang, lat, lon, meters))
@@ -183,7 +187,7 @@ def photo_credit(p):
     by = p["by"] if p["by"] != "Public domain" else t(T("מחבר לא ידוע", "Unknown author", "Auteur inconnu"))
     return '<a href="%s" %s>%s</a> · %s%s' % (e(p["src"]), EXT, e(by), lic_link(p["lic"]), resized(p))
 
-BK_AFF = bool(CFG.get("booking_aid"))
+BK_AFF = True  # כל קישור Booking עובר דרך Stay22, ולכן הוא קישור שותפים ומסומן כך
 def aff_btn(u, label, af=True):
     return '<a class="act affb" href="%s" %s>%s%s</a>' % (e(u), SP if af else EXT, te(label), (' <span class="aff">%s</span>' % te(T("שותפים", "affiliate", "affilié"))) if af else "")
 def chabad_of(slug):
@@ -197,7 +201,7 @@ def book_url(kind, arg=None):
     if kind == "taxi": return kiwitaxi(), True
     if kind == "car": return car_rental(arg), True
     if kind == "near":
-        c = chabad_of(arg) or next(d for d in DESTS if d["slug"] == arg); return booking_near(c["lat"], c["lon"]), BK_AFF
+        c = chabad_of(arg) or next(d for d in DESTS if d["slug"] == arg); return map_near(c["lat"], c["lon"]), BK_AFF
     raise ValueError(kind)
 def gmaps(q): return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(q)
 def gwalk(o, d): return "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=%s&destination=%s" % (quote_plus(o), quote_plus(d))
@@ -234,7 +238,7 @@ def dest_photo(d, cls="photo", eager=False):
     return '<div class="%s noimg">%s</div>' % (cls, icon("o-map", "ic big"))
 def asset_hash():
     h = hashlib.md5()
-    for f in ["src/style.css", "src/app.js"]: h.update(open(os.path.join(ROOT, f), "rb").read())
+    for f in ["src/style.css", "src/app.js", "src/t.js"]: h.update(open(os.path.join(ROOT, f), "rb").read())
     return h.hexdigest()[:8]
 AV = asset_hash()
 
@@ -342,7 +346,7 @@ def page(path, title, desc, body, jsonld=None, og=None, active="", langs=None):
 </div><div class="wrap small sponsor"><p>{te(UI['sponsored'])}</p><nav class="legal" aria-label="{te(T('מידע משפטי', 'Legal', 'Mentions légales'))}"><a href="{href('terms/')}">{te(T('תנאי שימוש', 'Terms of use', "Conditions d'utilisation"))}</a><a href="{href('privacy/')}">{te(T('מדיניות פרטיות', 'Privacy policy', 'Confidentialité'))}</a><a href="{href('accessibility/')}">{te(T('הצהרת נגישות', 'Accessibility statement', 'Accessibilité'))}</a><a href="{href('credits/')}">{te(T('קרדיטים ורישיונות', 'Credits & licences', 'Crédits et licences'))}</a><a href="{href('site-info/')}" rel="nofollow">{te(T('פרטי מפעיל', 'Legal notice', 'Mentions légales'))}</a>{"" if L == "he" else '<button type="button" class="cklink" data-ckreset>' + te(T('הגדרות עוגיות', 'Cookie settings', 'Paramètres des cookies')) + '</button>'}<span>© 2026 GreeKosher</span></nav></div></footer>
 <nav class="bnav" aria-label="{te(UI['menu'])}">{bnav}</nav>
 
-<script src="{BASE}/assets/app.js?v={AV}" defer></script>{gyg_block() if "data-gyg-widget" in body else ""}{CK_RESET}
+<script src="{BASE}/assets/app.js?v={AV}" defer></script><script src="{BASE}/assets/t.js?v={AV}" defer></script>{gyg_block() if "data-gyg-widget" in body else ""}{CK_RESET}
 </body>
 </html>"""
 
@@ -532,8 +536,8 @@ def kit(d):
     ]
     if chabad:
         items.append(("o-hotel", T("לינה ליד בית חב״ד", "Stay near the Chabad House", "Dormir près du Beth Habad"),
-                      T("מלונות ברדיוס של כקילומטר וחצי, מהקרוב לרחוק. בודקים מסלול הליכה לפני שמזמינים.", "Hotels within about 1.5 km, nearest first. Check the walking route before you book.", "Hôtels dans un rayon d'environ 1,5 km, du plus proche au plus loin. Vérifiez le trajet à pied avant de réserver."),
-                      booking_near(chabad["lat"], chabad["lon"]), "Booking.com", BK_AFF))
+                      T("מפת מלונות עם מחירים סביב בית חב״ד. בודקים מסלול הליכה לפני שמזמינים.", "A map of hotels with prices around the Chabad House. Check the walking route before you book.", "Une carte des hôtels avec prix autour du Beth Habad. Vérifiez l'itinéraire à pied avant de réserver."),
+                      map_near(chabad["lat"], chabad["lon"]), "Stay22", BK_AFF))
     CAR_TXT = {
         "athens": T("לטיולי יום לסוניון, לדלפי ולפלופונס. בתוך העיר עדיף מטרו.", "For day trips to Sounion, Delphi and the Peloponnese. In the city itself, the metro is easier.", "Pour les excursions au cap Sounion, à Delphes et dans le Péloponnèse. En ville, le métro est plus simple."),
         "thessaloniki": T("לחופי חלקידיקי ולמטאורה. בתוך העיר אין צורך ברכב.", "For the Halkidiki beaches and Meteora. You won't need a car in the city.", "Pour les plages de Chalcidique et les Météores. En ville, inutile d'avoir une voiture."),
@@ -1603,6 +1607,7 @@ def main():
     os.makedirs(os.path.join(OUT, "assets/icons"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "src/style.css"), os.path.join(OUT, "assets/style.css"))
     shutil.copy(os.path.join(ROOT, "src/app.js"), os.path.join(OUT, "assets/app.js"))
+    shutil.copy(os.path.join(ROOT, "src/t.js"), os.path.join(OUT, "assets/t.js"))
     shutil.copytree(os.path.join(ROOT, "src/fonts"), os.path.join(OUT, "assets/fonts"))
     shutil.copytree(os.path.join(ROOT, "src/img"), os.path.join(OUT, "assets/img"), ignore=shutil.ignore_patterns("favicon.ico"))
     shutil.copy(os.path.join(ROOT, "src/img/favicon.ico"), os.path.join(OUT, "favicon.ico"))
