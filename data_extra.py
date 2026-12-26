@@ -50,8 +50,8 @@ PHOTOS = {
     ],
 }
 
-# מלונות: מרחק הליכה (מטרים, דקות) מהמלון לבית חב״ד. נמדד ב-26.12.2026 ב-OpenStreetMap וב-Google Maps.
-# לא מוסיפים כאן ציונים, ביקורות או מרחקים מ-Booking: תנאי השימוש שלהם (A15.2) אוסרים זאת. Booking הוא רק יעד לכפתור.
+# מלונות: מרחק הליכה (מטרים, דקות) מהמלון לבית חב״ד. נמדד במפה ב-26.12.2026.
+# מרחקים מודדים במפה בלבד. אין ציונים או ביקורות.
 TIER = {"budget": T("משתלם", "Budget", "Économique"), "mid": T("ביניים", "Mid-range", "Intermédiaire"), "lux": T("יוקרה", "Luxury", "Luxe")}
 H = lambda name, slug, tier, dist, mins, note=None: {"name": name, "slug": slug, "tier": tier, "dist": dist, "mins": mins, "note": note}
 HOTELS = {
