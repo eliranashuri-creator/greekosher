@@ -50,40 +50,41 @@ PHOTOS = {
     ],
 }
 
-# מלונות: נאספו ב-Booking לפי מרחק מבית חב״ד (7.12.2026). המרחק בקו אווירי לפי Booking.
+# מלונות: מרחק הליכה (מטרים, דקות) מהמלון לבית חב״ד. נמדד ב-26.12.2026 ב-OpenStreetMap וב-Google Maps.
+# לא מוסיפים כאן ציונים, ביקורות או מרחקים מ-Booking: תנאי השימוש שלהם (A15.2) אוסרים זאת. Booking הוא רק יעד לכפתור.
 TIER = {"budget": T("משתלם", "Budget", "Économique"), "mid": T("ביניים", "Mid-range", "Intermédiaire"), "lux": T("יוקרה", "Luxury", "Luxe")}
-H = lambda name, slug, tier, stars, dist, score, reviews, note=None: {"name": name, "slug": slug, "tier": tier, "stars": stars, "dist": dist, "score": score, "reviews": reviews, "note": note}
+H = lambda name, slug, tier, dist, mins, note=None: {"name": name, "slug": slug, "tier": tier, "dist": dist, "mins": mins, "note": note}
 HOTELS = {
     "athens": [
-        H("Bonnie Athens by Stay Unique", "bonnie-by-nin-amp-bau", "budget", 0, 30, "8.5", "1,009"),
-        H("Ernest Suites Psiri", "ernest-suites-psiri", "budget", 0, 50, "9.1", "245"),
-        H("18 Micon Str.", "18-micon-str", "mid", 0, 20, "9.3", "724", T("ברחוב מיקונוס (Mykonou) - אותו רחוב של בית הקפה Parakalo", "On Mykonou Street - the same street as Parakalo café", "Rue Mykonou - la même rue que le café Parakalo")),
-        H("Living Stone Boutique Hotel", "living-stone-christokopidou", "mid", 4, 40, "9.4", "662"),
-        H("Bellén Athens Hotel", "bellen-athens-eotel", "mid", 4, 50, "9.5", "546"),
-        H("Amaris Hotel & Spa", "noble-amp-spa-by-athens-prime", "lux", 5, 50, "8.3", "46"),
+        H("Bonnie Athens by Stay Unique", "bonnie-by-nin-amp-bau", "budget", 60, 1),
+        H("Ernest Suites Psiri", "ernest-suites-psiri", "budget", 80, 1),
+        H("18 Micon Str.", "18-micon-str", "mid", 20, 1, T("ברחוב מיקונוס (Mykonou) - אותו רחוב של בית הקפה Parakalo", "On Mykonou Street - the same street as Parakalo café", "Rue Mykonou - la même rue que le café Parakalo")),
+        H("Living Stone Boutique Hotel", "living-stone-christokopidou", "mid", 80, 1),
+        H("Bellén Athens Hotel", "bellen-athens-eotel", "mid", 80, 1),
+        H("Amaris Hotel & Spa", "noble-amp-spa-by-athens-prime", "lux", 80, 1),
     ],
     "thessaloniki": [
-        H("Astoria Hotel Thessaloniki", "astoria", "mid", 3, 0, "8.0", "3,972", T("בית חב״ד והמסעדה הכשרה בתוך המלון. ארוחת בוקר כשרה בהזמנה מראש דרך חב״ד", "Chabad and the kosher restaurant are inside. Kosher breakfast by advance booking via Chabad", "Beth Habad et restaurant casher dans l'hôtel. Petit-déjeuner casher sur réservation via le Beth Habad")),
-        H("Plaza Hotel, Philian Hotels", "plaza-art", "budget", 3, 50, "8.5", "3,415"),
-        H("Le Palace Hotel", "lepalacethessaloniki", "budget", 3, 350, "8.0", "2,973"),
-        H("Noa Hotel", "noa-hotel", "mid", 4, 100, "9.1", "3,135"),
-        H("Bahar Boutique Hotel", "bahar-boutique", "mid", 4, 200, "9.2", "1,123"),
-        H("Mediterranean Palace", "mediterraneanpalace_thessaloniki", "lux", 5, 50, "9.2", "1,750"),
+        H("Astoria Hotel Thessaloniki", "astoria", "mid", 0, 0, T("בית חב״ד והמסעדה הכשרה בתוך המלון. ארוחת בוקר כשרה בהזמנה מראש דרך חב״ד", "Chabad and the kosher restaurant are inside. Kosher breakfast by advance booking via Chabad", "Beth Habad et restaurant casher dans l'hôtel. Petit-déjeuner casher sur réservation via le Beth Habad")),
+        H("Plaza Hotel, Philian Hotels", "plaza-art", "budget", 170, 2),
+        H("Le Palace Hotel", "lepalacethessaloniki", "budget", 470, 7),
+        H("Noa Hotel", "noa-hotel", "mid", 190, 3),
+        H("Bahar Boutique Hotel", "bahar-boutique", "mid", 230, 3),
+        H("Mediterranean Palace", "mediterraneanpalace_thessaloniki", "lux", 50, 1),
     ],
     "rhodes": [
-        H("Caravel Hotel Apartments", "caravel", "budget", 3, 100, "8.8", "372"),
-        H("Blue Eyes Apartments", "blue-eyes-apartments", "budget", 3, 100, "8.7", "571"),
-        H("Atlantica Princess Hotel", "atlantica-princess", "mid", 4, 100, "8.7", "65"),
-        H("Villa Di Mare Seaside Suites", "villa-di-mare-luxury-suites", "lux", 5, 30, "9.2", "627"),
-        H("Olympic Palace Hotel", "olympic-palace", "lux", 5, 300, "8.1", "520"),
+        H("Caravel Hotel Apartments", "caravel", "budget", 120, 2),
+        H("Blue Eyes Apartments", "blue-eyes-apartments", "budget", 150, 2),
+        H("Atlantica Princess Hotel", "atlantica-princess", "mid", 1700, 23),
+        H("Villa Di Mare Seaside Suites", "villa-di-mare-luxury-suites", "lux", 20, 1),
+        H("Olympic Palace Hotel", "olympic-palace", "lux", 500, 7),
     ],
     "crete": [
-        H("Charm Hotel Hersonissos", "solano", "budget", 2, 200, "8.9", "233"),
-        H("Dorian Boutique Hotel-Apartments", "dorian-hersonissos", "budget", 3, 100, "8.7", "132"),
-        H("ELEANA Beach Suites", "eleana-beach-suites-limenas-khersonesou", "mid", 3, 100, "9.2", "240"),
-        H("Lotus Rise Hotel", "memory-hersonissos1", "mid", 4, 150, "9.1", "131", T("מבוגרים בלבד", "Adults only", "Adultes uniquement")),
-        H("Vasia Boulevard Hotel", "maragakis-beach", "lux", 5, 350, "9.0", "327", T("מבוגרים בלבד", "Adults only", "Adultes uniquement")),
-        H("Creta Maris Resort", "creta-maris-beach-resort", "lux", 5, 900, "9.1", "1,737", T("מארח גם תוכנית פסח כשרה", "Also hosts a kosher Pesach programme", "Accueille aussi un programme de Pessah casher")),
+        H("Charm Hotel Hersonissos", "solano", "budget", 350, 5),
+        H("Dorian Boutique Hotel-Apartments", "dorian-hersonissos", "budget", 100, 2),
+        H("ELEANA Beach Suites", "eleana-beach-suites-limenas-khersonesou", "mid", 90, 1),
+        H("Lotus Rise Hotel", "memory-hersonissos1", "mid", 250, 4, T("מבוגרים בלבד", "Adults only", "Adultes uniquement")),
+        H("Vasia Boulevard Hotel", "maragakis-beach", "lux", 130, 2, T("מבוגרים בלבד", "Adults only", "Adultes uniquement")),
+        H("Creta Maris Resort", "creta-maris-beach-resort", "lux", 1300, 18, T("מארח גם תוכנית פסח כשרה", "Also hosts a kosher Pesach programme", "Accueille aussi un programme de Pessah casher")),
     ],
 }
 
@@ -103,7 +104,7 @@ EXTRA = {
                 (T("איפה בית חב״ד באתונה?", "Where is the Chabad House in Athens?", "Où est le Beth Habad d'Athènes ?"),
                  T("ברחוב איסופו (Aisopou) 10 בשכונת פסירי, כמה דקות הליכה מכיכר מונסטירקי. טלפון: +30 210 323 3825.", "At Aisopou 10 in Psiri, a few minutes' walk from Monastiraki Square. Phone: +30 210 323 3825.", "Au 10 rue Aisopou à Psiri, à quelques minutes de la place Monastiraki. Téléphone : +30 210 323 3825.")),
                 (T("איפה לישון באתונה כדי ללכת ברגל לשבת?", "Where to stay in Athens to walk to Shabbat?", "Où loger à Athènes pour aller à pied à Chabbat ?"),
-                 T("בפסירי, במונסטירקי או בטיסיו. בעמוד יש מלונות שנמצאים עד 50 מטר מבית חב״ד.", "In Psiri, Monastiraki or Thissio. This page lists hotels within about 50 metres of the Chabad House.", "À Psiri, Monastiraki ou Thissio. Cette page présente des hôtels à environ 50 mètres du Beth Habad.")),
+                 T("בפסירי, במונסטירקי או בטיסיו. כל המלונות בעמוד נמצאים כדקה הליכה מבית חב״ד.", "In Psiri, Monastiraki or Thissio. The hotels on this page are about a one-minute walk from the Chabad House.", "À Psiri, Monastiraki ou Thissio. Les hôtels de cette page sont à environ une minute à pied du Beth Habad.")),
                 (T("אפשר לקנות מוצרים כשרים באתונה?", "Can I buy kosher products in Athens?", "Peut-on acheter des produits casher à Athènes ?"),
                  T("כן. במכולת E-Kosher שבבניין של בית חב״ד, ובסופרמרקטים לפי רשימת המוצרים של חב״ד יוון.", "Yes - at the E-Kosher grocery in the Chabad House building, and in supermarkets using the Chabad of Greece products list.", "Oui - à l'épicerie E-Kosher dans l'immeuble du Beth Habad, et au supermarché avec la liste de Chabad Grèce."))],
     },
@@ -137,7 +138,7 @@ EXTRA = {
                 (T("יש מסעדה כשרה ברודוס?", "Is there a kosher restaurant in Rhodes?", "Y a-t-il un restaurant casher à Rhodes ?"),
                  T("כן. מסעדת ירושלים הבשרית פועלת בבית חב״ד. הבשר והעוף גלאט, בשחיטת ליובאוויטש.", "Yes - the Jerusalem meat restaurant at the Chabad House, with glatt meat and poultry (Lubavitch shechita).", "Oui - le restaurant viande Jérusalem au Beth Habad, viande et volaille glatt (che'hita Loubavitch).")),
                 (T("איפה לישון ברודוס לשבת?", "Where to stay in Rhodes for Shabbat?", "Où loger à Rhodes pour Chabbat ?"),
-                 T("באיקסיה, ליד בית חב״ד. בעמוד יש מלונות במרחק של עד 300 מטר ממנו.", "In Ixia, near the Chabad House. This page lists hotels within about 300 metres.", "À Ixia, près du Beth Habad. Cette page présente des hôtels à environ 300 mètres.")),
+                 T("באיקסיה, ליד בית חב״ד. רוב המלונות בעמוד נמצאים 1-7 דקות הליכה ממנו.", "In Ixia, near the Chabad House. Most hotels on this page are a 1-7 minute walk away.", "À Ixia, près du Beth Habad. La plupart des hôtels de cette page sont à 1-7 minutes à pied.")),
                 (T("יש תוכניות פסח כשרות ברודוס?", "Are there kosher Pesach programmes on Rhodes?", "Y a-t-il des programmes de Pessah casher à Rhodes ?"),
                  T("כן, לפסח 2027 פורסמו כמה תוכניות במלונות באי. הרשימה המלאה מופיעה בעמוד.", "Yes, several hotel programmes have been announced for Pesach 2027 - see the list on this page.", "Oui, plusieurs programmes ont été annoncés pour Pessah 2027 - voir la liste sur cette page."))],
     },
