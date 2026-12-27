@@ -951,7 +951,7 @@ def detail_pages():
             body = f"""{crumb_html([(t(UI['home']), ''), (nm, 'd/%s/' % slug), ('אטרקציות', 'd/%s/attractions/' % slug), (name, path)])}
 <div class="wrap adet">
 {figh}
-<header class="dethead"><h1>{e(name)} <small lang="en" dir="ltr">{e(a['name']['en'])}</small></h1><p class="lead">{te(a['text'])}</p>
+<header class="dethead"><h1>{e(x.get('h1') or name)} <small lang="en" dir="ltr">{e(a['name']['en'])}</small></h1><p class="lead">{e(x['lead']) if x.get('lead') else te(a['text'])}</p>
 <dl class="dfacts"><div><dt>יעד</dt><dd>{e(nm)}</dd></div><div><dt>משך</dt><dd>{te(a['time'])}</dd></div><div><dt>מתי לבוא</dt><dd>{e(x['when'].split('.')[0])}</dd></div></dl>
 <div class="ctas">{btn}<a class="cta" href="{e(gmaps(a['name']['en'] + ' ' + d['name']['en'] + ' Greece'))}" {EXT}>ניווט במפה</a></div></header>
 <section class="psec"><h2>מה רואים</h2><div class="dsee">{"".join(f'<div class="dcard"><h3>{e(h)}</h3><p>{e(p_)}</p></div>' for h, p_ in x['see'])}</div>{x_more}</section>
