@@ -1016,7 +1016,7 @@ def dest_page(d):
     tips_html = (f'<section class="psec" aria-labelledby="s-tp"><h2 id="s-tp" class="ich">{icon("list")}{te(T("טיפים למטייל הכשר", "Tips for kosher travellers", "Conseils pour le voyageur casher"))}</h2><ul class="todo">' + "".join("<li>%s</li>" % te(x) for x in X["tips"]) + "</ul></section>") if X.get("tips") else ""
     fq = [(t(q), t(a)) for q, a in X.get("faq", [])]
     faq_sec = (f'<section class="psec faqs-in" aria-labelledby="s-fq"><h2 id="s-fq">{te(T("שאלות נפוצות", "FAQ", "Questions fréquentes"))}</h2>{faq_html(fq)}</section>') if fq else ""
-    desc = d["tagline"][L] + ". " + d["intro"][L][:150].rsplit(" ", 1)[0] + "..."
+    desc = X["desc"][L] if X.get("desc") else d["tagline"][L] + ". " + d["intro"][L][:150].rsplit(" ", 1)[0] + "..."
     body = f"""{crumb_html([(t(UI['home']), ''), (t(d['name']), 'd/%s/' % slug)])}
 {dest_hero(d, jump)}
 <div class="wrap">{land_html(slug)}</div>

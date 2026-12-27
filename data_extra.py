@@ -92,7 +92,10 @@ HOTELS = {
 EXTRA = {
     "athens": {
         "h1": T("אוכל כשר ומסעדות כשרות באתונה", "Kosher food and kosher restaurants in Athens", "Casher et restaurants casher à Athènes"),
-        "seo": T("אוכל כשר באתונה - בית חב״ד, מסעדות כשרות ומלונות קרובים", "Kosher Athens - Chabad, kosher restaurants & nearby hotels", "Casher à Athènes - Beth Habad, restaurants casher et hôtels proches"),
+        "seo": T("אוכל כשר באתונה - בית חב״ד, מסעדות כשרות ומלונות קרובים", "Kosher food in Athens, Greece: Chabad, restaurants & hotels", "Casher à Athènes - Beth Habad, restaurants casher et hôtels proches"),
+        "desc": T("אוכל כשר באתונה: בית חב״ד בפסירי, 3 מסעדות כשרות, מכולת כשרה, סעודות שבת בהרשמה ומלונות במרחק הליכה מבית חב״ד.",
+                  "Kosher food in Athens: the Chabad House in Psiri, 3 kosher restaurants, a kosher grocery, Shabbat meals and hotels within walking distance.",
+                  "Casher à Athènes : le Beth Habad de Psiri, 3 restaurants casher, une épicerie casher, les repas de Chabbat et des hôtels proches."),
         "stay": T("הכי נוח לישון בפסירי, ממש סביב בית חב״ד, או במונסטירקי ובטיסיו שבמרחק הליכה קצר. מפלאקה ההליכה לבית חב״ד לוקחת כרבע שעה. בפסירי יש הרבה ברים ומסעדות, ולכן בסופי שבוע יכול להיות רועש בלילה - כדאי לבקש חדר פנימי.",
                   "The easiest place to stay is Psiri, right around the Chabad House, or Monastiraki and Thissio a short walk away. From Plaka the walk takes about 15 minutes. Psiri is full of bars and restaurants, so weekend nights can be noisy - ask for a room at the back.",
                   "Le plus pratique est de loger à Psiri, autour du Beth Habad, ou à Monastiraki et Thissio, à quelques minutes à pied. Depuis Plaka, comptez environ un quart d'heure. Psiri est plein de bars et de restaurants : le week-end peut être bruyant la nuit, demandez une chambre sur cour."),
