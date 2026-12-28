@@ -337,7 +337,7 @@ place(id="aspengr", dest="athens", cat="food", status="ok",
       name=T("ASPENGR - ביסטרו איטלקי", "ASPENGR Italian bistro", "ASPENGR - bistrot italien"), kind=T("חלבי", "Dairy", "Lacté"),
       level=T("חלבי כשר, חלב ישראל, פת ישראל, בישול ישראל לפי הרמ״א", "Kosher dairy, chalav Yisrael, pat Yisrael, bishul Yisrael (Rema)", "Lacté casher, 'halav Israël, pat Israël, bichoul Israël (Rema)"),
       sup=T("Rabbinical Centre of Europe", "Rabbinical Centre of Europe", "Rabbinical Centre of Europe"),
-      hours=T("השעות משתנות - כדאי לבדוק לפני", "Hours vary - check before you go", "Horaires variables - vérifiez avant"),
+      hours=T("א-ה 16:00-24:00 · ו סגור · מוצ״ש כשעה אחרי צאת השבת. השעות לפי המקום - כדאי לוודא לפני שמגיעים", "Sun-Thu 16:00-24:00 · Fri closed · Sat about an hour after Shabbat ends. Hours per the restaurant - confirm before you go", "Dim-jeu 16h-minuit · ven fermé · sam environ une heure après la fin de Chabbat. Horaires selon le restaurant - à confirmer avant de venir"),
       info=T("בתוך מלון Monastiraki. הכשרות היא של הביסטרו, לא של חדרי המלון.", "Inside the Monastiraki hotel. The certification covers the bistro, not the hotel rooms.", "Dans l'hôtel Monastiraki. La certification couvre le bistrot, pas les chambres."),
       addr="Agathonos 8, Athens 105 51", phone="+30 695 528 9417", web="https://monastirakihotel.gr/",
       src="https://www.chabad.gr/templates/articlecco_cdo/aid/1521444/jewish/Kosher-Restaurant-in-Athens.htm")

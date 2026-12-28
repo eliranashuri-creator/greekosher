@@ -20,7 +20,7 @@ POST = {
   ("table", ([T("מקום", "Place", "Lieu"), T("סוג", "Type", "Type"), T("שעות", "Hours", "Horaires")], [
     [T(*["Parakalo"]*3), T("חלבי", "Dairy", "Lacté"), T("א 9:00-21:30, ב-ה 8:00-21:30, ו 8:00-15:00", "Sun 9:00-21:30, Mon-Thu 8:00-21:30, Fri 8:00-15:00", "Dim 9h-21h30, lun-jeu 8h-21h30, ven 8h-15h")],
     [T(*["Gostijo"]*3), T("בשרי", "Meat", "Viande"), T("א-ה 13:30-21:30, הזמנה אחרונה 21:00", "Sun-Thu 13:30-21:30, last order 21:00", "Dim-jeu 13h30-21h30, dernière commande 21h")],
-    [T(*["ASPENGR"]*3), T("חלבי", "Dairy", "Lacté"), T("משתנות, בודקים לפני", "Vary, check first", "Variables, à vérifier")]])),
+    [T(*["ASPENGR"]*3), T("חלבי", "Dairy", "Lacté"), T("א-ה 16:00-24:00, ו סגור, מוצ״ש כשעה אחרי צאת השבת (כדאי לוודא)", "Sun-Thu 16:00-24:00, Fri closed, Sat about an hour after Shabbat (confirm first)", "Dim-jeu 16h-minuit, ven fermé, sam environ une heure après Chabbat (à confirmer)")]])),
   ("h2", T("יום 1: האקרופוליס ופלאקה", "Day 1: the Acropolis and Plaka", "Jour 1 : l'Acropole et Plaka")),
   ("p", T("בוקר: ארוחת בוקר ב-Parakalo, ומשם ישר לאקרופוליס. עולים מוקדם, לפני החום וההמונים, ועם כרטיס לשעה קבועה שקניתם מראש. נעליים עם סוליה טובה הן חובה, כי השיש חלק.",
              "Morning: breakfast at Parakalo, then straight to the Acropolis. Go early, before the heat and the crowds, with a timed ticket bought in advance. Wear shoes with grip; the marble is slippery.",
