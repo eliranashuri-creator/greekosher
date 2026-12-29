@@ -5,11 +5,11 @@ from data import T
 
 POST = {
  "slug": "kosher-food-santorini", "date": "2026-12-15", "img": "santorini", "dest": "santorini",
- "title": T("אוכל כשר בסנטוריני: איך אוכלים כשר באי בלי מסעדה כשרה (2026)",
-            "Kosher food on Santorini: how to eat kosher on an island with no kosher restaurant (2026)",
-            "Manger casher à Santorin : comment faire sur une île sans restaurant casher (2026)"),
+ "title": T("אוכל כשר בסנטוריני: איך אוכלים כשר באי בלי מסעדה כשרה (2027)",
+            "Kosher Santorini: how to eat kosher on an island with no kosher restaurant (2027)",
+            "Manger casher à Santorin : comment faire sur une île sans restaurant casher (2027)"),
  "desc": T("בסנטוריני אין מסעדה כשרה ואין בית חב״ד, אבל אפשר לאכול כשר כל הטיול. משלוחים מאתונה, מחירים ושעות מסירה, איזה חדר לבחור, מה קונים בסופר ואיך מתכננים שבת באי.",
-           "Santorini has no kosher restaurant and no Chabad House, but you can still eat kosher all trip. Deliveries from Athens, prices and delivery times, which room to choose, what to buy in the supermarket and how to plan Shabbat on the island.",
+           "Kosher Santorini in short: no kosher restaurant or Chabad House, but you can eat kosher all trip with deliveries from Athens and supermarket food.",
            "Santorin n'a ni restaurant casher ni Beth Habad, mais on peut manger casher tout le séjour. Livraisons depuis Athènes, prix et horaires, quelle chambre choisir, quoi acheter au supermarché et comment organiser Chabbat sur l'île."),
  "blocks": [
   ("box", (T("בקצרה", "At a glance", "En bref"), [
