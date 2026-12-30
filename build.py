@@ -824,12 +824,12 @@ def attractions_page(d):
 <header class="ahero"><div class="eyebrow">{te(d['area'])}</div><h1>{e(h1)}</h1><p class="lead answer">{e(answer)}</p>{fig(PHOTOS[slug][ATTR_HERO[slug]], "(max-width:1240px) 100vw, 1240px", "abanner", eager=True) if PHOTOS.get(slug) else ""}<dl class="afacts">{fhtml}</dl></header>
 <div class="atable"><table><thead><tr><th>{te(T('אטרקציה', 'Attraction', 'Activité'))}</th><th>{te(T('משך', 'Time', 'Durée'))}</th></tr></thead><tbody>{rows}</tbody></table></div>
 {secs}
-<section class="psec" id="more"><h2>{te(T('עוד סיורים ופעילויות ב', 'More tours and activities in ', 'Autres visites et activités à '))}{e(nm)}</h2>{gyg_widget(d['name']['en'] + ' Greece', 6)}<p class="small">{te(UI['sponsored'])}</p></section>
+{('<section class="psec" id="extra"><h2>%s</h2><p>%s</p></section>' % (te(tr["extra"][0]), te(tr["extra"][1]))) if tr.get("extra") else ""}<section class="psec" id="more"><h2>{te(T('עוד סיורים ופעילויות ב', 'More tours and activities in ', 'Autres visites et activités à '))}{e(nm)}</h2>{gyg_widget(d['name']['en'] + ' Greece', 6)}<p class="small">{te(UI['sponsored'])}</p></section>
 <p><a class="more" href="{href('d/%s/' % slug)}">{te(T('אוכל כשר, בית חב״ד ומלונות ב', 'Kosher food, Chabad and hotels in ', 'Casher, Beth Habad et hôtels à '))}{e(nm)}</a></p>
 </div>"""
     ld = [crumbs([(t(UI["home"]), ""), (nm, "d/%s/" % slug), (t(T("אטרקציות", "Attractions", "Activités")), "d/%s/attractions/" % slug)]),
           {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x} for i, x in enumerate(names)]}]
-    write("d/%s/attractions/" % slug, page("d/%s/attractions/" % slug, title, answer[:155], body, ld))
+    write("d/%s/attractions/" % slug, page("d/%s/attractions/" % slug, title, t(tr["desc"]) if tr.get("desc") else answer[:155], body, ld))
 
 def heritage_html(slug):
     hs = [h for h in HERITAGE if h["dest"] == slug]

@@ -99,6 +99,13 @@ TRIP = {
         ],
     },
     "mykonos": {
+        "desc": T("אטרקציות במיקונוס לזוגות ולכולם: שקיעה בוונציה הקטנה מול טחנות הרוח, חופים שקטים בדרום, סמטאות חורה ושייט לדלוס. 3-4 ימים.",
+                  "Things to do in Mykonos for couples and everyone: sunset at Little Venice by the windmills, quieter south beaches, the lanes of Chora and a boat to Delos.",
+                  "Que faire à Mykonos en couple ou en famille : coucher de soleil à la Petite Venise face aux moulins, plages calmes du sud, ruelles de Chora et Délos."),
+        "extra": (T("מיקונוס לזוגות", "Mykonos for couples", "Mykonos en couple"),
+                  T("לזוג שמחפש רגעים שקטים: מתחילים את הבוקר בסמטאות חורה, לפני שהספינות הגדולות פורקות את הנוסעים, יוצאים ליום חוף באגרארי או באליה המרוחקים יותר, וחוזרים לשקיעה בוונציה הקטנה מול טחנות הרוח. בוקר אחד כדאי להקדיש לשייט לדלוס, ולזכור מים וכובע.",
+                    "For a couple looking for quieter moments: start the morning in the lanes of Chora before the cruise crowds land, spend a beach day at the more secluded Agrari or Elia, and come back for sunset at Little Venice facing the windmills. Keep one morning for the boat to Delos, with water and a hat.",
+                    "Pour un couple en quête de moments calmes : commencez la matinée dans les ruelles de Chora avant l'arrivée des croisiéristes, passez une journée à Agrari ou Elia, plus retirées, puis revenez pour le coucher de soleil à la Petite Venise face aux moulins. Gardez une matinée pour le bateau vers Délos, avec eau et chapeau.")),
         "when": T("יוני-ספטמבר, בעונה שבה בית חב״ד פעיל. בחורף רוב האי סגור.", "June-September, when the Chabad House is open; in winter much of the island shuts.", "Juin-septembre, quand le Beth Habad est ouvert ; l'hiver, l'île est en grande partie fermée."),
         "days": T("3-4 ימים, כולל יום לדלוס.", "3-4 days including Delos.", "3-4 jours, Délos compris."),
         "move": T("העיר קומפקטית ונוחה להליכה. לחופים מגיעים באוטובוס, במונית ימית או בטרקטורון.", "The town is compact and walkable; reach beaches by bus, water taxi or ATV.", "La ville se visite à pied ; plages en bus, bateau-taxi ou quad."),
