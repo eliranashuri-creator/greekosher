@@ -1062,7 +1062,7 @@ def chb_name(slug): return chb_place(slug)["name"]
 def chb_in(slug): return in_city(next(d for d in DESTS if d["slug"] == slug))
 def chabad_page(slug):
     d = next(x for x in DESTS if x["slug"] == slug); p = chb_place(slug); n = d["name"]; ic = in_city(d); path = "chabad/%s/" % slug
-    nm = {"he": "בית חב״ד " + n["he"], "en": "Chabad of " + n["en"], "fr": "Beth Habad " + ("de Crète" if slug == "crete" else "de " + n["fr"] if slug != "athens" else "d'Athènes")}
+    nm = {"he": "בית חב״ד " + ("ב" if slug == "crete" else "") + n["he"], "en": "Chabad of " + n["en"], "fr": "Beth Habad " + ("de Crète" if slug == "crete" else "de " + n["fr"] if slug != "athens" else "d'Athènes")}
     food = [x for x in PLACES if x["dest"] == slug and x["cat"] in ("food", "shop")]; hs = HOTELS.get(slug) or []
     seasonal = slug == "mykonos"
     title = T("%s 2027: סעודות שבת, אוכל כשר%s" % (nm["he"], " ומלונות קרובים" if hs else ""), ("%s 2027: Shabbat, kosher food%s" if slug == "thessaloniki" else "%s 2027: Shabbat meals, kosher food%s") % (nm["en"], ", hotels" if hs else ""), "%s 2027 : Chabbat, casher%s" % (nm["fr"], ", hôtels" if hs else ""))
@@ -1265,7 +1265,9 @@ def render_blocks(blocks):
         elif kind == "book":
             h += '<div class="bookrow"><span class="bk">%s</span>%s</div>' % (te(T("להזמין:", "Book:", "Réserver :")), "".join(aff_btn(*book_url(k, a)[:1], lbl, book_url(k, a)[1]) for lbl, k, a in v))
         elif kind == "src": h += '<p class="src">%s <a href="%s" %s>%s</a></p>' % (te(v[0]), e(v[2]), EXT, te(v[1]))
-        elif kind == "links": h += '<nav class="pills related" aria-label="%s">%s</nav>' % (te(T("קישורים", "Links", "Liens")), "".join('<a class="pill" href="%s"%s>%s</a>' % (e(u) if u.startswith("http") else href(u), " " + EXT if u.startswith("http") else "", te(n_)) for n_, u in v))
+        elif kind == "links":
+            v = [(n_, u[L] if isinstance(u, dict) else u) for n_, u in v]  # u יכול להיות מילון לפי שפה, כשהעמוד קיים רק בעברית
+            h += '<nav class="pills related" aria-label="%s">%s</nav>' % (te(T("קישורים", "Links", "Liens")), "".join('<a class="pill" href="%s"%s>%s</a>' % (e(u) if u.startswith("http") else href(u), " " + EXT if u.startswith("http") else "", te(n_)) for n_, u in v))
     return h, toc, faqs, words
 
 BLOG_IMG = {  # איור ייחודי לכל כתבה: (קובץ, alt)
